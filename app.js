@@ -1,4 +1,5 @@
 import { auth, db } from "./firebase.js";
+import { collection, getDocs, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const tabs = document.querySelectorAll('.tab');
 const serviceCopy = {
@@ -60,3 +61,57 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));
 }
 
+
+
+// Load approved vendors' active listings from Firestore onto the public homepage.
+async function loadPublicListings() {
+  const grid = document.getElementById('listingGrid');
+  if (!grid) return;
+
+  try {
+    const listingsQuery = query(
+      collection(db, 'listings'),
+      where('status', '==', 'active'),
+      limit(30)
+    );
+    const snapshot = await getDocs(listingsQuery);
+
+    const listings = snapshot.docs
+      .map(document => ({ id: document.id, ...document.data() }))
+      .sort((a, b) => {
+        const aTime = a.createdAt?.toMillis?.() || 0;
+        const bTime = b.createdAt?.toMillis?.() || 0;
+        return bTime - aTime;
+      });
+
+    if (!listings.length) return;
+
+    grid.innerHTML = listings.map((listing, index) => {
+      const type = String(listing.type || 'Service');
+      const name = escapeHtml(String(listing.name || 'Untitled listing'));
+      const location = escapeHtml(String(listing.location || 'Location not provided'));
+      const price = escapeHtml(String(listing.price ?? 'Contact vendor'));
+      const unit = type.toLowerCase() === 'hotel' ? '/night'
+        : type.toLowerCase() === 'taxi' ? '/ride'
+        : type.toLowerCase().includes('rental') ? '/day' : '/month';
+
+      return `
+        <article class="listing">
+          <div class="photo photo-${['one', 'two', 'three'][index % 3]}">
+            <span class="tag">${escapeHtml(type)}</span>
+          </div>
+          <div class="listing-info">
+            <div><h3>${name}</h3><p>${location}</p></div>
+            <strong>₹${price}<small>${unit}</small></strong>
+            <div class="rating">Available on FindIt</div>
+            <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
+          </div>
+        </article>`;
+    }).join('');
+  } catch (error) {
+    console.error('Could not load public listings:', error);
+    grid.innerHTML = '<p>Listings are temporarily unavailable. Please try again later.</p>';
+  }
+}
+
+loadPublicListings();
