@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FindIt — Vendor Dashboard</title><link rel="stylesheet" href="style.css"><style>
+.vendor-dash{max-width:900px;margin:42px auto;padding:0 20px 70px}.dash-card{background:#fff;border:1px solid #e5e9e2;border-radius:16px;padding:24px;margin:20px 0}.dash-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.dash-form label{font-weight:700;font-size:13px}.dash-form input,.dash-form select,.dash-form textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #dfe2d9;border-radius:8px;font:inherit}.dash-form .wide{grid-column:1/-1}.dash-status{padding:14px;background:#f1f4ef;border-radius:9px;margin:18px 0}.dash-list{display:grid;gap:12px}.dash-list article{border:1px solid #e5e9e2;border-radius:10px;padding:15px}.dash-list p{margin:5px 0;color:#586458}
+</style></head><body><nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a href="index.html">← FindIt home</a></nav>
+<main class="vendor-dash"><p class="eyebrow">FindIt partner network</p><h1>Vendor <em>Dashboard</em></h1><p>Manage your business listings on FindIt.</p><div id="dashStatus" class="dash-status">Checking your vendor account…</div>
+<section id="listingSection" class="dash-card" hidden><h2>Add a listing</h2><p>Enter accurate details customers can use to find your service.</p><form id="listingForm" class="dash-form">
+<label>Listing name<input id="listingName" required maxlength="100" placeholder="e.g. Mountain View Rooms"></label>
+<label>Service type<select id="listingType" required><option value="">Choose type</option><option>PG</option><option>Hotel</option><option>Taxi</option><option>Bike rental</option><option>Car rental</option></select></label>
+<label>Location<input id="listingLocation" required maxlength="150" placeholder="Town / area"></label>
+<label>Price (INR)<input id="listingPrice" type="number" min="0" required placeholder="e.g. 1200"></label>
+<label class="wide">Description<textarea id="listingDescription" rows="3" maxlength="700" placeholder="Describe your service, facilities or vehicle"></textarea></label>
+<div class="wide"><button class="auth-submit" id="saveListing" type="submit">Publish listing</button></div></form></section>
+<section id="myListingsSection" class="dash-card" hidden><h2>My listings</h2><div id="myListings" class="dash-list">Loading…</div></section>
+</main><script type="module" src="vendor-dashboard.js"></script></body></html>
