@@ -1,12 +1,20 @@
-import { auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const form = document.getElementById("authForm");
+const nameInput = document.getElementById("fullName");
+const nameLabel = document.getElementById("nameLabel");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const title = document.getElementById("authTitle");
@@ -35,6 +43,8 @@ function setMode(register) {
   modeSwitch.textContent = register
     ? "Already have an account? Log in"
     : "New to FindIt? Create an account";
+  nameLabel.style.display = register ? "block" : "none";
+  nameInput.required = register;
   passwordInput.autocomplete = register ? "new-password" : "current-password";
   showMessage("");
 }
@@ -49,8 +59,16 @@ form.addEventListener("submit", async (event) => {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     if (isRegisterMode) {
-      await createUserWithEmailAndPassword(auth, email, password);
-      showMessage("Account created successfully.");
+      const fullName = nameInput.value.trim();
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await setDoc(doc(db, "users", credential.user.uid), {
+        uid: credential.user.uid,
+        name: fullName,
+        email,
+        role: "customer",
+        createdAt: serverTimestamp()
+      });
+      showMessage("Account and customer profile created successfully.");
     } else {
       await signInWithEmailAndPassword(auth, email, password);
       showMessage("Login successful.");
@@ -61,7 +79,8 @@ form.addEventListener("submit", async (event) => {
       "auth/invalid-email": "Please enter a valid email address.",
       "auth/weak-password": "Choose a stronger password with at least 6 characters.",
       "auth/invalid-credential": "Email or password is incorrect. Please try again.",
-      "auth/too-many-requests": "Too many attempts. Please wait and try again."
+      "permission-denied": "Firestore blocked the profile save. Check the users collection security rules in Firebase.",
+      "unavailable": "Firebase is temporarily unavailable. Check your connection and try again."
     };
     showMessage(messages[error.code] || error.message, true);
   } finally {
@@ -69,14 +88,29 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   const isSignedIn = Boolean(user);
   form.style.display = isSignedIn ? "none" : "grid";
   modeSwitch.style.display = isSignedIn ? "none" : "inline-block";
   signedInPanel.style.display = isSignedIn ? "block" : "none";
   if (user) {
     signedInEmail.textContent = user.email || "Signed-in user";
-    showMessage("Your account is active.");
+    try {
+      const profileRef = doc(db, "users", user.uid);
+      const profile = await getDoc(profileRef);
+      if (!profile.exists()) {
+        await setDoc(profileRef, {
+          uid: user.uid,
+          name: user.displayName || "",
+          email: user.email || "",
+          role: "customer",
+          createdAt: serverTimestamp()
+        });
+      }
+      showMessage("Your account and customer profile are active.");
+    } catch (error) {
+      showMessage("You're logged in, but the profile could not be loaded. Check Firestore rules.", true);
+    }
   }
 });
 
