@@ -20,6 +20,7 @@ tabs.forEach(tab => tab.addEventListener('click', () => {
 
 const toast = document.getElementById('toast');
 let publicListings = [];
+let visibleListings = [];
 document.getElementById('date').min = new Date().toISOString().split('T')[0];
 document.getElementById('searchForm').addEventListener('submit', event => {
   event.preventDefault();
@@ -80,6 +81,7 @@ function getFavoriteIds() {
 }
 
 function renderPublicListings(listings) {
+  visibleListings = [...listings];
   const grid = document.getElementById('listingGrid');
   if (!listings.length) {
     grid.innerHTML = '<p>No matching listings found. Try a different service or location.</p>';
@@ -109,6 +111,25 @@ function renderPublicListings(listings) {
         </a>
       </article>`;
   }).join('');
+}
+
+const listingSort = document.getElementById('listingSort');
+if (listingSort) {
+  listingSort.addEventListener('change', () => {
+    const sorted = [...visibleListings];
+    const getPrice = item => {
+      const value = Number(String(item.price ?? '').replace(/[^0-9.]/g, ''));
+      return Number.isFinite(value) && value > 0 ? value : Number.POSITIVE_INFINITY;
+    };
+    if (listingSort.value === 'price-low') {
+      sorted.sort((a, b) => getPrice(a) - getPrice(b));
+    } else if (listingSort.value === 'price-high') {
+      sorted.sort((a, b) => getPrice(b) - getPrice(a));
+    } else {
+      sorted.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    }
+    renderPublicListings(sorted);
+  });
 }
 
 const listingGrid = document.getElementById('listingGrid');
