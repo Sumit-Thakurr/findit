@@ -70,11 +70,17 @@ function escapeHtml(value) { return String(value ?? "").replace(/[&<>'"]/g, c =>
 async function loadMyListings() {
   const host = document.getElementById("myListings");
   try {
-    const q = query(collection(db, "listings"), where("vendorUid", "==", vendorUser.uid), orderBy("createdAt", "desc"));
+    // Filter by vendor first; sort locally to avoid a Firestore composite index.
+    const q = query(collection(db, "listings"), where("vendorUid", "==", vendorUser.uid));
     const snap = await getDocs(q);
     if (snap.empty) { host.textContent = "You have not published any listings yet."; return; }
     host.innerHTML = "";
-    snap.forEach(item => {
+    const listingDocs = snap.docs.sort((a, b) => {
+      const aTime = a.data().createdAt?.toMillis?.() || 0;
+      const bTime = b.data().createdAt?.toMillis?.() || 0;
+      return bTime - aTime;
+    });
+    listingDocs.forEach(item => {
       const data = item.data();
       const card = document.createElement("article");
       card.innerHTML = `<b>${escapeHtml(data.name)}</b><p>${escapeHtml(data.type)} · ${escapeHtml(data.location)} · ₹${escapeHtml(data.price)}</p><p>Status: ${escapeHtml(data.status || "active")}</p>`;
