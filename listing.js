@@ -1,15 +1,23 @@
-import { db } from "./firebase.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const statusBox = document.getElementById("detailStatus");
 const card = document.getElementById("detailCard");
+const bookingForm = document.getElementById("bookingForm");
+const bookingStatus = document.getElementById("bookingStatus");
+const sendBooking = document.getElementById("sendBooking");
+let currentListing = null;
+let currentUser = null;
 function setText(id, value) { document.getElementById(id).textContent = String(value ?? ""); }
+onAuthStateChanged(auth, user => { currentUser = user; });
 async function loadListing() {
   const listingId = new URLSearchParams(location.search).get("id");
   if (!listingId) { statusBox.textContent = "No listing was selected. Return to FindIt and choose a listing."; return; }
   try {
     const snap = await getDoc(doc(db, "listings", listingId));
     if (!snap.exists() || snap.data().status !== "active") { statusBox.textContent = "This listing is unavailable or has been removed."; return; }
-    const data = snap.data();
+    currentListing = { id: snap.id, ...snap.data() };
+    const data = currentListing;
     const type = String(data.type || "Service");
     const unit = type.toLowerCase() === "hotel" ? "/night" : type.toLowerCase() === "taxi" ? "/ride" : type.toLowerCase().includes("rental") ? "/day" : "/month";
     setText("detailType", type);
@@ -27,4 +35,41 @@ async function loadListing() {
     card.hidden = false; statusBox.hidden = true;
   } catch (error) { console.error(error); statusBox.textContent = "Could not load this listing. Please refresh and try again."; }
 }
+bookingForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentListing) return;
+  if (!currentUser) {
+    bookingStatus.textContent = "Please log in first. Opening login page…";
+    setTimeout(() => location.href = "auth.html", 900);
+    return;
+  }
+  if (currentUser.uid === currentListing.vendorUid) {
+    bookingStatus.textContent = "You cannot send a booking request for your own listing.";
+    return;
+  }
+  sendBooking.disabled = true;
+  bookingStatus.textContent = "Sending your request…";
+  try {
+    await addDoc(collection(db, "bookings"), {
+      listingId: currentListing.id,
+      listingName: currentListing.name || "FindIt listing",
+      listingType: currentListing.type || "",
+      listingLocation: currentListing.location || "",
+      vendorUid: currentListing.vendorUid,
+      customerUid: currentUser.uid,
+      customerName: document.getElementById("bookingName").value.trim(),
+      customerPhone: document.getElementById("bookingPhone").value.trim(),
+      customerEmail: currentUser.email || "",
+      preferredDate: document.getElementById("bookingDate").value,
+      message: document.getElementById("bookingMessage").value.trim(),
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+    bookingForm.reset();
+    bookingStatus.textContent = "Booking request sent! You can contact the vendor directly as well.";
+  } catch (error) {
+    console.error(error);
+    bookingStatus.textContent = "Could not send request: " + (error.code || error.message) + ". Firestore booking rules may need to be published.";
+  } finally { sendBooking.disabled = false; }
+});
 loadListing();
