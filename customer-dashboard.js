@@ -4,6 +4,22 @@ import { collection, getDocs, query, where } from "https://www.gstatic.com/fireb
 
 const statusBox = document.getElementById("customerStatus");
 const bookingsHost = document.getElementById("customerBookings");
+const bookingStatusFilter = document.getElementById("bookingStatusFilter");
+
+bookingStatusFilter.addEventListener("change", () => {
+  const selected = bookingStatusFilter.value;
+  bookingsHost.querySelectorAll(".booking-item").forEach(card => {
+    card.hidden = selected !== "all" && card.dataset.status !== selected;
+  });
+  const visible = [...bookingsHost.querySelectorAll(".booking-item")].some(card => !card.hidden);
+  let empty = bookingsHost.querySelector(".filter-empty");
+  if (!visible && !empty) {
+    empty = document.createElement("p");
+    empty.className = "filter-empty empty-state";
+    empty.textContent = "No bookings found for this status.";
+    bookingsHost.appendChild(empty);
+  } else if (visible && empty) empty.remove();
+});
 
 function readableDate(value) {
   if (!value) return "Not specified";
@@ -49,6 +65,7 @@ onAuthStateChanged(auth, async user => {
         : '<p class="muted-contact">Vendor contact details are not saved for this older booking. Open the listing to check available details.</p>';
       const card = document.createElement("article");
       card.className = "booking-item";
+      card.dataset.status = status;
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
           <h3>${escapeHtml(booking.listingName || "Service booking")}</h3>
