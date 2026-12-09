@@ -19,14 +19,24 @@ tabs.forEach(tab => tab.addEventListener('click', () => {
 }));
 
 const toast = document.getElementById('toast');
+let publicListings = [];
 document.getElementById('date').min = new Date().toISOString().split('T')[0];
 document.getElementById('searchForm').addEventListener('submit', event => {
   event.preventDefault();
   const service = document.querySelector('.tab.active').dataset.service;
   const place = document.getElementById('location').value || 'your area';
-  toast.textContent = `${serviceCopy[service].toast} ${place}…`;
+  const term = place.trim().toLowerCase();
+  const matches = publicListings.filter(listing => {
+    const type = String(listing.type || '').toLowerCase();
+    const categoryMatch = type.includes(service) || (service === 'pg' && type.includes('room'));
+    const textMatch = !term || [listing.name, listing.location, listing.description].some(value => String(value || '').toLowerCase().includes(term));
+    return categoryMatch && textMatch;
+  });
+  renderPublicListings(matches);
+  toast.textContent = matches.length ? `Found ${matches.length} matching listing(s).` : 'No matching listings found. Try another location or service.';
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3200);
+  document.getElementById('listingGrid').scrollIntoView({behavior:'smooth', block:'start'});
 });
 document.querySelectorAll('.card-link').forEach(link => link.addEventListener('click', e => {
   e.preventDefault();
@@ -63,6 +73,35 @@ if ('serviceWorker' in navigator) {
 
 
 
+// Render public listings and search results.
+function renderPublicListings(listings) {
+  const grid = document.getElementById('listingGrid');
+  if (!listings.length) {
+    grid.innerHTML = '<p>No matching listings found. Try a different service or location.</p>';
+    return;
+  }
+  grid.innerHTML = listings.map((listing, index) => {
+    const type = String(listing.type || 'Service');
+    const name = escapeHtml(String(listing.name || 'Untitled listing'));
+    const location = escapeHtml(String(listing.location || 'Location not provided'));
+    const price = escapeHtml(String(listing.price ?? 'Contact vendor'));
+    const unit = type.toLowerCase() === 'hotel' ? '/night'
+      : type.toLowerCase() === 'taxi' ? '/ride'
+      : type.toLowerCase().includes('rental') ? '/day' : '/month';
+    return `
+      <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
+      <article class="listing">
+        <div class="photo photo-${['one', 'two', 'three'][index % 3]}"><span class="tag">${escapeHtml(type)}</span></div>
+        <div class="listing-info">
+          <div><h3>${name}</h3><p>${location}</p></div>
+          <strong>₹${price}<small>${unit}</small></strong>
+          <div class="rating">Available on FindIt</div>
+          <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
+        </div>
+      </article></a>`;
+  }).join('');
+}
+
 // Load approved vendors' active listings from Firestore onto the public homepage.
 async function loadPublicListings() {
   const grid = document.getElementById('listingGrid');
@@ -84,31 +123,8 @@ async function loadPublicListings() {
         return bTime - aTime;
       });
 
-    if (!listings.length) return;
-
-    grid.innerHTML = listings.map((listing, index) => {
-      const type = String(listing.type || 'Service');
-      const name = escapeHtml(String(listing.name || 'Untitled listing'));
-      const location = escapeHtml(String(listing.location || 'Location not provided'));
-      const price = escapeHtml(String(listing.price ?? 'Contact vendor'));
-      const unit = type.toLowerCase() === 'hotel' ? '/night'
-        : type.toLowerCase() === 'taxi' ? '/ride'
-        : type.toLowerCase().includes('rental') ? '/day' : '/month';
-
-      return `
-        <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
-        <article class="listing">
-          <div class="photo photo-${['one', 'two', 'three'][index % 3]}">
-            <span class="tag">${escapeHtml(type)}</span>
-          </div>
-          <div class="listing-info">
-            <div><h3>${name}</h3><p>${location}</p></div>
-            <strong>₹${price}<small>${unit}</small></strong>
-            <div class="rating">Available on FindIt</div>
-            <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
-          </div>
-        </article></a>`;
-    }).join('');
+    publicListings = listings;
+    renderPublicListings(publicListings);
   } catch (error) {
     console.error('Could not load public listings:', error);
     grid.innerHTML = '<p>Listings are temporarily unavailable. Please try again later.</p>';
