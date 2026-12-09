@@ -54,7 +54,23 @@ async function loadListing() {
     setText("vendorPhone", data.vendorPhone ? "Phone: " + data.vendorPhone : "Phone number not provided");
     setText("vendorEmail", data.vendorEmail ? "Email: " + data.vendorEmail : "Email not provided");
     const actions = document.getElementById("contactActions");
-    if (data.vendorPhone) { const a = document.createElement("a"); a.href = "tel:" + String(data.vendorPhone).replace(/[^+0-9]/g, ""); a.textContent = "Call vendor"; actions.appendChild(a); }
+    if (data.vendorPhone) {
+      const phone = String(data.vendorPhone).replace(/[^0-9]/g, "");
+      const call = document.createElement("a");
+      call.href = "tel:" + phone;
+      call.textContent = "Call vendor";
+      actions.appendChild(call);
+      let whatsappPhone = phone;
+      if (whatsappPhone.length === 10) whatsappPhone = "91" + whatsappPhone;
+      else if (whatsappPhone.startsWith("0") && whatsappPhone.length === 11) whatsappPhone = "91" + whatsappPhone.slice(1);
+      const whatsapp = document.createElement("a");
+      whatsapp.className = "secondary";
+      whatsapp.href = "https://wa.me/" + whatsappPhone + "?text=" + encodeURIComponent("Hi, I found your listing on FindIt: " + (data.name || "listing") + " — " + location.href);
+      whatsapp.target = "_blank";
+      whatsapp.rel = "noopener noreferrer";
+      whatsapp.textContent = "WhatsApp vendor";
+      actions.appendChild(whatsapp);
+    }
     if (data.vendorEmail) { const a = document.createElement("a"); a.className = "secondary"; a.href = "mailto:" + String(data.vendorEmail); a.textContent = "Email vendor"; actions.appendChild(a); }
     if (!data.vendorPhone && !data.vendorEmail) actions.textContent = "Contact details are not available for this older listing.";
     card.hidden = false; statusBox.hidden = true;
