@@ -8,6 +8,7 @@ const mySection = document.getElementById("myListingsSection");
 const form = document.getElementById("listingForm");
 const saveButton = document.getElementById("saveListing");
 let vendorUser = null;
+let approvedVendorDetails = {};
 
 function showStatus(text) { statusBox.textContent = text; }
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c])); }
@@ -34,11 +35,17 @@ onAuthStateChanged(auth, async user => {
   try {
     const application = await getDoc(doc(db, "vendorApplications", user.uid));
     if (!application.exists()) { showStatus("No vendor application found. Apply to become a vendor first."); return; }
-    const applicationStatus = application.data().status;
+    const applicationData = application.data();
+    const applicationStatus = applicationData.status;
     if (applicationStatus !== "approved") {
       showStatus(applicationStatus === "pending" ? "Your application is pending admin review. You can access the dashboard after approval." : "Your vendor application was not approved. Please contact FindIt support.");
       return;
     }
+    approvedVendorDetails = {
+      vendorName: applicationData.businessName || user.displayName || "FindIt vendor",
+      vendorPhone: applicationData.phone || "",
+      vendorEmail: applicationData.email || user.email || ""
+    };
     showStatus("Your vendor account is approved. You can now publish listings.");
     listingSection.hidden = false;
     mySection.hidden = false;
@@ -56,6 +63,7 @@ form.addEventListener("submit", async event => {
     if (!application.exists() || application.data().status !== "approved") throw new Error("Your vendor approval is no longer active.");
     await addDoc(collection(db, "listings"), {
       vendorUid: vendorUser.uid,
+      ...approvedVendorDetails,
       name: document.getElementById("listingName").value.trim(),
       type: document.getElementById("listingType").value,
       location: document.getElementById("listingLocation").value.trim(),
