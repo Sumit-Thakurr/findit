@@ -100,4 +100,28 @@ bookingForm.addEventListener("submit", async event => {
     bookingStatus.textContent = "Could not send request: " + (error.code || error.message) + ". Firestore booking rules may need to be published.";
   } finally { sendBooking.disabled = false; }
 });
+// Share this listing using the device share sheet, with clipboard fallback.
+document.getElementById("shareListingButton").addEventListener("click", async () => {
+  const shareStatus = document.getElementById("shareStatus");
+  const shareUrl = location.href;
+  const shareData = {
+    title: currentListing?.name || "FindIt listing",
+    text: "Check out this listing on FindIt",
+    url: shareUrl
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      shareStatus.textContent = "Share options opened.";
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareUrl);
+      shareStatus.textContent = "Listing link copied!";
+    } else {
+      shareStatus.textContent = "Copy this link: " + shareUrl;
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") shareStatus.textContent = "Could not share. Please copy the page link.";
+  }
+});
+
 loadListing();
