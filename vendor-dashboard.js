@@ -5,6 +5,9 @@ import { doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, server
 const statusBox = document.getElementById("dashStatus");
 const listingSection = document.getElementById("listingSection");
 const mySection = document.getElementById("myListingsSection");
+const myListingSearch = document.getElementById("myListingSearch");
+const myListingSearchEmpty = document.getElementById("myListingSearchEmpty");
+myListingSearch.addEventListener("input", () => filterMyListings());
 const bookingSection = document.getElementById("bookingSection");
 const performanceSection = document.getElementById("vendorPerformance");
 const vendorBookingStatusFilter = document.getElementById("vendorBookingStatusFilter");
@@ -72,6 +75,13 @@ async function uploadListingPhotos(files) {
 
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c])); }
 
+function filterMyListings() {
+  const term = myListingSearch.value.trim().toLowerCase();
+  const cards = [...document.querySelectorAll("#myListings .my-listing-card")];
+  cards.forEach(card => { card.hidden = !card.dataset.search.includes(term); });
+  myListingSearchEmpty.hidden = !cards.length || cards.some(card => !card.hidden);
+}
+
 async function loadMyListings() {
   const host = document.getElementById("myListings");
   try {
@@ -89,6 +99,7 @@ async function loadMyListings() {
       const data = item.data();
       const card = document.createElement("article");
       card.className = "my-listing-card";
+      card.dataset.search = [data.name, data.type, data.location].join(" ").toLowerCase();
       const link = document.createElement("a");
       link.className = "my-listing-link";
       link.href = "listing.html?id=" + encodeURIComponent(item.id);
@@ -125,6 +136,7 @@ async function loadMyListings() {
       card.appendChild(removeButton);
       host.appendChild(card);
     });
+    filterMyListings();
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
 }
 
