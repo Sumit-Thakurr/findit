@@ -101,6 +101,25 @@ async function loadMyListings() {
       editButton.style.cssText = "margin:10px 0 0 14px;padding:9px 14px;border:0;border-radius:7px;background:#d4ee59;font-weight:700;cursor:pointer";
       editButton.addEventListener("click", () => startEditingListing(item.id));
       card.appendChild(editButton);
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.textContent = "Remove listing";
+      removeButton.style.cssText = "margin:10px 0 0 8px;padding:9px 14px;border:0;border-radius:7px;background:#f5d6d6;color:#8b1e1e;font-weight:700;cursor:pointer";
+      removeButton.addEventListener("click", async () => {
+        const confirmed = confirm("Remove this listing from FindIt? Customers will no longer see it. This action can be reversed only by support.");
+        if (!confirmed) return;
+        removeButton.disabled = true;
+        try {
+          await updateDoc(doc(db, "listings", item.id), { status: "inactive" });
+          showStatus("Listing removed from public view.");
+          await loadMyListings();
+        } catch (error) {
+          removeButton.disabled = false;
+          showStatus("Could not remove listing: " + (error.code || error.message));
+        }
+      });
+      card.appendChild(removeButton);
       host.appendChild(card);
     });
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
