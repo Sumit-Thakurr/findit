@@ -74,6 +74,11 @@ if ('serviceWorker' in navigator) {
 
 
 // Render public listings and search results.
+function getFavoriteIds() {
+  try { return JSON.parse(localStorage.getItem('findit-favorites') || '[]'); }
+  catch { return []; }
+}
+
 function renderPublicListings(listings) {
   const grid = document.getElementById('listingGrid');
   if (!listings.length) {
@@ -89,17 +94,38 @@ function renderPublicListings(listings) {
       : type.toLowerCase() === 'taxi' ? '/ride'
       : type.toLowerCase().includes('rental') ? '/day' : '/month';
     return `
-      <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
       <article class="listing">
-        <div class="photo photo-${['one', 'two', 'three'][index % 3]}"><span class="tag">${escapeHtml(type)}</span></div>
-        <div class="listing-info">
-          <div><h3>${name}</h3><p>${location}</p></div>
-          <strong>₹${price}<small>${unit}</small></strong>
-          <div class="rating">Available on FindIt</div>
-          <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
+        <div class="photo photo-${['one', 'two', 'three'][index % 3]}">
+          <span class="tag">${escapeHtml(type)}</span>
+          <button type="button" class="heart findit-favorite" data-listing-id="${escapeHtml(String(listing.id))}" aria-label="Save listing" aria-pressed="${getFavoriteIds().includes(listing.id)}" style="position:absolute;right:12px;top:12px;z-index:2">${getFavoriteIds().includes(listing.id) ? '♥' : '♡'}</button>
         </div>
-      </article></a>`;
+        <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
+          <div class="listing-info">
+            <div><h3>${name}</h3><p>${location}</p></div>
+            <strong>₹${price}<small>${unit}</small></strong>
+            <div class="rating">Available on FindIt</div>
+            <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
+          </div>
+        </a>
+      </article>`;
   }).join('');
+}
+
+const listingGrid = document.getElementById('listingGrid');
+if (listingGrid) {
+  listingGrid.addEventListener('click', event => {
+    const button = event.target.closest('.findit-favorite');
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const id = button.dataset.listingId;
+    const favorites = getFavoriteIds();
+    const updated = favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];
+    localStorage.setItem('findit-favorites', JSON.stringify(updated));
+    button.textContent = updated.includes(id) ? '♥' : '♡';
+    button.setAttribute('aria-pressed', String(updated.includes(id)));
+    button.style.color = updated.includes(id) ? '#ef6d5b' : '';
+  });
 }
 
 // Load approved vendors' active listings from Firestore onto the public homepage.
