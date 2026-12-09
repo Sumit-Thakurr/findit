@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt — Become a vendor</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .vendor-shell{max-width:650px;margin:55px auto;padding:0 22px 70px}
+    .vendor-card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 14px 34px #1b2b1c12}
+    .vendor-form{display:grid;gap:15px;margin-top:24px}
+    .vendor-form label{font-size:13px;font-weight:700}
+    .vendor-form input,.vendor-form select,.vendor-form textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dfe2d9;border-radius:9px;font:inherit;background:#fff}
+    .vendor-status{margin-top:18px;line-height:1.5;overflow-wrap:anywhere}
+    .vendor-status.error{color:#b33c2e}
+    .vendor-note{font-size:13px;color:#667067;line-height:1.5}
+  </style>
+</head>
+<body>
+  <nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a class="back-link" href="index.html">← Back to FindIt</a></nav>
+  <main class="vendor-shell">
+    <section class="vendor-card">
+      <p class="eyebrow">FindIt partner network</p>
+      <h1 style="font-size:42px">Become a <em>vendor.</em></h1>
+      <p class="vendor-note">Apply to list your hotel, PG, taxi or rental service on FindIt. Your application will remain pending until reviewed by the FindIt admin.</p>
+      <form class="vendor-form" id="vendorForm">
+        <label>Business / provider name<input id="businessName" required maxlength="100" placeholder="e.g. Mountain View PG"></label>
+        <label>Service type<select id="serviceType" required><option value="">Choose service</option><option value="PG">PG / Rooms</option><option value="Hotel">Hotel</option><option value="Taxi">Taxi</option><option value="Bike rental">Bike rental</option><option value="Car rental">Car rental</option></select></label>
+        <label>Contact phone<input id="phone" type="tel" required maxlength="20" placeholder="Your business contact number"></label>
+        <label>Business location<input id="location" required maxlength="150" placeholder="Town / city / area"></label>
+        <label>Short description<textarea id="description" rows="3" maxlength="500" placeholder="Tell customers about your service"></textarea></label>
+        <button class="auth-submit" id="applyButton" type="submit">Submit vendor application</button>
+      </form>
+      <p class="vendor-status" id="vendorStatus" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="vendor.js"></script>
+</body>
+</html>
