@@ -119,3 +119,4 @@ form.addEventListener("submit", async event => {
   } catch (error) { showStatus("Could not publish listing: " + (error.code || error.message)); }
   finally { saveButton.disabled = false; }
 });
+// Booking requests are sorted client-side to avoid a composite Firestore index.
