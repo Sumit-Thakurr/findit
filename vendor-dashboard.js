@@ -33,11 +33,16 @@ async function loadMyListings() {
 async function loadBookingRequests() {
   const host = document.getElementById("bookingRequests");
   try {
-    const q = query(collection(db, "bookings"), where("vendorUid", "==", vendorUser.uid), orderBy("createdAt", "desc"));
+    const q = query(collection(db, "bookings"), where("vendorUid", "==", vendorUser.uid));
     const snap = await getDocs(q);
     if (snap.empty) { host.textContent = "No booking requests yet."; return; }
     host.innerHTML = "";
-    snap.forEach(item => {
+    const bookingDocs = snap.docs.sort((a, b) => {
+      const aTime = a.data().createdAt?.toMillis?.() || 0;
+      const bTime = b.data().createdAt?.toMillis?.() || 0;
+      return bTime - aTime;
+    });
+    bookingDocs.forEach(item => {
       const data = item.data();
       const card = document.createElement("article");
       const actions = data.status === "pending"
