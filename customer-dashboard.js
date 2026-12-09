@@ -34,6 +34,14 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function whatsappUrl(phone, listingName) {
+  let digits = String(phone || "").replace(/\D/g, "");
+  if (digits.length === 10) digits = "91" + digits;
+  if (digits.length < 10) return "";
+  const message = `Hello, I sent a booking request on FindIt for ${listingName || "your listing"}. I would like to discuss it.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
 onAuthStateChanged(auth, async user => {
   if (!user) {
     window.location.href = "auth.html";
@@ -60,8 +68,9 @@ onAuthStateChanged(auth, async user => {
       const phone = String(booking.vendorPhone || "");
       const email = String(booking.vendorEmail || "");
       const phoneLink = phone ? "tel:" + phone.replace(/[^+0-9]/g, "") : "";
+      const whatsapp = whatsappUrl(phone, booking.listingName);
       const contactHtml = phone || email
-        ? `<div class="vendor-contact"><strong>Vendor: ${escapeHtml(booking.vendorName || "FindIt vendor")}</strong><div class="contact-actions">${phone ? `<a class="contact-button" href="${escapeHtml(phoneLink)}">Call vendor · ${escapeHtml(phone)}</a>` : ""}${email ? `<a class="contact-button secondary" href="mailto:${escapeHtml(email)}">Email vendor</a>` : ""}</div></div>`
+        ? `<div class="vendor-contact"><strong>Vendor: ${escapeHtml(booking.vendorName || "FindIt vendor")}</strong><div class="contact-actions">${phone ? `<a class="contact-button" href="${escapeHtml(phoneLink)}">Call vendor · ${escapeHtml(phone)}</a>` : ""}${whatsapp ? `<a class="contact-button" style="background:#16834a" href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp vendor</a>` : ""}${email ? `<a class="contact-button secondary" href="mailto:${escapeHtml(email)}">Email vendor</a>` : ""}</div></div>`
         : '<p class="muted-contact">Vendor contact details are not saved for this older booking. Open the listing to check available details.</p>';
       const card = document.createElement("article");
       card.className = "booking-item";
