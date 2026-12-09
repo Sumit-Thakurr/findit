@@ -6,8 +6,12 @@ Findit is a multi-service booking application for PG rooms, taxis, and hotels.
 
 - Browse PG rooms, taxis, and hotels from one interface
 - Installable web app with offline support
-- Administrator dashboard for uploading CSV or JSON listing data
+- Customer dashboard to track booking requests
+- Vendor dashboard to manage listings and booking requests
+- Administrator dashboard for vendor approvals
 
-## Admin workspace
+## Dashboards
 
-Open `admin.html` after deploying to upload data. Uploaded listings are stored in the browser on that device.
+- Customer bookings: `customer-dashboard.html`
+- Vendor workspace: `vendor-dashboard.html`
+- Admin workspace: `admin.html`
