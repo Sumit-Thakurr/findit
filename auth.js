@@ -33,6 +33,21 @@ function showMessage(text, isError = false) {
   message.classList.toggle("error", isError);
 }
 
+async function ensureCustomerProfile(user, fullName = "") {
+  const profileRef = doc(db, "users", user.uid);
+  const profile = await getDoc(profileRef);
+
+  if (!profile.exists()) {
+    await setDoc(profileRef, {
+      uid: user.uid,
+      name: fullName || user.displayName || "",
+      email: user.email || "",
+      role: "customer",
+      createdAt: serverTimestamp()
+    });
+  }
+}
+
 function setMode(register) {
   isRegisterMode = register;
   title.textContent = register ? "Create your account" : "Welcome back";
@@ -55,63 +70,46 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
   showMessage(isRegisterMode ? "Creating your account…" : "Logging you in…");
+
   try {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
+
     if (isRegisterMode) {
       const fullName = nameInput.value.trim();
       const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await setDoc(doc(db, "users", credential.user.uid), {
-        uid: credential.user.uid,
-        name: fullName,
-        email,
-        role: "customer",
-        createdAt: serverTimestamp()
-      });
+      await ensureCustomerProfile(credential.user, fullName);
       showMessage("Account and customer profile created successfully.");
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
-      showMessage("Login successful.");
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      await ensureCustomerProfile(credential.user);
+      showMessage("Login successful. Your customer profile is saved in Firestore.");
     }
   } catch (error) {
+    console.error("FindIt authentication/profile error:", error);
     const messages = {
       "auth/email-already-in-use": "This email already has an account. Try logging in.",
       "auth/invalid-email": "Please enter a valid email address.",
       "auth/weak-password": "Choose a stronger password with at least 6 characters.",
       "auth/invalid-credential": "Email or password is incorrect. Please try again.",
-      "permission-denied": "Firestore blocked the profile save. Check the users collection security rules in Firebase.",
+      "permission-denied": "Firestore denied access. Check the users collection rules.",
       "unavailable": "Firebase is temporarily unavailable. Check your connection and try again."
     };
-    showMessage(messages[error.code] || error.message, true);
+    showMessage(
+      messages[error.code] || `Could not save the customer profile: ${error.code || error.message}`,
+      true
+    );
   } finally {
     submitButton.disabled = false;
   }
 });
 
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, (user) => {
   const isSignedIn = Boolean(user);
   form.style.display = isSignedIn ? "none" : "grid";
   modeSwitch.style.display = isSignedIn ? "none" : "inline-block";
   signedInPanel.style.display = isSignedIn ? "block" : "none";
-  if (user) {
-    signedInEmail.textContent = user.email || "Signed-in user";
-    try {
-      const profileRef = doc(db, "users", user.uid);
-      const profile = await getDoc(profileRef);
-      if (!profile.exists()) {
-        await setDoc(profileRef, {
-          uid: user.uid,
-          name: user.displayName || "",
-          email: user.email || "",
-          role: "customer",
-          createdAt: serverTimestamp()
-        });
-      }
-      showMessage("Your account and customer profile are active.");
-    } catch (error) {
-      showMessage("You're logged in, but the profile could not be loaded. Check Firestore rules.", true);
-    }
-  }
+  if (user) signedInEmail.textContent = user.email || "Signed-in user";
 });
 
 signOutButton.addEventListener("click", async () => {
