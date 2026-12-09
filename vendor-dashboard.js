@@ -1,10 +1,11 @@
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const statusBox = document.getElementById("dashStatus");
 const listingSection = document.getElementById("listingSection");
 const mySection = document.getElementById("myListingsSection");
+const bookingSection = document.getElementById("bookingSection");
 const form = document.getElementById("listingForm");
 const saveButton = document.getElementById("saveListing");
 let vendorUser = null;
@@ -29,6 +30,40 @@ async function loadMyListings() {
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
 }
 
+async function loadBookingRequests() {
+  const host = document.getElementById("bookingRequests");
+  try {
+    const q = query(collection(db, "bookings"), where("vendorUid", "==", vendorUser.uid), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    if (snap.empty) { host.textContent = "No booking requests yet."; return; }
+    host.innerHTML = "";
+    snap.forEach(item => {
+      const data = item.data();
+      const card = document.createElement("article");
+      const actions = data.status === "pending"
+        ? `<div class="booking-actions"><button class="accept-booking" data-id="${item.id}" data-status="accepted">Accept</button><button class="reject-booking" data-id="${item.id}" data-status="rejected">Reject</button></div>`
+        : "";
+      card.innerHTML = `<b>${escapeHtml(data.listingName)}</b><p>Customer: ${escapeHtml(data.customerName)}</p><p>Phone: ${escapeHtml(data.customerPhone)}</p><p>Email: ${escapeHtml(data.customerEmail || "Not provided")}</p><p>Preferred date: ${escapeHtml(data.preferredDate)}</p><p>Message: ${escapeHtml(data.message || "—")}</p><p>Request status: <strong>${escapeHtml(data.status)}</strong></p>${actions}`;
+      host.appendChild(card);
+    });
+    host.querySelectorAll("button[data-id]").forEach(button => {
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          await updateDoc(doc(db, "bookings", button.dataset.id), {
+            status: button.dataset.status,
+            reviewedAt: serverTimestamp()
+          });
+          await loadBookingRequests();
+        } catch (error) {
+          button.disabled = false;
+          showStatus("Could not update booking: " + (error.code || error.message));
+        }
+      });
+    });
+  } catch (error) { host.textContent = "Could not load booking requests: " + (error.code || error.message); }
+}
+
 onAuthStateChanged(auth, async user => {
   if (!user) { showStatus("Please log in to continue. Redirecting to login…"); setTimeout(() => location.href = "auth.html", 1200); return; }
   vendorUser = user;
@@ -46,10 +81,11 @@ onAuthStateChanged(auth, async user => {
       vendorPhone: applicationData.phone || "",
       vendorEmail: applicationData.email || user.email || ""
     };
-    showStatus("Your vendor account is approved. You can now publish listings.");
+    showStatus("Your vendor account is approved. You can now publish listings and manage booking requests.");
     listingSection.hidden = false;
     mySection.hidden = false;
-    await loadMyListings();
+    bookingSection.hidden = false;
+    await Promise.all([loadMyListings(), loadBookingRequests()]);
   } catch (error) { showStatus("Could not verify vendor access: " + (error.code || error.message)); }
 });
 
