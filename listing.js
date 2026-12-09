@@ -96,6 +96,7 @@ bookingForm.addEventListener("submit", async event => {
       listingName: currentListing.name || "FindIt listing",
       listingType: currentListing.type || "",
       listingLocation: currentListing.location || "",
+      listingPrice: Number(currentListing.price || 0),
       vendorUid: currentListing.vendorUid,
       vendorName: currentListing.vendorName || "FindIt vendor",
       vendorPhone: currentListing.vendorPhone || "",
