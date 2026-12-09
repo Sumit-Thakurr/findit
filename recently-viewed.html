@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25362a">
+  <title>Recently Viewed — FindIt</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recent-shell{max-width:1100px;margin:48px auto;padding:0 20px}
+    .recent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .recent-card{border:1px solid #e3e6df;border-radius:14px;overflow:hidden;background:#fff}
+    .recent-card img{width:100%;height:170px;object-fit:cover}
+    .recent-card-body{padding:15px}
+    .recent-card a{color:inherit;text-decoration:none}
+    .recent-card h3{margin:0 0 7px}
+    .recent-price{font-weight:700;margin-top:10px}
+    .recent-empty{padding:28px;border:1px dashed #cbd2c7;border-radius:12px}
+  </style>
+</head>
+<body>
+  <nav class="nav shell">
+    <a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="customer-dashboard.html">My bookings</a><a href="favourites.html">Favourites</a></div>
+    <a class="profile" href="auth.html" style="display:grid;place-items:center;text-decoration:none">Login</a>
+  </nav>
+  <main class="recent-shell">
+    <p class="eyebrow">Your browsing history</p>
+    <h1>Recently viewed</h1>
+    <p>Listings you opened recently will appear here on this device.</p>
+    <div id="recentListings" class="recent-grid"><p>Loading your recently viewed listings…</p></div>
+  </main>
+  <script type="module" src="recently-viewed.js"></script>
+</body>
+</html>
