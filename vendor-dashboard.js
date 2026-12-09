@@ -6,6 +6,8 @@ const statusBox = document.getElementById("dashStatus");
 const listingSection = document.getElementById("listingSection");
 const mySection = document.getElementById("myListingsSection");
 const bookingSection = document.getElementById("bookingSection");
+const vendorBookingStatusFilter = document.getElementById("vendorBookingStatusFilter");
+vendorBookingStatusFilter.addEventListener("change", () => filterVendorBookings());
 const form = document.getElementById("listingForm");
 const saveButton = document.getElementById("saveListing");
 const photoInput = document.getElementById("listingPhotos");
@@ -125,6 +127,20 @@ async function loadMyListings() {
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
 }
 
+function filterVendorBookings() {
+  const selected = vendorBookingStatusFilter.value;
+  const cards = [...document.querySelectorAll("#bookingRequests .vendor-booking-item")];
+  cards.forEach(card => { card.hidden = selected !== "all" && card.dataset.status !== selected; });
+  const visible = cards.some(card => !card.hidden);
+  let empty = document.querySelector("#bookingRequests .filter-empty");
+  if (!visible && cards.length && !empty) {
+    empty = document.createElement("p");
+    empty.className = "filter-empty";
+    empty.textContent = "No booking requests found for this status.";
+    document.getElementById("bookingRequests").appendChild(empty);
+  } else if (visible && empty) empty.remove();
+}
+
 async function loadBookingRequests() {
   const host = document.getElementById("bookingRequests");
   try {
@@ -140,12 +156,15 @@ async function loadBookingRequests() {
     bookingDocs.forEach(item => {
       const data = item.data();
       const card = document.createElement("article");
+      card.className = "vendor-booking-item";
+      card.dataset.status = data.status || "pending";
       const actions = data.status === "pending"
         ? `<div class="booking-actions"><button class="accept-booking" data-id="${item.id}" data-status="accepted">Accept</button><button class="reject-booking" data-id="${item.id}" data-status="rejected">Reject</button></div>`
         : "";
       card.innerHTML = `<b>${escapeHtml(data.listingName)}</b><p>Customer: ${escapeHtml(data.customerName)}</p><p>Phone: ${escapeHtml(data.customerPhone)}</p><p>Email: ${escapeHtml(data.customerEmail || "Not provided")}</p><p>Preferred date: ${escapeHtml(data.preferredDate)}</p><p>Message: ${escapeHtml(data.message || "—")}</p><p>Request status: <strong>${escapeHtml(data.status)}</strong></p>${actions}`;
       host.appendChild(card);
     });
+    filterVendorBookings();
     host.querySelectorAll("button[data-id]").forEach(button => {
       button.addEventListener("click", async () => {
         button.disabled = true;
