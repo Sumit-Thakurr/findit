@@ -25,6 +25,17 @@ async function loadListing() {
     setText("detailLocation", data.location || "Location not provided");
     setText("detailPrice", data.price === undefined ? "Contact vendor" : "₹" + data.price + " " + unit);
     setText("detailDescription", data.description || "Contact the vendor for more information.");
+    const facilities = Array.isArray(data.facilities) ? data.facilities : [];
+    const facilitiesSection = document.getElementById("facilitiesSection");
+    const facilitiesHost = document.getElementById("detailFacilities");
+    facilitiesHost.innerHTML = "";
+    facilities.forEach(name => {
+      const badge = document.createElement("span");
+      badge.textContent = "✓ " + String(name);
+      badge.style.cssText = "padding:8px 12px;border-radius:20px;background:#e8efdc;color:#344331;font-size:14px";
+      facilitiesHost.appendChild(badge);
+    });
+    facilitiesSection.hidden = facilities.length === 0;
     const gallery = document.getElementById("listingGallery");
     const imageUrls = Array.isArray(data.images) ? data.images.slice(0, 5) : [];
     if (imageUrls.length) {
