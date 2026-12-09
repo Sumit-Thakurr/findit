@@ -92,13 +92,20 @@ function renderPublicListings(listings) {
     const name = escapeHtml(String(listing.name || 'Untitled listing'));
     const location = escapeHtml(String(listing.location || 'Location not provided'));
     const price = escapeHtml(String(listing.price ?? 'Contact vendor'));
+    const firstImage = Array.isArray(listing.images) ? listing.images.find(url =>
+      typeof url === 'string' && url.startsWith('https://res.cloudinary.com/')
+    ) : '';
+    const imageMarkup = firstImage
+      ? `<img src="${escapeHtml(firstImage)}" alt="${name}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">`
+      : '';
     const unit = type.toLowerCase() === 'hotel' ? '/night'
       : type.toLowerCase() === 'taxi' ? '/ride'
       : type.toLowerCase().includes('rental') ? '/day' : '/month';
     return `
       <article class="listing">
-        <div class="photo photo-${['one', 'two', 'three'][index % 3]}">
-          <span class="tag">${escapeHtml(type)}</span>
+        <div class="photo photo-${['one', 'two', 'three'][index % 3]}" style="position:relative;overflow:hidden">
+          ${imageMarkup}
+          <span class="tag" style="z-index:1">${escapeHtml(type)}</span>
           <button type="button" class="heart findit-favorite" data-listing-id="${escapeHtml(String(listing.id))}" aria-label="Save listing" aria-pressed="${getFavoriteIds().includes(listing.id)}" style="position:absolute;right:12px;top:12px;z-index:2">${getFavoriteIds().includes(listing.id) ? '♥' : '♡'}</button>
         </div>
         <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
