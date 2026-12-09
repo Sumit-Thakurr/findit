@@ -10,5 +10,5 @@
 <nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a href="index.html">← FindIt home</a></nav>
 <main class="customer-dash"><p class="eyebrow">Your FindIt account</p><h1>My <em>Bookings</em></h1><p>Track the booking requests you have sent to vendors.</p>
 <div id="customerStatus" class="customer-card">Checking your account…</div>
-<section class="customer-card"><h2>Booking history</h2><div id="customerBookings" class="booking-list">Loading your bookings…</div></section>
+<section class="customer-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Booking history</h2><label for="bookingStatusFilter">Filter: <select id="bookingStatusFilter" style="padding:9px;border:1px solid #dfe2d9;border-radius:8px"><option value="all">All bookings</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select></label></div><div id="customerBookings" class="booking-list">Loading your bookings…</div></section>
 </main><script type="module" src="customer-dashboard.js"></script></body></html>
