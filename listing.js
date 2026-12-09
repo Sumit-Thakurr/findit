@@ -25,6 +25,20 @@ async function loadListing() {
     setText("detailLocation", data.location || "Location not provided");
     setText("detailPrice", data.price === undefined ? "Contact vendor" : "₹" + data.price + " " + unit);
     setText("detailDescription", data.description || "Contact the vendor for more information.");
+    const gallery = document.getElementById("listingGallery");
+    const imageUrls = Array.isArray(data.images) ? data.images.slice(0, 5) : [];
+    if (imageUrls.length) {
+      gallery.innerHTML = "";
+      imageUrls.forEach((url, index) => {
+        if (typeof url !== "string" || !url.startsWith("https://res.cloudinary.com/")) return;
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = (data.name || "Listing") + " photo " + (index + 1);
+        img.loading = "lazy";
+        gallery.appendChild(img);
+      });
+      gallery.hidden = gallery.children.length === 0;
+    }
     setText("vendorName", data.vendorName || "FindIt vendor");
     setText("vendorPhone", data.vendorPhone ? "Phone: " + data.vendorPhone : "Phone number not provided");
     setText("vendorEmail", data.vendorEmail ? "Email: " + data.vendorEmail : "Email not provided");
