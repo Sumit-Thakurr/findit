@@ -9,6 +9,9 @@
 <label>Location<input id="listingLocation" required maxlength="150" placeholder="Town / area"></label>
 <label>Price (INR)<input id="listingPrice" type="number" min="0" required placeholder="e.g. 1200"></label>
 <label class="wide">Description<textarea id="listingDescription" rows="3" maxlength="700" placeholder="Describe your service, facilities or vehicle"></textarea></label>
+<label class="wide">Listing photos (up to 5, JPG/PNG/WEBP; max 5 MB each)<input id="listingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small id="photoHelp">Upload clear photos of your PG, room, hotel or vehicle.</small></label>
+<div class="wide" id="photoPreview" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+<p class="wide" id="photoUploadStatus" role="status" aria-live="polite"></p>
 <div class="wide"><button class="auth-submit" id="saveListing" type="submit">Publish listing</button></div></form></section>
 <section id="myListingsSection" class="dash-card" hidden><h2>My listings</h2><div id="myListings" class="dash-list">Loading…</div></section>
 <section id="bookingSection" class="dash-card" hidden><h2>Booking requests</h2><p>Review customer requests and accept or reject them.</p><div id="bookingRequests" class="dash-list">Loading requests…</div></section>
