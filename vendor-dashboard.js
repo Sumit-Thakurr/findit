@@ -6,6 +6,7 @@ const statusBox = document.getElementById("dashStatus");
 const listingSection = document.getElementById("listingSection");
 const mySection = document.getElementById("myListingsSection");
 const bookingSection = document.getElementById("bookingSection");
+const performanceSection = document.getElementById("vendorPerformance");
 const vendorBookingStatusFilter = document.getElementById("vendorBookingStatusFilter");
 vendorBookingStatusFilter.addEventListener("change", () => filterVendorBookings());
 const form = document.getElementById("listingForm");
@@ -146,6 +147,20 @@ async function loadBookingRequests() {
   try {
     const q = query(collection(db, "bookings"), where("vendorUid", "==", vendorUser.uid));
     const snap = await getDocs(q);
+    const allBookings = snap.docs.map(item => item.data());
+    const counts = { pending: 0, accepted: 0, rejected: 0 };
+    let acceptedValue = 0;
+    allBookings.forEach(booking => {
+      const state = ["pending", "accepted", "rejected"].includes(booking.status) ? booking.status : "pending";
+      counts[state]++;
+      if (state === "accepted") acceptedValue += Number(booking.listingPrice || 0);
+    });
+    document.getElementById("vendorTotalBookings").textContent = allBookings.length;
+    document.getElementById("vendorPendingBookings").textContent = counts.pending;
+    document.getElementById("vendorAcceptedBookings").textContent = counts.accepted;
+    document.getElementById("vendorRejectedBookings").textContent = counts.rejected;
+    document.getElementById("vendorAcceptedValue").textContent = "₹" + acceptedValue.toLocaleString("en-IN");
+    performanceSection.hidden = false;
     if (snap.empty) { host.textContent = "No booking requests yet."; return; }
     host.innerHTML = "";
     const bookingDocs = snap.docs.sort((a, b) => {
