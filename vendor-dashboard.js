@@ -180,6 +180,7 @@ form.addEventListener("submit", async event => {
       location: document.getElementById("listingLocation").value.trim(),
       price: Number(document.getElementById("listingPrice").value),
       description: document.getElementById("listingDescription").value.trim(),
+      facilities: Array.from(form.querySelectorAll('input[name="listingFacilities"]:checked')).map(input => input.value),
       images: photoUrls,
       status: "active",
       createdAt: serverTimestamp()
