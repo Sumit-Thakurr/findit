@@ -159,6 +159,17 @@ if (listingSort) {
 const listingGrid = document.getElementById('listingGrid');
 if (listingGrid) {
   listingGrid.addEventListener('click', event => {
+    const listingLink = event.target.closest('a[href^="listing.html?id="]');
+    if (listingLink) {
+      const viewedId = new URL(listingLink.href).searchParams.get('id');
+      if (viewedId) {
+        let viewed = [];
+        try { viewed = JSON.parse(localStorage.getItem('findit-recently-viewed') || '[]'); } catch { viewed = []; }
+        viewed = [viewedId, ...viewed.filter(id => id !== viewedId)].slice(0, 20);
+        localStorage.setItem('findit-recently-viewed', JSON.stringify(viewed));
+      }
+      return;
+    }
     const button = event.target.closest('.findit-favorite');
     if (!button) return;
     event.preventDefault();
