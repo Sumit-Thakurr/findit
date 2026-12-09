@@ -27,11 +27,19 @@ document.getElementById('searchForm').addEventListener('submit', event => {
   const service = document.querySelector('.tab.active').dataset.service;
   const place = document.getElementById('location').value || 'your area';
   const term = place.trim().toLowerCase();
+  const minPriceValue = document.getElementById('minPrice').value;
+  const maxPriceValue = document.getElementById('maxPrice').value;
+  const minPrice = minPriceValue === '' ? null : Number(minPriceValue);
+  const maxPrice = maxPriceValue === '' ? null : Number(maxPriceValue);
   const matches = publicListings.filter(listing => {
     const type = String(listing.type || '').toLowerCase();
     const categoryMatch = type.includes(service) || (service === 'pg' && type.includes('room'));
     const textMatch = !term || [listing.name, listing.location, listing.description].some(value => String(value || '').toLowerCase().includes(term));
-    return categoryMatch && textMatch;
+    const price = Number(String(listing.price ?? '').replace(/[^0-9.]/g, ''));
+    const hasPrice = Number.isFinite(price) && price > 0;
+    const minMatch = minPrice === null || (hasPrice && price >= minPrice);
+    const maxMatch = maxPrice === null || (hasPrice && price <= maxPrice);
+    return categoryMatch && textMatch && minMatch && maxMatch;
   });
   renderPublicListings(matches);
   toast.textContent = matches.length ? `Found ${matches.length} matching listing(s).` : 'No matching listings found. Try another location or service.';
