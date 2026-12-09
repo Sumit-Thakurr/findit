@@ -16,6 +16,8 @@ const CLOUDINARY_UPLOAD_PRESET = "findit_listings";
 let vendorUser = null;
 let approvedVendorDetails = {};
 let selectedPhotos = [];
+let editingListingId = null;
+let editingListingImages = [];
 
 function showStatus(text) { statusBox.textContent = text; }
 photoInput.addEventListener("change", () => {
@@ -93,6 +95,12 @@ async function loadMyListings() {
       link.addEventListener("mouseenter", () => link.style.borderColor = "#1769aa");
       link.addEventListener("mouseleave", () => link.style.borderColor = "#ddd");
       card.appendChild(link);
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "Edit listing";
+      editButton.style.cssText = "margin:10px 0 0 14px;padding:9px 14px;border:0;border-radius:7px;background:#d4ee59;font-weight:700;cursor:pointer";
+      editButton.addEventListener("click", () => startEditingListing(item.id));
+      card.appendChild(editButton);
       host.appendChild(card);
     });
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
@@ -162,34 +170,98 @@ onAuthStateChanged(auth, async user => {
   } catch (error) { showStatus("Could not verify vendor access: " + (error.code || error.message)); }
 });
 
+async function startEditingListing(listingId) {
+  try {
+    const snap = await getDoc(doc(db, "listings", listingId));
+    if (!snap.exists() || snap.data().vendorUid !== vendorUser.uid) {
+      showStatus("This listing cannot be edited from your account.");
+      return;
+    }
+    const data = snap.data();
+    editingListingId = listingId;
+    editingListingImages = Array.isArray(data.images) ? data.images : [];
+    document.getElementById("listingName").value = data.name || "";
+    document.getElementById("listingType").value = data.type || "";
+    document.getElementById("listingLocation").value = data.location || "";
+    document.getElementById("listingPrice").value = data.price ?? "";
+    document.getElementById("listingDescription").value = data.description || "";
+    form.querySelectorAll('input[name="listingFacilities"]').forEach(input => {
+      input.checked = Array.isArray(data.facilities) && data.facilities.includes(input.value);
+    });
+    selectedPhotos = [];
+    photoInput.value = "";
+    photoPreview.innerHTML = "";
+    photoUploadStatus.textContent = editingListingImages.length
+      ? "Current photos will be kept unless you select replacement photos."
+      : "No photos currently saved.";
+    document.getElementById("listingFormTitle").textContent = "Edit listing";
+    saveButton.textContent = "Save changes";
+    document.getElementById("cancelEdit").hidden = false;
+    listingSection.scrollIntoView({behavior:"smooth", block:"start"});
+    showStatus("Editing listing. Make changes and select Save changes.");
+  } catch (error) {
+    showStatus("Could not open listing for editing: " + (error.code || error.message));
+  }
+}
+
+function cancelListingEdit() {
+  editingListingId = null;
+  editingListingImages = [];
+  form.reset();
+  selectedPhotos = [];
+  photoInput.value = "";
+  photoPreview.innerHTML = "";
+  photoUploadStatus.textContent = "";
+  document.getElementById("listingFormTitle").textContent = "Add a listing";
+  saveButton.textContent = "Publish listing";
+  document.getElementById("cancelEdit").hidden = true;
+  showStatus("Edit cancelled.");
+}
+
+document.getElementById("cancelEdit").addEventListener("click", cancelListingEdit);
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (!vendorUser) return;
   saveButton.disabled = true;
-  showStatus("Publishing your listing…");
+  showStatus(editingListingId ? "Saving listing changes…" : "Publishing your listing…");
   try {
     if (selectedPhotos.length > 5) throw new Error("Please select no more than 5 photos.");
-    const photoUrls = selectedPhotos.length ? await uploadListingPhotos(selectedPhotos) : [];
+    const photoUrls = selectedPhotos.length ? await uploadListingPhotos(selectedPhotos) : (editingListingId ? editingListingImages : []);
     const application = await getDoc(doc(db, "vendorApplications", vendorUser.uid));
     if (!application.exists() || application.data().status !== "approved") throw new Error("Your vendor approval is no longer active.");
-    await addDoc(collection(db, "listings"), {
-      vendorUid: vendorUser.uid,
-      ...approvedVendorDetails,
+    const listingData = {
       name: document.getElementById("listingName").value.trim(),
       type: document.getElementById("listingType").value,
       location: document.getElementById("listingLocation").value.trim(),
       price: Number(document.getElementById("listingPrice").value),
       description: document.getElementById("listingDescription").value.trim(),
       facilities: Array.from(form.querySelectorAll('input[name="listingFacilities"]:checked')).map(input => input.value),
-      images: photoUrls,
-      status: "active",
-      createdAt: serverTimestamp()
-    });
+      images: photoUrls
+    };
+    if (editingListingId) {
+      await updateDoc(doc(db, "listings", editingListingId), listingData);
+      showStatus("Listing updated successfully!");
+    } else {
+      await addDoc(collection(db, "listings"), {
+        vendorUid: vendorUser.uid,
+        ...approvedVendorDetails,
+        ...listingData,
+        status: "active",
+        createdAt: serverTimestamp()
+      });
+      showStatus("Listing published successfully!");
+    }
     form.reset();
     selectedPhotos = [];
+    editingListingId = null;
+    editingListingImages = [];
+    photoInput.value = "";
     photoPreview.innerHTML = "";
     photoUploadStatus.textContent = "";
-    showStatus("Listing published successfully!");
+    document.getElementById("listingFormTitle").textContent = "Add a listing";
+    saveButton.textContent = "Publish listing";
+    document.getElementById("cancelEdit").hidden = true;
     await loadMyListings();
   } catch (error) { photoUploadStatus.textContent = error.message; showStatus("Could not publish listing: " + (error.code || error.message)); }
   finally { saveButton.disabled = false; }
