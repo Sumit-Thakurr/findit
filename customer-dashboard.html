@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FindIt — My Bookings</title><link rel="stylesheet" href="style.css">
+<style>
+.customer-dash{max-width:900px;margin:42px auto;padding:0 20px 70px}.customer-card{background:#fff;border:1px solid #e5e9e2;border-radius:16px;padding:22px;margin:18px 0}.booking-list{display:grid;gap:13px}.booking-item{border:1px solid #e5e9e2;border-radius:11px;padding:16px}.booking-item p{margin:6px 0;color:#586458}.status-pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#f1f4ef;font-size:12px;font-weight:700;text-transform:capitalize}.status-pending{background:#fff4d8}.status-accepted{background:#e5f5df}.status-rejected{background:#fde8e5}.empty-state{padding:20px;background:#f5f6f1;border-radius:10px}
+</style></head>
+<body>
+<nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a href="index.html">← FindIt home</a></nav>
+<main class="customer-dash"><p class="eyebrow">Your FindIt account</p><h1>My <em>Bookings</em></h1><p>Track the booking requests you have sent to vendors.</p>
+<div id="customerStatus" class="customer-card">Checking your account…</div>
+<section class="customer-card"><h2>Booking history</h2><div id="customerBookings" class="booking-list">Loading your bookings…</div></section>
+</main><script type="module" src="customer-dashboard.js"></script></body></html>
