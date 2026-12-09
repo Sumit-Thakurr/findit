@@ -1,30 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#25362a" />
-  <title>Findit — Administrator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindIt — Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-panel{max-width:1100px;margin:48px auto;padding:24px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.admin-head h1{margin:0}.admin-message{padding:14px;border-radius:10px;background:#f1f4ef;margin:20px 0}.application-list{display:grid;gap:16px;margin-top:22px}.application-card{background:#fff;border:1px solid #e2e7df;border-radius:14px;padding:20px;box-shadow:0 4px 18px #00000008}.application-card h3{margin:0 0 8px}.application-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}.application-meta p{margin:0;color:#526052;font-size:14px}.status-pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#fff3d6;color:#805800;font-size:12px;font-weight:700}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.admin-actions button{border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:700}.approve{background:#254b32;color:white}.reject{background:#fbe8e6;color:#9a2e24}.empty-admin{padding:28px;text-align:center;color:#657065;background:#f7f8f5;border-radius:12px}
+  </style>
 </head>
-<body class="admin-body">
-  <nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><div class="admin-nav-label">Administrator workspace</div><a class="back-link" href="index.html">← View app</a></nav>
-  <main class="admin shell">
-    <div class="admin-intro"><div><p class="eyebrow">Content management</p><h1>Keep Findit<br><em>up to date.</em></h1><p>Upload your latest rooms, hotels, and taxi listings. Visitors see the updated collection instantly on this device.</p></div><div class="admin-stat"><b id="listingCount">0</b><span>active listings</span></div></div>
-    <section class="upload-card">
-      <div class="upload-icon">↑</div><h2>Upload listing data</h2><p>Drop a <b>CSV</b> or <b>JSON</b> file here, or select one from your computer.</p>
-      <input type="file" id="dataFile" accept=".csv,.json,application/json,text/csv" hidden />
-      <button id="chooseFile" class="primary-action">Choose file</button>
-      <p class="file-status" id="fileStatus">No file selected</p>
-    </section>
-    <section class="admin-grid">
-      <div class="format-card"><p class="eyebrow">Required fields</p><h2>Simple data format</h2><p>Use these column headings in a CSV file, or the same keys in a JSON array.</p><code>name, location, type, price, rating, reviews</code><p class="fine-print">Type can be PG, Hotel, or Taxi. Only name is required; all other fields are optional.</p><button class="text-button" id="downloadTemplate">Download CSV template ↓</button></div>
-      <div class="data-card"><div class="data-card-head"><div><p class="eyebrow">Current data</p><h2>Your listings</h2></div><button class="danger-button" id="clearData">Clear all</button></div><div id="dataPreview" class="data-preview"><p class="empty-state">No uploaded listings yet.</p></div></div>
-    </section>
+<body>
+  <nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><span>Administrator workspace</span><a href="index.html">← View app</a></nav>
+  <main class="admin-panel">
+    <div class="admin-head"><div><p class="eyebrow">FindIt management</p><h1>Vendor applications</h1><p>Review applications and approve genuine service providers.</p></div><button id="logoutButton" class="text-button" hidden>Sign out</button></div>
+    <div id="adminMessage" class="admin-message">Checking your account…</div>
+    <div id="applications" class="application-list"></div>
   </main>
-  <div class="toast" id="toast"></div><script src="admin.js"></script>
+  <script type="module" src="admin.js"></script>
 </body>
 </html>
-
