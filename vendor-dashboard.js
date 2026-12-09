@@ -83,7 +83,16 @@ async function loadMyListings() {
     listingDocs.forEach(item => {
       const data = item.data();
       const card = document.createElement("article");
-      card.innerHTML = `<b>${escapeHtml(data.name)}</b><p>${escapeHtml(data.type)} · ${escapeHtml(data.location)} · ₹${escapeHtml(data.price)}</p><p>Status: ${escapeHtml(data.status || "active")}</p>`;
+      card.className = "my-listing-card";
+      const link = document.createElement("a");
+      link.className = "my-listing-link";
+      link.href = "listing.html?id=" + encodeURIComponent(item.id);
+      link.setAttribute("aria-label", "Open listing: " + String(data.name || "FindIt listing"));
+      link.style.cssText = "display:block;padding:14px;border:1px solid #ddd;border-radius:10px;color:inherit;text-decoration:none;background:#fff;cursor:pointer";
+      link.innerHTML = `<b>${escapeHtml(data.name)}</b><p>${escapeHtml(data.type)} · ${escapeHtml(data.location)} · ₹${escapeHtml(data.price)}</p><p>Status: ${escapeHtml(data.status || "active")}</p><span style="color:#1769aa;font-weight:600">View listing →</span>`;
+      link.addEventListener("mouseenter", () => link.style.borderColor = "#1769aa");
+      link.addEventListener("mouseleave", () => link.style.borderColor = "#ddd");
+      card.appendChild(link);
       host.appendChild(card);
     });
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
