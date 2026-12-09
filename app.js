@@ -22,6 +22,15 @@ const toast = document.getElementById('toast');
 let publicListings = [];
 let visibleListings = [];
 document.getElementById('date').min = new Date().toISOString().split('T')[0];
+document.getElementById('clearSearchButton').addEventListener('click', () => {
+  document.getElementById('searchForm').reset();
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+  renderPublicListings(publicListings);
+  toast.textContent = 'Filters cleared. Showing all active listings.';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+});
+
 document.getElementById('searchForm').addEventListener('submit', event => {
   event.preventDefault();
   const service = document.querySelector('.tab.active').dataset.service;
