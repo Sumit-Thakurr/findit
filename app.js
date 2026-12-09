@@ -1,3 +1,5 @@
+import { auth, db } from "./firebase.js";
+
 const tabs = document.querySelectorAll('.tab');
 const serviceCopy = {
   pg: { place: 'Where do you want to live?', date: 'Move-in date', guest: 'Residents', placeholder: 'Search a neighbourhood or city', toast: 'Searching for beautiful rooms around' },
