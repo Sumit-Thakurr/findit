@@ -2,9 +2,16 @@ import { db } from "./firebase.js";
 import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const host = document.getElementById("recentListings");
+const clearButton = document.getElementById("clearRecentBtn");
 const escapeHtml = value => String(value ?? "").replace(/[&<>'"]/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
 })[character]);
+
+clearButton?.addEventListener("click", () => {
+  localStorage.removeItem("findit-recently-viewed");
+  host.innerHTML = '<div class="recent-empty">Your recently viewed history has been cleared. <a href="index.html">Explore FindIt</a>.</div>';
+  clearButton.disabled = true;
+});
 
 async function loadRecentlyViewed() {
   let ids = [];
@@ -13,6 +20,7 @@ async function loadRecentlyViewed() {
 
   if (!Array.isArray(ids) || !ids.length) {
     host.innerHTML = '<div class="recent-empty">You have not viewed any listings yet. <a href="index.html">Explore FindIt</a>.</div>';
+    if (clearButton) clearButton.disabled = true;
     return;
   }
 
