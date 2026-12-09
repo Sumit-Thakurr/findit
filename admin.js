@@ -1,30 +1,65 @@
-const storageKey = 'findit-listings';
-const input = document.getElementById('dataFile');
-const preview = document.getElementById('dataPreview');
-const count = document.getElementById('listingCount');
-const toast = document.getElementById('toast');
-let listings = JSON.parse(localStorage.getItem(storageKey) || '[]');
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { doc, getDoc, collection, getDocs, query, orderBy, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-function notify(message) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3200); }
-function cleanText(value) { return String(value ?? '').trim(); }
-function render() {
-  count.textContent = listings.length;
-  preview.innerHTML = listings.length ? `<table><thead><tr><th>Name</th><th>Type</th><th>Location</th><th>Price</th></tr></thead><tbody>${listings.map(item => `<tr><td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.type || '—')}</td><td>${escapeHtml(item.location || '—')}</td><td>₹${escapeHtml(item.price || '—')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty-state">No uploaded listings yet.</p>';
-}
-function escapeHtml(value) { return cleanText(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]); }
-function parseCsv(text) {
-  const lines = text.trim().split(/\r?\n/); if (lines.length < 2) throw new Error('Your CSV needs a heading row and at least one listing.');
-  const headers = lines.shift().split(',').map(header => header.trim().toLowerCase());
-  return lines.filter(Boolean).map(line => { const fields = line.split(','); return Object.fromEntries(headers.map((header, i) => [header, cleanText(fields[i])])); });
-}
-function validate(data) {
-  if (!Array.isArray(data)) throw new Error('JSON files must contain an array of listings.');
-  const valid = data.map(item => ({name: cleanText(item.name), location: cleanText(item.location), type: cleanText(item.type), price: cleanText(item.price), rating: cleanText(item.rating), reviews: cleanText(item.reviews)})).filter(item => item.name);
-  if (!valid.length) throw new Error('Add at least one listing with a name.'); return valid;
-}
-document.getElementById('chooseFile').addEventListener('click', () => input.click());
-input.addEventListener('change', async () => { const file = input.files[0]; if (!file) return; document.getElementById('fileStatus').textContent = file.name; try { const text = await file.text(); const raw = file.name.toLowerCase().endsWith('.json') ? JSON.parse(text) : parseCsv(text); listings = validate(raw); localStorage.setItem(storageKey, JSON.stringify(listings)); render(); notify(`${listings.length} listings are now live in Findit.`); } catch (error) { notify(error.message || 'We could not read that file.'); } });
-document.getElementById('clearData').addEventListener('click', () => { listings = []; localStorage.removeItem(storageKey); render(); notify('Uploaded listings cleared.'); });
-document.getElementById('downloadTemplate').addEventListener('click', () => { const blob = new Blob(['name,location,type,price,rating,reviews\nOlive House Residency,Koramangala,PG,9800,4.8,124\nSunset Suites,Goa,Hotel,4200,4.7,68'], {type: 'text/csv'}); const link = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: 'findit-listing-template.csv'}); link.click(); URL.revokeObjectURL(link.href); });
-render();
+const message = document.getElementById("adminMessage");
+const list = document.getElementById("applications");
+const logoutButton = document.getElementById("logoutButton");
 
+function say(text) { message.textContent = text; }
+function safe(value) { return String(value ?? "—").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c])); }
+
+async function loadApplications() {
+  list.innerHTML = '<p class="empty-admin">Loading vendor applications…</p>';
+  try {
+    const q = query(collection(db, "vendorApplications"), orderBy("submittedAt", "desc"));
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) { list.innerHTML = '<p class="empty-admin">No vendor applications received yet.</p>'; return; }
+    list.innerHTML = "";
+    snapshot.forEach(item => {
+      const data = item.data();
+      const status = data.status || "pending";
+      const card = document.createElement("article");
+      card.className = "application-card";
+      card.innerHTML = `<h3>${safe(data.businessName)}</h3><span class="status-pill">${safe(status.toUpperCase())}</span>
+        <div class="application-meta">
+          <p><b>Owner:</b> ${safe(data.ownerName)}</p><p><b>Email:</b> ${safe(data.email)}</p>
+          <p><b>Phone:</b> ${safe(data.phone)}</p><p><b>Service:</b> ${safe(data.serviceType)}</p>
+          <p><b>Location:</b> ${safe(data.location)}</p></div><p>${safe(data.description)}</p>
+        ${status === "pending" ? '<div class="admin-actions"><button class="approve" data-action="approved">Approve vendor</button><button class="reject" data-action="rejected">Reject</button></div>' : ""}`;
+      card.querySelectorAll("button[data-action]").forEach(button => button.addEventListener("click", async () => {
+        const nextStatus = button.dataset.action;
+        if (!confirm("Are you sure you want to " + nextStatus + " this application?")) return;
+        button.disabled = true;
+        try {
+          await updateDoc(doc(db, "vendorApplications", item.id), {status: nextStatus, reviewedAt: serverTimestamp(), reviewedBy: auth.currentUser.uid});
+          say("Application " + nextStatus + ".");
+          await loadApplications();
+        } catch (error) { say("Could not update application: " + (error.code || error.message)); button.disabled = false; }
+      }));
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.innerHTML = "";
+    say("Could not load applications: " + (error.code || error.message) + ". Check the Firestore rules.");
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    say("Please sign in with the administrator account first.");
+    list.innerHTML = '<p class="empty-admin"><a href="auth.html">Go to FindIt login</a>, then return here.</p>';
+    logoutButton.hidden = true; return;
+  }
+  logoutButton.hidden = false;
+  say("Verifying administrator permissions…");
+  try {
+    const adminDoc = await getDoc(doc(db, "admins", user.uid));
+    if (!adminDoc.exists() || adminDoc.data().role !== "admin") {
+      say("Access denied. This account is not registered as a FindIt administrator."); list.innerHTML = ""; return;
+    }
+    say("Administrator verified. Vendor applications are shown below.");
+    await loadApplications();
+  } catch (error) { say("Could not verify admin access: " + (error.code || error.message)); }
+});
+logoutButton.addEventListener("click", async () => { await signOut(auth); window.location.href = "auth.html"; });
