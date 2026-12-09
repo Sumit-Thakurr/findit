@@ -96,6 +96,7 @@ async function loadPublicListings() {
         : type.toLowerCase().includes('rental') ? '/day' : '/month';
 
       return `
+        <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
         <article class="listing">
           <div class="photo photo-${['one', 'two', 'three'][index % 3]}">
             <span class="tag">${escapeHtml(type)}</span>
@@ -106,7 +107,7 @@ async function loadPublicListings() {
             <div class="rating">Available on FindIt</div>
             <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
           </div>
-        </article>`;
+        </article></a>`;
     }).join('');
   } catch (error) {
     console.error('Could not load public listings:', error);
