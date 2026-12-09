@@ -16,6 +16,9 @@
     .recent-card h3{margin:0 0 7px}
     .recent-price{font-weight:700;margin-top:10px}
     .recent-empty{padding:28px;border:1px dashed #cbd2c7;border-radius:12px}
+    .recent-actions{display:flex;justify-content:flex-end;margin:18px 0}
+    .clear-recent-btn{border:0;border-radius:9px;padding:11px 16px;background:#25362a;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+    .clear-recent-btn:disabled{opacity:.5;cursor:not-allowed}
   </style>
 </head>
 <body>
@@ -28,6 +31,9 @@
     <p class="eyebrow">Your browsing history</p>
     <h1>Recently viewed</h1>
     <p>Listings you opened recently will appear here on this device.</p>
+    <div class="recent-actions">
+      <button id="clearRecentBtn" class="clear-recent-btn" type="button">Clear history</button>
+    </div>
     <div id="recentListings" class="recent-grid"><p>Loading your recently viewed listings…</p></div>
   </main>
   <script type="module" src="recently-viewed.js"></script>
