@@ -1,4 +1,4 @@
-name: Deploy Findit to GitHub Pages
+name: Deploy FindIt to GitHub Pages
 
 on:
   push:
@@ -29,9 +29,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-          name: findit-site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: findit-site
