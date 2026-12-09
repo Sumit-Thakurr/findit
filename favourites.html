@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25362a">
+<title>My Favourites — FindIt</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.favourites-shell{max-width:1100px;margin:50px auto;padding:0 20px}
+.favourites-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.favourites-head h1{margin:0}
+.favourite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.favourite-card{background:#fff;border:1px solid #e5e7e5;border-radius:14px;overflow:hidden}
+.favourite-card img{width:100%;height:180px;object-fit:cover;display:block}
+.favourite-card-body{padding:16px}
+.favourite-card h3{margin:0 0 8px}
+.favourite-actions{display:flex;gap:10px;margin-top:14px;align-items:center}
+.favourite-actions a,.favourite-actions button{padding:9px 13px;border-radius:8px;border:1px solid #ddd;background:#fff;text-decoration:none;color:inherit;cursor:pointer}
+.empty-favourites{padding:28px;background:#f7f8f6;border-radius:12px}
+</style>
+</head>
+<body>
+<nav class="nav shell">
+<a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a>
+<div class="nav-links"><a href="index.html">Explore</a><a href="customer-dashboard.html">My bookings</a><a href="favourites.html">Favourites</a><a href="vendor.html">Become a vendor</a></div>
+<a class="profile" href="auth.html" style="display:grid;place-items:center;text-decoration:none">Account</a>
+</nav>
+<main class="favourites-shell">
+<div class="favourites-head"><div><p class="eyebrow">Your saved places</p><h1>My Favourites ♥</h1></div><a href="index.html">Explore listings →</a></div>
+<div id="favouritesGrid" class="favourite-grid"><p>Loading your saved listings…</p></div>
+</main>
+<script type="module" src="favourites.js"></script>
+</body>
+</html>
