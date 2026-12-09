@@ -8,10 +8,63 @@ const mySection = document.getElementById("myListingsSection");
 const bookingSection = document.getElementById("bookingSection");
 const form = document.getElementById("listingForm");
 const saveButton = document.getElementById("saveListing");
+const photoInput = document.getElementById("listingPhotos");
+const photoPreview = document.getElementById("photoPreview");
+const photoUploadStatus = document.getElementById("photoUploadStatus");
+const CLOUDINARY_CLOUD_NAME = "depg6lz3";
+const CLOUDINARY_UPLOAD_PRESET = "findit_listings";
 let vendorUser = null;
 let approvedVendorDetails = {};
+let selectedPhotos = [];
 
 function showStatus(text) { statusBox.textContent = text; }
+photoInput.addEventListener("change", () => {
+  selectedPhotos = Array.from(photoInput.files || []);
+  photoPreview.innerHTML = "";
+  photoUploadStatus.textContent = "";
+  if (selectedPhotos.length > 5) {
+    photoUploadStatus.textContent = "Please select a maximum of 5 photos.";
+    photoInput.value = "";
+    selectedPhotos = [];
+    return;
+  }
+  for (const file of selectedPhotos) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      photoUploadStatus.textContent = "Only JPG, PNG or WEBP photos up to 5 MB each are allowed.";
+      photoInput.value = "";
+      selectedPhotos = [];
+      photoPreview.innerHTML = "";
+      return;
+    }
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.alt = "Selected listing photo preview";
+    img.style.cssText = "width:100px;height:80px;object-fit:cover;border-radius:8px";
+    photoPreview.appendChild(img);
+  }
+});
+
+async function uploadListingPhotos(files) {
+  const urls = [];
+  for (let i = 0; i < files.length; i++) {
+    photoUploadStatus.textContent = `Uploading photo ${i + 1} of ${files.length}…`;
+    const body = new FormData();
+    body.append("file", files[i]);
+    body.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    body.append("folder", "findit/listings");
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      method: "POST",
+      body
+    });
+    const result = await response.json();
+    if (!response.ok || !result.secure_url) {
+      throw new Error(result.error?.message || "Photo upload failed. Check your Cloudinary unsigned preset.");
+    }
+    urls.push(result.secure_url);
+  }
+  return urls;
+}
+
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c])); }
 
 async function loadMyListings() {
@@ -100,6 +153,8 @@ form.addEventListener("submit", async event => {
   saveButton.disabled = true;
   showStatus("Publishing your listing…");
   try {
+    if (selectedPhotos.length > 5) throw new Error("Please select no more than 5 photos.");
+    const photoUrls = selectedPhotos.length ? await uploadListingPhotos(selectedPhotos) : [];
     const application = await getDoc(doc(db, "vendorApplications", vendorUser.uid));
     if (!application.exists() || application.data().status !== "approved") throw new Error("Your vendor approval is no longer active.");
     await addDoc(collection(db, "listings"), {
@@ -110,13 +165,17 @@ form.addEventListener("submit", async event => {
       location: document.getElementById("listingLocation").value.trim(),
       price: Number(document.getElementById("listingPrice").value),
       description: document.getElementById("listingDescription").value.trim(),
+      images: photoUrls,
       status: "active",
       createdAt: serverTimestamp()
     });
     form.reset();
+    selectedPhotos = [];
+    photoPreview.innerHTML = "";
+    photoUploadStatus.textContent = "";
     showStatus("Listing published successfully!");
     await loadMyListings();
-  } catch (error) { showStatus("Could not publish listing: " + (error.code || error.message)); }
+  } catch (error) { photoUploadStatus.textContent = error.message; showStatus("Could not publish listing: " + (error.code || error.message)); }
   finally { saveButton.disabled = false; }
 });
 // Booking requests are sorted client-side to avoid a composite Firestore index.
