@@ -15,3 +15,6 @@ Findit is a multi-service booking application for PG rooms, taxis, and hotels.
 - Customer bookings: `customer-dashboard.html`
 - Vendor workspace: `vendor-dashboard.html`
 - Admin workspace: `admin.html`
+
+
+<!-- Trigger a clean GitHub Pages deployment. -->
