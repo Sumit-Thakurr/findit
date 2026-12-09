@@ -1,0 +1,64 @@
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const statusBox = document.getElementById("customerStatus");
+const bookingsHost = document.getElementById("customerBookings");
+
+function readableDate(value) {
+  if (!value) return "Not specified";
+  if (typeof value === "string") return value;
+  if (value.toDate) return value.toDate().toLocaleString();
+  return "Not specified";
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.href = "auth.html";
+    return;
+  }
+  statusBox.textContent = "Signed in as " + (user.email || "FindIt customer");
+  bookingsHost.textContent = "Loading your bookings…";
+  try {
+    const request = query(collection(db, "bookings"), where("customerUid", "==", user.uid));
+    const snapshot = await getDocs(request);
+    if (snapshot.empty) {
+      bookingsHost.innerHTML = '<div class="empty-state">You have not sent any booking requests yet. Explore FindIt and book a service to see it here.</div>';
+      return;
+    }
+    const docs = snapshot.docs.sort((a, b) => {
+      const aTime = a.data().createdAt?.toMillis?.() || 0;
+      const bTime = b.data().createdAt?.toMillis?.() || 0;
+      return bTime - aTime;
+    });
+    bookingsHost.innerHTML = "";
+    docs.forEach(item => {
+      const booking = item.data();
+      const status = ["pending", "accepted", "rejected"].includes(booking.status) ? booking.status : "pending";
+      const card = document.createElement("article");
+      card.className = "booking-item";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <h3>${escapeHtml(booking.listingName || "Service booking")}</h3>
+          <span class="status-pill status-${status}">${status}</span>
+        </div>
+        <p><strong>Service:</strong> ${escapeHtml(booking.listingType || "—")}</p>
+        <p><strong>Location:</strong> ${escapeHtml(booking.listingLocation || "—")}</p>
+        <p><strong>Preferred date:</strong> ${escapeHtml(readableDate(booking.preferredDate))}</p>
+        <p><strong>Request sent:</strong> ${escapeHtml(readableDate(booking.createdAt))}</p>
+        ${booking.message ? `<p><strong>Your message:</strong> ${escapeHtml(booking.message)}</p>` : ""}
+        ${status === "pending" ? "<p>Your request is waiting for the vendor's response.</p>" : status === "accepted" ? "<p>Your request has been accepted. Contact the vendor using the listing details.</p>" : "<p>The vendor declined this request.</p>"}
+      `;
+      bookingsHost.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Could not load customer bookings:", error);
+    bookingsHost.textContent = "Could not load bookings: " + (error.code || error.message);
+  }
+});
