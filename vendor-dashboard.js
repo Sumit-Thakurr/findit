@@ -71,7 +71,7 @@ async function loadMyListings() {
   const host = document.getElementById("myListings");
   try {
     // Filter by vendor first; sort locally to avoid a Firestore composite index.
-    const q = query(collection(db, "listings"), where("vendorUid", "==", vendorUser.uid));
+    const q = query(collection(db, "listings"), where("vendorUid", "==", vendorUser.uid), where("status", "==", "active"));
     const snap = await getDocs(q);
     if (snap.empty) { host.textContent = "You have not published any listings yet."; return; }
     host.innerHTML = "";
