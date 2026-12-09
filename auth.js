@@ -46,6 +46,7 @@ async function ensureCustomerProfile(user, fullName = "") {
       createdAt: serverTimestamp()
     });
   }
+  return profile.exists() ? "Existing customer profile found." : "Customer profile successfully saved to Firestore.";
 }
 
 function setMode(register) {
@@ -70,46 +71,43 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
   showMessage(isRegisterMode ? "Creating your account…" : "Logging you in…");
-
   try {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-
+    let user;
     if (isRegisterMode) {
-      const fullName = nameInput.value.trim();
       const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await ensureCustomerProfile(credential.user, fullName);
-      showMessage("Account and customer profile created successfully.");
+      user = credential.user;
     } else {
       const credential = await signInWithEmailAndPassword(auth, email, password);
-      await ensureCustomerProfile(credential.user);
-      showMessage("Login successful. Your customer profile is saved in Firestore.");
+      user = credential.user;
     }
+    const result = await ensureCustomerProfile(user, isRegisterMode ? nameInput.value.trim() : "");
+    showMessage(isRegisterMode ? "Account created. " + result : "Login successful. " + result);
   } catch (error) {
-    console.error("FindIt authentication/profile error:", error);
-    const messages = {
-      "auth/email-already-in-use": "This email already has an account. Try logging in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Choose a stronger password with at least 6 characters.",
-      "auth/invalid-credential": "Email or password is incorrect. Please try again.",
-      "permission-denied": "Firestore denied access. Check the users collection rules.",
-      "unavailable": "Firebase is temporarily unavailable. Check your connection and try again."
-    };
-    showMessage(
-      messages[error.code] || `Could not save the customer profile: ${error.code || error.message}`,
-      true
-    );
+    console.error("FindIt profile save failed:", error);
+    showMessage("Firestore/profile error: " + (error.code || error.message), true);
   } finally {
     submitButton.disabled = false;
   }
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   const isSignedIn = Boolean(user);
   form.style.display = isSignedIn ? "none" : "grid";
   modeSwitch.style.display = isSignedIn ? "none" : "inline-block";
   signedInPanel.style.display = isSignedIn ? "block" : "none";
-  if (user) signedInEmail.textContent = user.email || "Signed-in user";
+  if (!user) return;
+
+  signedInEmail.textContent = user.email || "Signed-in user";
+  showMessage("Signed in. Checking your Firestore customer profile…");
+  try {
+    const result = await ensureCustomerProfile(user);
+    showMessage(result);
+  } catch (error) {
+    console.error("FindIt profile check failed:", error);
+    showMessage("Signed in, but Firestore failed: " + (error.code || error.message), true);
+  }
 });
 
 signOutButton.addEventListener("click", async () => {
