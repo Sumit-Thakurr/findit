@@ -41,6 +41,12 @@ onAuthStateChanged(auth, async user => {
     docs.forEach(item => {
       const booking = item.data();
       const status = ["pending", "accepted", "rejected"].includes(booking.status) ? booking.status : "pending";
+      const phone = String(booking.vendorPhone || "");
+      const email = String(booking.vendorEmail || "");
+      const phoneLink = phone ? "tel:" + phone.replace(/[^+0-9]/g, "") : "";
+      const contactHtml = phone || email
+        ? `<div class="vendor-contact"><strong>Vendor: ${escapeHtml(booking.vendorName || "FindIt vendor")}</strong><div class="contact-actions">${phone ? `<a class="contact-button" href="${escapeHtml(phoneLink)}">Call vendor · ${escapeHtml(phone)}</a>` : ""}${email ? `<a class="contact-button secondary" href="mailto:${escapeHtml(email)}">Email vendor</a>` : ""}</div></div>`
+        : '<p class="muted-contact">Vendor contact details are not saved for this older booking. Open the listing to check available details.</p>';
       const card = document.createElement("article");
       card.className = "booking-item";
       card.innerHTML = `
@@ -53,7 +59,8 @@ onAuthStateChanged(auth, async user => {
         <p><strong>Preferred date:</strong> ${escapeHtml(readableDate(booking.preferredDate))}</p>
         <p><strong>Request sent:</strong> ${escapeHtml(readableDate(booking.createdAt))}</p>
         ${booking.message ? `<p><strong>Your message:</strong> ${escapeHtml(booking.message)}</p>` : ""}
-        ${status === "pending" ? "<p>Your request is waiting for the vendor's response.</p>" : status === "accepted" ? "<p>Your request has been accepted. Contact the vendor using the listing details.</p>" : "<p>The vendor declined this request.</p>"}
+        ${contactHtml}
+        ${status === "pending" ? "<p>Your request is waiting for the vendor's response.</p>" : status === "accepted" ? "<p>Your request has been accepted.</p>" : "<p>The vendor declined this request.</p>"}
       `;
       bookingsHost.appendChild(card);
     });
