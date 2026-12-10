@@ -126,3 +126,28 @@
   .quick-card h3{font-size:20px}
 }
 @media(max-width:460px){.quick-grid{grid-template-columns:1fr}.quick-card{min-height:205px}}
+
+
+/* Global premium imagery refresh — avoid region-specific taxi and hill-stay visuals */
+.hero{
+  background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=88');
+  background-position:center 48%;
+}
+.pg-card{
+  background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=88');
+}
+.taxi-card{
+  background-image:url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1100&q=88');
+}
+.hotel-card{
+  background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=88');
+}
+.local-card{
+  background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=88');
+}
+.quick-card{
+  background-size:cover;
+  background-position:center;
+}
+.taxi-card{background-position:center 58%}
+.hotel-card{background-position:center 52%}
