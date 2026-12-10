@@ -991,3 +991,48 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
 .quick-card .card-art{z-index:0!important}
 .quick-card:before{z-index:1!important}
 .quick-card>div:not(.card-art){position:relative!important;z-index:2!important}
+
+/* Two-tier FindIt header: white brand/contact row + translucent green services row */
+.site-header{position:sticky!important;top:0!important;z-index:1200!important;width:100%!important;box-shadow:0 5px 22px rgba(16,55,33,.09)!important}
+.topbar{background:#fff!important;color:#173b28!important;border-bottom:1px solid #e8eee8!important}
+.topbar-inner{height:70px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+.topbar .brand{color:#174b35!important;font-size:26px!important}
+.topbar .brand-mark{background:#176b3a!important;color:#fff!important}
+.topbar-actions{display:flex!important;align-items:center!important;gap:34px!important}
+.topbar-actions a{color:#294b36!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important}
+.topbar-actions a:hover{color:#23864a!important}
+.topbar-actions .top-login{background:#176b3a!important;color:#fff!important;padding:10px 24px!important;border-radius:9px!important}
+.servicebar{background:rgba(23,107,58,.96)!important;transition:background .25s ease,backdrop-filter .25s ease!important}
+.site-header.is-scrolled .servicebar{background:rgba(16,77,44,.78)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+.servicebar-inner{min-height:58px!important;display:flex!important;align-items:center!important}
+.service-links{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;flex-wrap:nowrap!important}
+.service-links a{color:#fff!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;padding:10px 12px!important;white-space:nowrap!important;border-radius:8px!important}
+.service-links a:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.service-links .tab{border:1px solid rgba(255,255,255,.23)!important;background:transparent!important;color:#fff!important;border-radius:9px!important;padding:10px 15px!important;font-size:13px!important;white-space:nowrap!important}
+.service-links .tab.active{background:#fff!important;color:#176b3a!important;border:1px solid #fff!important;box-shadow:0 4px 12px rgba(0,0,0,.10)!important}
+.service-links .tab:hover{background:rgba(255,255,255,.17)!important;color:#fff!important}
+.service-links .tab.active:hover{background:#fff!important;color:#176b3a!important}
+.mobile-menu-toggle{display:none!important;background:transparent!important;border:0!important}
+.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#738b7c!important}
+.hero-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;z-index:-1!important;display:block!important;filter:none!important;opacity:1!important}
+.hero:before{display:none!important;content:none!important}
+.hero .glow{display:none!important}
+.hero-copy{position:relative!important;z-index:1!important}
+.quick-card .card-art{z-index:0!important}
+.quick-card .card-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;opacity:1!important;filter:none!important}
+.quick-card:before{z-index:1!important}
+.quick-card>div:not(.card-art){position:relative!important;z-index:2!important}
+@media(max-width:1050px){.service-links{gap:4px!important}.service-links a{padding:9px 8px!important}.service-links .tab{padding:9px 10px!important}}
+@media(max-width:760px){
+ .topbar-inner{height:64px!important}
+ .topbar-actions{gap:12px!important}
+ .topbar-actions a:not(.top-login){display:none!important}
+ .mobile-menu-toggle{display:flex!important;flex-direction:column!important;gap:5px!important;padding:9px!important;cursor:pointer!important}
+ .mobile-menu-toggle span{display:block!important;width:23px!important;height:2px!important;background:#176b3a!important}
+ .servicebar-inner{padding:0!important}
+ .service-links{display:none!important;flex-wrap:wrap!important;padding:12px 18px!important;background:rgba(16,77,44,.97)!important}
+ .service-links.is-open{display:flex!important}
+ .service-links a{color:#fff!important}
+ .service-links .tab{flex:1 1 calc(50% - 8px)!important}
+ .hero{min-height:530px!important}
+}
