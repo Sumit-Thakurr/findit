@@ -1172,3 +1172,89 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
 .hero{padding-top:0!important}
 .hero-photo{object-position:center 48%!important}
 @media(max-width:760px){.site-header{position:sticky!important}.topbar{background:#fff!important}.topbar .brand{color:#087f83!important}.topbar .brand-mark{background:#087f83!important;color:#fff!important}.topbar-actions a{color:#244b37!important}.topbar-actions .top-login{background:#087f83!important;color:#fff!important}.mobile-menu-toggle{background:#eef8f7!important;border:1px solid #d5ecea!important}.mobile-menu-toggle span{background:#087f83!important}.hero{padding-top:0!important;min-height:560px!important}}
+
+
+/* FindIt homepage visual refresh based on the supplied reference. Keep existing service data and search form. */
+.site-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;width:100%!important;z-index:2000!important;background:#fff!important;box-shadow:0 2px 12px rgba(20,60,42,.08)!important}
+.topbar{background:#fff!important;border:0!important;box-shadow:none!important}
+.topbar-inner{height:82px!important;min-height:82px!important;display:flex!important;align-items:center!important}
+.topbar .brand{display:flex!important;align-items:center!important;gap:9px!important;color:#16743b!important;text-decoration:none!important;text-shadow:none!important;font-size:inherit!important;letter-spacing:normal!important;font-weight:700!important}
+.brand-mountain{display:block!important;width:62px!important;height:48px!important;flex:0 0 62px!important}
+.brand-word-wrap{display:flex!important;flex-direction:column!important;line-height:1!important}
+.brand-word-wrap strong{font-size:32px!important;font-weight:800!important;letter-spacing:-1.3px!important;color:#16743b!important}
+.brand-word-wrap small{font-size:10px!important;letter-spacing:.1px!important;color:#52665a!important;margin-top:4px!important;font-weight:500!important}
+.topbar .brand-mark{display:none!important}
+.topbar-actions{display:flex!important;align-items:center!important;gap:34px!important}
+.topbar-actions a{color:#202820!important;text-shadow:none!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important}
+.topbar-actions a:hover{color:#16743b!important}
+.topbar-actions .top-login{color:#16743b!important;background:#fff!important;border:1px solid #83b697!important;border-radius:8px!important;padding:10px 20px!important;backdrop-filter:none!important}
+.topbar-actions .top-login:hover{background:#f0f8f2!important}
+.servicebar{background:linear-gradient(90deg,#075f43 0%,#08774c 50%,#075f43 100%)!important;box-shadow:0 3px 10px rgba(0,55,34,.16)!important}
+.servicebar-inner{min-height:54px!important}
+.service-links{justify-content:center!important;gap:clamp(28px,5vw,76px)!important}
+.service-links a{font-size:15px!important;font-weight:700!important;padding:16px 0!important;color:#fff!important}
+.service-links a.header-vendor-link{margin-left:0!important;background:transparent!important;color:#fff!important;padding:16px 0!important;border-radius:0!important}
+.service-links a:hover,.service-links a.header-vendor-link:hover{color:#d7f6df!important;background:transparent!important}
+.site-header.is-scrolled{background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+.site-header.is-scrolled .topbar{background:rgba(255,255,255,.88)!important}
+.site-header.is-scrolled .servicebar{background:rgba(5,103,69,.94)!important}
+.hero{position:relative!important;height:430px!important;min-height:430px!important;padding:0!important;overflow:hidden!important}
+.hero-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 45%!important;filter:none!important;opacity:1!important}
+.hero:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(4,35,48,.72) 0%,rgba(4,35,48,.38) 43%,rgba(4,35,48,.04) 100%)!important;pointer-events:none!important}
+.hero-copy{position:relative!important;z-index:2!important;padding-top:74px!important;padding-bottom:35px!important}
+.hero-copy .eyebrow{display:inline-flex!important;background:rgba(255,255,255,.92)!important;color:#176b3a!important;border-radius:5px!important;padding:7px 12px!important;font-size:12px!important;font-weight:800!important;letter-spacing:.4px!important}
+.hero-copy h1{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(40px,4.2vw,58px)!important;line-height:1.08!important;max-width:620px!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.18)!important;margin:14px 0 15px!important}
+.hero-copy h1 em{font-style:normal!important;color:#fff!important}
+.hero-text{max-width:520px!important;color:#fff!important;font-size:18px!important;line-height:1.55!important;text-shadow:0 1px 8px rgba(0,0,0,.25)!important}
+.hero-trust{color:#fff!important}
+.glow{display:none!important}
+/* Keep the FindIt-specific PG / Taxi / Hotels / Local Services tabs and original search-panel structure. */
+.search-wrap{position:relative!important;z-index:5!important;margin-top:-48px!important;background:#fff!important;border:1px solid #e7eee9!important;border-radius:14px!important;padding:16px 20px 20px!important;box-shadow:0 10px 28px rgba(22,62,42,.14)!important}
+.search-panel{background:#fff!important;box-shadow:none!important;border:0!important}
+.service-tabs{display:flex!important;gap:10px!important;border-bottom:1px solid #e8eee9!important;margin-bottom:14px!important;padding-bottom:10px!important}
+.service-tabs .tab{border-radius:8px!important}
+.quick-section{padding-top:34px!important}
+.quick-section .section-heading{justify-content:center!important;text-align:center!important;margin-bottom:20px!important}
+.quick-section .section-heading>div{width:100%!important}
+.quick-section .section-heading .eyebrow{color:#16743b!important;font-size:12px!important;font-weight:800!important;letter-spacing:1px!important}
+.quick-section .section-heading h2{font-family:'Playfair Display',Georgia,serif!important;font-size:30px!important;color:#17231c!important}
+.quick-section .arrow-control{display:none!important}
+.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+.quick-card{position:relative!important;display:block!important;height:230px!important;min-height:230px!important;overflow:hidden!important;border:0!important;border-radius:12px!important;background:#183d2c!important;box-shadow:0 5px 16px rgba(17,55,34,.13)!important}
+.quick-card:before{display:none!important}
+.quick-card .card-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;overflow:hidden!important}
+.quick-card .card-art:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.02) 25%,rgba(0,0,0,.76) 100%)!important}
+.quick-card .card-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;opacity:1!important;filter:none!important;transition:transform .45s ease!important}
+.quick-card:hover .card-art img{transform:scale(1.045)!important}
+.quick-card>div:not(.card-art){position:absolute!important;z-index:2!important;left:0!important;right:0!important;bottom:0!important;padding:16px 18px 18px!important;background:transparent!important;display:block!important;min-height:0!important;color:#fff!important}
+.quick-card p{margin:0 0 5px!important;color:#fff!important;font-size:13px!important;font-weight:500!important}
+.quick-card h3{margin:0 0 6px!important;color:#fff!important;font-family:'Playfair Display',Georgia,serif!important;font-size:21px!important;font-weight:700!important}
+.quick-card .card-link{display:inline-flex!important;color:#fff!important;border:0!important;margin:0!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important}
+.quick-card .card-link span{margin-left:6px!important}
+@media(max-width:900px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.service-links{gap:24px!important}}
+@media(max-width:760px){
+ .topbar-inner{height:68px!important;min-height:68px!important;padding:0 16px!important}
+ .brand-mountain{width:46px!important;height:38px!important;flex-basis:46px!important}
+ .brand-word-wrap strong{font-size:25px!important}
+ .brand-word-wrap small{font-size:8px!important}
+ .topbar-actions{gap:8px!important}
+ .topbar-actions a:not(.top-login){display:none!important}
+ .topbar-actions .top-login{display:inline-flex!important;padding:8px 13px!important}
+ .mobile-menu-toggle{display:flex!important;background:#f0f7f1!important;border:1px solid #d7e8da!important}
+ .mobile-menu-toggle span{background:#176b3a!important}
+ .servicebar-inner{padding:0!important}
+ .service-links{display:none!important;position:absolute!important;top:68px!important;left:0!important;right:0!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px 18px 14px!important;background:#075f43!important}
+ .service-links.is-open{display:flex!important}
+ .service-links a,.service-links a.header-vendor-link{padding:13px 8px!important;margin:0!important}
+ .hero{height:390px!important;min-height:390px!important}
+ .hero-copy{padding:55px 20px 20px!important}
+ .hero-copy h1{font-size:38px!important}
+ .hero-text{font-size:15px!important}
+ .hero-trust{font-size:11px!important;gap:9px!important;flex-wrap:wrap!important}
+ .search-wrap{margin-top:-28px!important;padding:12px!important}
+ .service-tabs{overflow-x:auto!important;white-space:nowrap!important}
+ .service-tabs .tab{flex:0 0 auto!important}
+ .quick-grid{grid-template-columns:1fr!important;gap:14px!important}
+ .quick-card{height:220px!important;min-height:220px!important}
+ .quick-section .section-heading h2{font-size:25px!important}
+}
