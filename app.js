@@ -350,24 +350,3 @@ if (accountNavLink) {
   });
 }
 
-
-// Show a compact business-growth bar after the visitor scrolls down.
-const businessScrollBar = document.getElementById('businessScrollBar');
-if (businessScrollBar) {
-  const updateBusinessBar = () => businessScrollBar.classList.toggle('is-visible', window.scrollY > 240);
-  window.addEventListener('scroll', updateBusinessBar, { passive: true });
-  updateBusinessBar();
-}
-const businessPhoneForm = document.getElementById('businessPhoneForm');
-businessPhoneForm?.addEventListener('submit', event => {
-  event.preventDefault();
-  const countryCode = document.getElementById('businessCountryCode').value;
-  const phone = document.getElementById('businessPhone').value.replace(/[^0-9]/g, '');
-  if (phone.length < 7 || phone.length > 15) {
-    document.getElementById('businessPhone').setCustomValidity('Enter a valid phone number.');
-    document.getElementById('businessPhone').reportValidity();
-    return;
-  }
-  document.getElementById('businessPhone').setCustomValidity('');
-  window.location.href = 'vendor-auth.html?mode=register&phone=' + encodeURIComponent(countryCode + phone);
-});
