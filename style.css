@@ -1705,3 +1705,81 @@ footer a:hover{color:var(--findit-orange)!important}
  .site-header .servicebar-inner{padding:0 20px!important}
  .site-header .service-links{width:100%!important;justify-content:center!important;gap:clamp(10px,2vw,22px)!important}
 }
+
+
+/* Unified FindIt navigation: all requested links in one clean row */
+@media(min-width:761px){
+ .site-header{
+   position:sticky!important;top:0!important;z-index:1000!important;
+   display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+   width:100%!important;min-height:82px!important;height:auto!important;
+   background:rgba(255,255,255,.91)!important;
+   -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+   border-bottom:1px solid rgba(23,36,58,.09)!important;
+   box-shadow:0 5px 22px rgba(23,36,58,.06)!important;
+ }
+ .site-header>.topbar{
+   flex:0 0 auto!important;width:auto!important;min-width:0!important;
+   background:transparent!important;box-shadow:none!important;border:0!important;
+ }
+ .site-header .topbar-inner{
+   width:auto!important;max-width:none!important;height:82px!important;min-height:82px!important;
+   margin:0!important;padding:0 12px 0 24px!important;display:flex!important;
+   align-items:center!important;gap:0!important;
+ }
+ .site-header .topbar .findit-brand{flex:0 0 168px!important;width:168px!important;max-width:168px!important}
+ .site-header .findit-logo-image{max-width:100%!important;max-height:62px!important;object-fit:contain!important}
+ .site-header .mobile-menu-toggle{display:none!important}
+ .site-header>.servicebar{
+   flex:1 1 auto!important;width:auto!important;min-width:0!important;height:82px!important;min-height:82px!important;
+   display:flex!important;align-items:center!important;background:transparent!important;
+   box-shadow:none!important;border:0!important;
+ }
+ .site-header .servicebar-inner{
+   width:100%!important;max-width:none!important;height:82px!important;min-height:82px!important;
+   margin:0!important;padding:0 22px 0 8px!important;display:flex!important;
+   align-items:center!important;justify-content:flex-end!important;
+ }
+ .site-header .service-links{
+   display:flex!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;
+   flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;
+   gap:clamp(9px,1.05vw,17px)!important;padding:0!important;margin:0!important;
+   white-space:nowrap!important;
+ }
+ .site-header .service-links a{
+   color:#17243a!important;font-size:clamp(10px,.82vw,12px)!important;
+   font-weight:650!important;padding:10px 0!important;text-decoration:none!important;
+   transition:color .2s ease,transform .2s ease!important;
+ }
+ .site-header .service-links a:hover{color:#f47700!important;transform:translateY(-1px)!important}
+ .site-header .service-links a.header-vendor-link{
+   padding:10px 13px!important;border-radius:999px!important;
+   background:#fff1e4!important;color:#c85b00!important;
+ }
+ .site-header .service-links a.top-login{
+   padding:10px 18px!important;border-radius:999px!important;
+   background:#f47700!important;color:#fff!important;
+   box-shadow:0 5px 14px rgba(244,119,0,.22)!important;
+ }
+ .site-header .service-links a.top-login:hover{background:#d85f00!important;color:#fff!important}
+ .site-header.is-scrolled{
+   background:rgba(255,255,255,.78)!important;
+   box-shadow:0 8px 26px rgba(23,36,58,.10)!important;
+ }
+}
+@media(min-width:761px) and (max-width:1120px){
+ .site-header .topbar .findit-brand{flex-basis:130px!important;width:130px!important;max-width:130px!important}
+ .site-header .topbar-inner{padding-left:14px!important;padding-right:6px!important}
+ .site-header .servicebar-inner{padding-right:12px!important}
+ .site-header .service-links{gap:8px!important}
+ .site-header .service-links a{font-size:10px!important}
+ .site-header .service-links a.header-vendor-link{padding:8px 9px!important}
+ .site-header .service-links a.top-login{padding:8px 12px!important}
+}
+@media(max-width:760px){
+ .site-header{position:sticky!important;top:0!important;z-index:1000!important}
+ .site-header .topbar{background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+ .site-header .servicebar{background:rgba(255,255,255,.97)!important}
+ .site-header .service-links a{color:#17243a!important}
+ .site-header .service-links a.top-login{background:#f47700!important;color:#fff!important}
+}
