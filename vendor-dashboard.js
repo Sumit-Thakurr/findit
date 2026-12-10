@@ -256,7 +256,8 @@ async function loadBookingRequests() {
 }
 
 onAuthStateChanged(auth, async user => {
-  if (!user) { showStatus("Please log in to continue. Redirecting to login…"); setTimeout(() => location.href = "auth.html", 1200); return; }
+  if (!user) { showStatus("Please log in with your vendor account. Redirecting…"); setTimeout(() => location.href = "vendor-auth.html", 1200); return; }
+  if (!user.emailVerified) { showStatus("Please verify your vendor email first."); await auth.signOut(); location.href = "vendor-auth.html"; return; }
   vendorUser = user;
   try {
     const application = await getDoc(doc(db, "vendorApplications", user.uid));
