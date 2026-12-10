@@ -1546,3 +1546,9 @@ body{background:#fff!important;color:#192334!important}
 .view-all,.card-link{color:#192334!important}
 .quick-card .card-link{color:#fff!important}
 @media(max-width:600px){.topbar .findit-brand{width:205px!important;max-width:58vw!important}.topbar .findit-logo{max-height:68px!important}}
+
+/* Display the exact logo artwork supplied by the user; no recreated SVG/text */
+.topbar .findit-brand{display:flex!important;align-items:center!important;width:270px!important;max-width:48vw!important;height:auto!important}
+.topbar .findit-logo-image{display:block!important;width:100%!important;height:auto!important;max-height:86px!important;object-fit:contain!important;object-position:left center!important}
+.topbar .findit-logo{display:none!important}
+@media(max-width:600px){.topbar .findit-brand{width:205px!important;max-width:58vw!important}.topbar .findit-logo-image{max-height:66px!important}}
