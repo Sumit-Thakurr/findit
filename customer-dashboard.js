@@ -65,13 +65,15 @@ onAuthStateChanged(auth, async user => {
     docs.forEach(item => {
       const booking = item.data();
       const status = ["pending", "accepted", "rejected"].includes(booking.status) ? booking.status : "pending";
-      const phone = String(booking.vendorPhone || "");
-      const email = String(booking.vendorEmail || "");
+      const phone = status === "accepted" ? String(booking.vendorPhone || "") : "";
+      const email = status === "accepted" ? String(booking.vendorEmail || "") : "";
       const phoneLink = phone ? "tel:" + phone.replace(/[^+0-9]/g, "") : "";
       const whatsapp = whatsappUrl(phone, booking.listingName);
-      const contactHtml = phone || email
+      const contactHtml = status === "accepted" && (phone || email)
         ? `<div class="vendor-contact"><strong>Vendor: ${escapeHtml(booking.vendorName || "FindIt vendor")}</strong><div class="contact-actions">${phone ? `<a class="contact-button" href="${escapeHtml(phoneLink)}">Call vendor · ${escapeHtml(phone)}</a>` : ""}${whatsapp ? `<a class="contact-button" style="background:#16834a" href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp vendor</a>` : ""}${email ? `<a class="contact-button secondary" href="mailto:${escapeHtml(email)}">Email vendor</a>` : ""}</div></div>`
-        : '<p class="muted-contact">Vendor contact details are not saved for this older booking. Open the listing to check available details.</p>';
+        : status === "accepted"
+          ? '<p class="muted-contact">Vendor contact details are not available yet. Please contact FindIt support.</p>'
+          : '<p class="muted-contact">Vendor contact details will appear after the vendor accepts your booking.</p>';
       const card = document.createElement("article");
       card.className = "booking-item";
       card.dataset.status = status;
