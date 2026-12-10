@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { collection, getDocsFromServer, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { collection, getDocs, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const tabs = document.querySelectorAll('.tab');
 const serviceCopy = {
@@ -171,7 +171,7 @@ if (listingGrid) {
   });
 }
 
-// Load public listings from the Firestore server, retrying transient first-load failures.
+// Load public listings from Firestore, using available cache and retrying transient first-load failures.
 let listingsLoaded = false;
 let listingsLoading = false;
 
@@ -190,7 +190,7 @@ async function loadPublicListings(retryCount = 0) {
       where('status', '==', 'active'),
       limit(30)
     );
-    const snapshot = await getDocsFromServer(listingsQuery);
+    const snapshot = await getDocs(listingsQuery);
     publicListings = snapshot.docs
       .map(document => ({ id: document.id, ...document.data() }))
       .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
@@ -199,8 +199,8 @@ async function loadPublicListings(retryCount = 0) {
     renderPublicListings(publicListings);
   } catch (error) {
     console.error('Could not load public listings:', error);
-    if (retryCount < 3 && navigator.onLine) {
-      const delay = [700, 1500, 3000][retryCount];
+    if (retryCount < 6 && navigator.onLine) {
+      const delay = [500, 1200, 2500, 4000, 6500, 10000][retryCount];
       grid.innerHTML = '<p role="status" aria-live="polite">Connecting… loading listings.</p>';
       listingsLoading = false;
       window.setTimeout(() => loadPublicListings(retryCount + 1), delay);
