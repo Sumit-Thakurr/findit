@@ -279,3 +279,67 @@
  .listing-info{padding:16px;min-height:160px}
  .listing h3{font-size:16px}
 }
+
+
+/* Transparent glass header inspired by modern travel sites */
+.nav{
+  position:absolute;z-index:50;top:13px;left:50%;transform:translateX(-50%);
+  width:min(calc(100% - 48px),1180px);height:72px;margin:0;
+  padding:0 22px;border:1px solid rgba(255,255,255,.25);
+  border-radius:17px;background:rgba(20,43,30,.43);
+  box-shadow:0 10px 35px rgba(8,22,14,.16);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.nav .brand{color:#fff;font-size:26px}
+.nav .brand-mark{
+  background:linear-gradient(135deg,#d8ef69 0%,#f2bd63 55%,#f27e68 100%);
+  color:#203327;box-shadow:0 3px 12px #0002
+}
+.nav-links{align-items:center;gap:clamp(12px,1.7vw,24px)}
+.nav .nav-links a{
+  color:#f7f8f2!important;font-size:13px;font-weight:600;
+  position:relative;white-space:nowrap;transition:color .2s ease
+}
+.nav .nav-links a:after{
+  content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;
+  border-radius:3px;background:linear-gradient(90deg,#d8ef69,#f2a66a);
+  transition:right .2s ease
+}
+.nav .nav-links a:hover{color:#e2f48a!important}
+.nav .nav-links a:hover:after{right:0}
+.nav .profile{
+  width:auto;min-width:76px;height:39px;padding:0 17px;border-radius:30px;
+  background:linear-gradient(110deg,#d8ef69,#f0c56a);
+  color:#1d3024;font-weight:800;border:1px solid #ffffff80;
+  box-shadow:0 4px 14px #0002;cursor:pointer
+}
+.hero{height:520px}
+.hero-copy{padding-top:145px}
+.mobile-menu-toggle{
+  border-color:#ffffff55;background:rgba(255,255,255,.14);
+  backdrop-filter:blur(8px)
+}
+.mobile-menu-toggle span{background:#fff}
+@media(max-width:1050px) and (min-width:761px){
+ .nav{padding:0 15px}
+ .nav-links{gap:10px}
+ .nav .nav-links a{font-size:11px}
+ .nav .brand{font-size:22px}
+}
+@media(max-width:760px){
+ .nav{
+  top:9px;width:calc(100% - 24px);height:62px;padding:0 12px;
+  border-radius:14px;background:rgba(20,43,30,.58)
+ }
+ .nav .brand{font-size:23px}
+ .nav .profile{min-width:65px;height:36px;padding:0 12px;font-size:12px}
+ .nav-links.is-open{
+  top:70px;left:0;right:0;background:rgba(248,249,244,.97);
+  border:1px solid #ffffffaa;box-shadow:0 16px 36px #101f1640;
+  backdrop-filter:blur(18px)
+ }
+ .nav-links.is-open a{color:#26382c!important}
+ .nav-links.is-open a:hover{color:#718e37!important}
+ .hero{height:455px}
+ .hero-copy{padding-top:112px}
+}
