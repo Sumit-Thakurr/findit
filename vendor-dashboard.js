@@ -196,10 +196,20 @@ async function loadBookingRequests() {
       button.addEventListener("click", async () => {
         button.disabled = true;
         try {
-          await updateDoc(doc(db, "bookings", button.dataset.id), {
+          const bookingRef = doc(db, "bookings", button.dataset.id);
+          const update = {
             status: button.dataset.status,
             reviewedAt: serverTimestamp()
-          });
+          };
+          if (button.dataset.status === "accepted") {
+            const application = await getDoc(doc(db, "vendorApplications", vendorUser.uid));
+            if (!application.exists() || application.data().status !== "approved") {
+              throw new Error("Your approved vendor profile could not be verified.");
+            }
+            update.vendorPhone = application.data().phone || "";
+            update.vendorEmail = application.data().email || vendorUser.email || "";
+          }
+          await updateDoc(bookingRef, update);
           await loadBookingRequests();
         } catch (error) {
           button.disabled = false;
