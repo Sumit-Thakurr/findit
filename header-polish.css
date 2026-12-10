@@ -1,0 +1,54 @@
+/* Header polish: remove the scroll shadow around the brand and enlarge the logo */
+@media (min-width: 761px) {
+  .site-header,
+  .site-header.is-scrolled {
+    box-shadow: none !important;
+    filter: none !important;
+    background: #fff !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .site-header > .topbar,
+  .site-header > .servicebar,
+  .site-header .topbar-inner,
+  .site-header .servicebar-inner {
+    box-shadow: none !important;
+    filter: none !important;
+    background: #fff !important;
+    background-image: none !important;
+  }
+  .site-header .topbar .findit-brand {
+    flex: 0 0 210px !important;
+    width: 210px !important;
+    max-width: 210px !important;
+  }
+  .site-header .findit-logo-image {
+    display: block !important;
+    width: 210px !important;
+    max-width: 210px !important;
+    height: 76px !important;
+    max-height: 76px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    filter: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .site-header,
+  .site-header.is-scrolled,
+  .site-header .topbar,
+  .site-header .servicebar {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  .site-header .topbar .findit-brand {
+    width: 240px !important;
+    max-width: 68vw !important;
+  }
+  .site-header .findit-logo-image {
+    width: 100% !important;
+    max-height: 78px !important;
+    filter: none !important;
+  }
+}
