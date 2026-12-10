@@ -19,6 +19,20 @@ async function loadListing() {
     currentListing = { id: snap.id, ...snap.data() };
     const data = currentListing;
     const type = String(data.type || "Service");
+    const isParking = type.toLowerCase() === "parking";
+    document.getElementById("parkingVehiclesBookingField").hidden = !isParking;
+    document.getElementById("parkingDurationBookingField").hidden = !isParking;
+    if (isParking) {
+      try {
+        const search = JSON.parse(sessionStorage.getItem("findit-parking-search") || "null");
+        if (search) {
+          if (search.date) document.getElementById("bookingDate").value = search.date;
+          if (search.vehicles) document.getElementById("bookingVehicles").value = search.vehicles;
+          if (search.duration) document.getElementById("bookingDuration").value = search.duration;
+          if (search.location) document.getElementById("bookingMessage").value = "Parking location requested: " + search.location;
+        }
+      } catch (error) { console.warn("Could not restore parking search details:", error); }
+    }
     const unit = type.toLowerCase() === "hotel" ? "/night" : type.toLowerCase() === "taxi" ? "/ride" : type.toLowerCase().includes("rental") ? "/day" : "/month";
     setText("detailType", type);
     setText("detailName", data.name || "FindIt listing");
@@ -84,6 +98,10 @@ bookingForm.addEventListener("submit", async event => {
       customerPhone: document.getElementById("bookingPhone").value.trim(),
       customerEmail: currentUser.email || "",
       preferredDate: document.getElementById("bookingDate").value,
+      ...(String(currentListing.type || "").toLowerCase() === "parking" ? {
+        vehicleCount: document.getElementById("bookingVehicles").value,
+        parkingDuration: document.getElementById("bookingDuration").value
+      } : {}),
       message: document.getElementById("bookingMessage").value.trim(),
       status: "pending",
       createdAt: serverTimestamp()
