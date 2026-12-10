@@ -13,6 +13,14 @@ const photoInput = document.getElementById("accountPhotoInput");
 const photoPreview = document.getElementById("accountPhotoPreview");
 const CLOUDINARY_CLOUD_NAME = "depg6lz3";
 const CLOUDINARY_UPLOAD_PRESET = "findit_listings";
+const profileSummary = document.getElementById("profileSummary");
+const viewPhoto = document.getElementById("accountViewPhoto");
+const viewName = document.getElementById("accountViewName");
+const viewEmail = document.getElementById("accountViewEmail");
+const viewPhone = document.getElementById("accountViewPhone");
+const editProfileButton = document.getElementById("editProfileButton");
+const cancelEditProfile = document.getElementById("cancelEditProfile");
+
 let currentUser = null;
 
 function showMessage(text, isError = false) {
@@ -33,13 +41,30 @@ onAuthStateChanged(auth, async user => {
     const profile = snapshot.exists() ? snapshot.data() : {};
     nameInput.value = profile.name || user.displayName || "";
     phoneInput.value = profile.phone || user.phoneNumber || "";
-    if (profile.profilePhoto) photoPreview.src = profile.profilePhoto;
+    if (profile.profilePhoto) { photoPreview.src = profile.profilePhoto; viewPhoto.src = profile.profilePhoto; }\n    viewName.textContent = nameInput.value || "Name not added";\n    viewEmail.textContent = user.email || "Email not available";\n    viewPhone.textContent = phoneInput.value || "Mobile number not added";
   } catch (error) {
     console.error("Could not load account profile:", error);
     showMessage("Could not load profile details: " + (error.code || error.message), true);
   }
 });
 
+
+editProfileButton.addEventListener("click", () => {
+  profileSummary.hidden = true;
+  form.hidden = false;
+  showMessage("");
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+cancelEditProfile.addEventListener("click", () => {
+  form.reset();
+  photoPreview.src = viewPhoto.src;
+  photoInput.value = "";
+  nameInput.value = viewName.textContent === "Name not added" ? "" : viewName.textContent;
+  phoneInput.value = viewPhone.textContent === "Mobile number not added" ? "" : viewPhone.textContent;
+  profileSummary.hidden = false;
+  form.hidden = true;
+  showMessage("");
+});
 photoInput.addEventListener("change", () => {
   const file = photoInput.files?.[0];
   if (!file) return;
@@ -93,7 +118,7 @@ form.addEventListener("submit", async event => {
     if (currentUser.displayName !== name) {
       await updateProfile(currentUser, { displayName: name });
     }
-    showMessage("Profile updated successfully.");
+    viewName.textContent = name;\n    viewPhone.textContent = phone || "Mobile number not added";\n    profileSummary.hidden = false;\n    form.hidden = true;\n    showMessage("Profile updated successfully.");
   } catch (error) {
     console.error("Profile update failed:", error);
     showMessage("Could not save changes: " + (error.code || error.message), true);
