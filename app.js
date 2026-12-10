@@ -3,7 +3,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/fi
 import { collection, getDocs, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 /* Sticky header becomes softly translucent after scrolling. */
-const finditHeader=document.querySelector('.nav');
+const finditHeader=document.querySelector('.site-header');
 const syncFinditHeader=()=>finditHeader?.classList.toggle('is-scrolled',window.scrollY>24);
 window.addEventListener('scroll',syncFinditHeader,{passive:true});
 syncFinditHeader();
