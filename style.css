@@ -151,3 +151,60 @@
 }
 .taxi-card{background-position:center 58%}
 .hotel-card{background-position:center 52%}
+
+
+/* Destination-led, premium marketplace experience */
+:root{--ink:#18231d;--cream:#f8f8f5}
+.nav{height:88px}
+.brand{font-size:25px;letter-spacing:-1.2px}
+.nav-links{gap:25px}
+.hero{
+  height:500px;
+  background-image:url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=2200&q=90');
+  background-position:center 52%;
+}
+.hero:before{
+  background:linear-gradient(90deg,rgba(10,24,18,.78) 0%,rgba(10,24,18,.48) 48%,rgba(10,24,18,.08) 100%),
+             linear-gradient(0deg,rgba(10,24,18,.22),transparent 55%);
+}
+.hero-copy{padding-top:94px;max-width:1180px}
+.hero .eyebrow{display:inline-flex;background:#ffffff20;border:1px solid #ffffff45;border-radius:30px;padding:9px 14px;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(48px,5.5vw,72px);line-height:1.02;max-width:650px;text-shadow:0 3px 22px #0003}
+.hero-text{font-size:18px;line-height:1.65;max-width:510px;text-shadow:0 2px 12px #0005}
+.hero-trust span{background:#ffffff25;border-color:#ffffff55}
+.search-wrap{margin-top:-68px}
+.service-tabs{gap:8px;margin-left:18px}
+.service-tabs .tab{background:#e9eee7;color:#536156;border-radius:12px 12px 0 0;padding:16px 25px}
+.service-tabs .tab.active{background:#fff;color:#1d3024;box-shadow:0 -4px 18px #0000000b}
+.search-panel{border-radius:0 18px 18px 18px;padding:24px 20px;box-shadow:0 22px 55px #1c30251f}
+.quick-section{padding-top:82px}
+.section-heading h2{font-size:clamp(30px,3.2vw,42px)}
+.quick-grid{gap:18px}
+.quick-card{min-height:325px;border-radius:20px;padding:23px;box-shadow:0 14px 35px #15271b1a}
+.quick-card:before{background:linear-gradient(180deg,rgba(10,20,14,.02) 5%,rgba(10,20,14,.10) 35%,rgba(10,20,14,.88) 100%)}
+.quick-card p{font-size:13px;letter-spacing:.2px;color:#f2f4ed}
+.quick-card h3{font-size:28px;letter-spacing:-.5px}
+.quick-card .card-link{font-size:14px;margin-top:8px}
+.pg-card{background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=90')}
+.taxi-card{background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=90')}
+.hotel-card{background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=90')}
+.local-card{background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=90')}
+.pg-card,.taxi-card,.hotel-card,.local-card{background-color:#35483a}
+.stays-section{padding-top:90px;padding-bottom:85px}
+.listing{border-radius:17px;overflow:hidden}
+.photo{height:230px}
+.reviews-section{padding-top:25px;padding-bottom:65px}
+.about-section{padding:75px 0}
+.app-banner{border-radius:24px}
+@media(max-width:760px){
+ .hero{height:440px;background-position:58% center}
+ .hero-copy{padding-top:66px}
+ .hero h1{font-size:43px}
+ .hero-text{font-size:15px}
+ .search-wrap{margin-top:-45px}
+ .service-tabs{overflow-x:auto;margin-left:4px;gap:5px}
+ .service-tabs .tab{white-space:nowrap;padding:13px 15px;font-size:12px}
+ .search-panel{border-radius:15px;padding:12px}
+ .quick-card{min-height:235px;border-radius:16px}
+ .quick-card h3{font-size:22px}
+}
