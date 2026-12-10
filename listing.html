@@ -12,6 +12,8 @@
 <label>Your name<input id="bookingName" required maxlength="80"></label>
 <label>Phone number<input id="bookingPhone" required type="tel" maxlength="20"></label>
 <label>Preferred date<input id="bookingDate" type="date" required></label>
+<label id="parkingVehiclesBookingField" hidden>Number of vehicles<select id="bookingVehicles"><option value="1">1 vehicle</option><option value="2">2 vehicles</option><option value="3">3 vehicles</option><option value="4">4 vehicles</option><option value="5">5 vehicles</option><option value="6">6+ vehicles</option></select></label>
+<label id="parkingDurationBookingField" hidden>Parking duration<select id="bookingDuration"><option value="1 hour">1 hour</option><option value="2 hours">2 hours</option><option value="4 hours">4 hours</option><option value="8 hours">8 hours</option><option value="12 hours">12 hours</option><option value="1 day">1 day</option><option value="2 days">2 days</option><option value="3+ days">3+ days</option></select></label>
 <label class="wide">Message (optional)<textarea id="bookingMessage" rows="3" maxlength="500" placeholder="Tell the vendor anything important"></textarea></label>
 <div class="wide"><button id="sendBooking" type="submit">Send booking request</button></div></form><p id="bookingStatus" class="booking-message" aria-live="polite"></p></section>
 </div></article></main>
