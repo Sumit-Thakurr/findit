@@ -5,36 +5,32 @@
 <meta name="theme-color" content="#25362a"><title>FindIt — My Account</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.account-shell{max-width:760px;margin:54px auto 80px;padding:0 20px}
-.account-card{background:#fff;border-radius:18px;padding:28px;margin:18px 0;box-shadow:0 12px 30px #1b2b1c10}
-.account-card h1{font-size:34px;margin:6px 0 8px}.account-muted{color:#667067}
-.account-form{display:grid;gap:12px;max-width:480px;margin-top:20px}
-.account-form label{font-size:13px;font-weight:700}.account-form input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dfe2d9;border-radius:9px;font:inherit}
-.account-btn{border:0;border-radius:9px;background:#d4ee59;padding:13px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;width:max-content}
-.account-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
-.account-links a{padding:16px;border:1px solid #e3e7dd;border-radius:12px;text-decoration:none;color:#25362a;font-weight:700}
-.account-message{min-height:20px;color:#536b3d;font-size:13px}
-.account-message.error{color:#b33c2e}
+.account-shell{max-width:850px;margin:42px auto 80px;padding:0 20px}.account-card{background:#fff;border:1px solid #e5e9e2;border-radius:16px;padding:25px;margin:16px 0;box-shadow:0 10px 28px #1b2b1c0b}.account-card h1{font-size:36px;margin:5px 0 8px}.account-card h2{font-size:25px;margin:0 0 8px}.account-muted{color:#667067;line-height:1.5}.account-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:650px;margin-top:20px}.account-form label{font-size:13px;font-weight:700}.account-form input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dfe2d9;border-radius:9px;font:inherit}.account-form input[readonly]{background:#f3f4ef;color:#667067}.account-btn{border:0;border-radius:9px;background:#d4ee59;padding:13px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;width:max-content}.account-btn:disabled{opacity:.6;cursor:wait}.account-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}.account-links a{padding:16px;border:1px solid #e3e7dd;border-radius:12px;text-decoration:none;color:#25362a;font-weight:700}.account-message{min-height:20px;color:#536b3d;font-size:13px;grid-column:1/-1}.account-message.error{color:#b33c2e}.security-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #edf0ea}.danger-btn{background:#fff;border:1px solid #d7a49d;color:#a43e32;border-radius:9px;padding:12px 16px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}@media(max-width:600px){.account-form{grid-template-columns:1fr}.account-card{padding:20px}.account-card h1{font-size:31px}}
 </style>
 </head>
 <body>
 <nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a href="index.html">← Back to home</a></nav>
 <main class="account-shell">
 <section class="account-card">
-<p class="eyebrow">YOUR FINDIT PROFILE</p><h1>My account</h1><p class="account-muted">Manage your profile and access your FindIt activity.</p>
+<p class="eyebrow">YOUR FINDIT PROFILE</p><h1>My account</h1><p class="account-muted">Keep your contact details up to date and manage your FindIt activity.</p>
 <form class="account-form" id="profileForm">
-<label>Full name<input id="accountName" type="text" autocomplete="name" placeholder="Your name" required></label>
-<label>Email address<input id="accountEmail" type="email" readonly></label>
+<label>Full name<input id="accountName" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
+<label>Mobile number<input id="accountPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" maxlength="16"></label>
+<label style="grid-column:1/-1">Email address<input id="accountEmail" type="email" readonly></label>
 <button class="account-btn" id="saveProfile" type="submit">Save changes</button>
 <p class="account-message" id="accountMessage" role="status" aria-live="polite"></p>
 </form>
 </section>
-<section class="account-card"><h2>My FindIt activity</h2><div class="account-links">
-<a href="customer-dashboard.html">My bookings →</a>
-<a href="favourites.html">My favourites →</a>
-<a href="recently-viewed.html">Recently viewed →</a>
+<section class="account-card"><h2>My FindIt activity</h2><p class="account-muted">Quick access to your bookings and saved listings.</p><div class="account-links">
+<a href="customer-dashboard.html">📋 My bookings →</a>
+<a href="favourites.html">♥ My favourites →</a>
+<a href="recently-viewed.html">◷ Recently viewed →</a>
+<a href="index.html">⌕ Explore services →</a>
 </div></section>
-<section class="account-card"><h2>Account security</h2><p class="account-muted">You can sign out of FindIt from this device.</p><button class="account-btn" id="signOutButton" type="button">Sign out</button></section>
+<section class="account-card"><h2>Account security</h2><p class="account-muted">Manage access to your FindIt account.</p>
+<div class="security-row"><div><strong>Reset password</strong><p class="account-muted">We will email you a secure password reset link.</p></div><button class="account-btn" id="resetPasswordButton" type="button">Send reset link</button></div>
+<div class="security-row"><div><strong>Sign out</strong><p class="account-muted">Sign out of FindIt on this device.</p></div><button class="account-btn" id="signOutButton" type="button">Sign out</button></div>
+</section>
 </main>
 <script type="module" src="account.js"></script>
 </body></html>
