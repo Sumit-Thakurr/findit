@@ -844,3 +844,58 @@ footer{background:#eaf4f8!important}
  .search-wrap{margin-top:-35px!important}
  .quick-card{min-height:225px!important}
 }
+
+
+/* FindIt green partner identity and scroll-triggered business CTA */
+:root{
+ --findit-green:#176b3a;--findit-green-dark:#104d2c;--findit-green-bright:#31a354;
+ --findit-green-soft:#e8f4e9;--findit-lime:#c9ed75;--findit-ink:#193629;
+}
+body{color:var(--findit-ink)!important;background:#f6faf5!important}
+.nav{background:linear-gradient(100deg,#104d2c 0%,#176b3a 58%,#258b4b 100%)!important}
+.nav .brand,.nav .nav-links a{color:#fff!important}
+.nav .brand-mark{background:#fff!important;color:#176b3a!important}
+.nav .profile{background:#c9ed75!important;color:#104d2c!important}
+.hero .eyebrow{background:rgba(23,107,58,.86)!important;color:#fff!important}
+.service-tabs .tab.active{color:#176b3a!important;border-top-color:#31a354!important}
+.search-btn,.primary-action{background:linear-gradient(110deg,#238b49,#176b3a)!important;color:#fff!important}
+.listing-price strong,.listing .rating,.listing-view-link,.view-all{color:#208447!important}
+.listing .tag,.listing .tag{background:#e0f2e3!important;color:#176b3a!important}
+.section-heading .eyebrow,.about-points article>span{background:#e1f2e4!important;color:#176b3a!important}
+.about-section{background:linear-gradient(125deg,#e4f3e6 0%,#f0f8ed 60%,#fff8e9 100%)!important}
+.app-banner{background:linear-gradient(110deg,#104d2c 0%,#176b3a 52%,#2a9951 100%)!important}
+footer{background:#f0f7f0!important}
+.business-scroll-bar{
+ position:fixed;z-index:1000;inset:0 0 auto;width:100%;min-height:82px;
+ padding:12px clamp(16px,4vw,56px);display:flex;align-items:center;gap:clamp(18px,3vw,44px);
+ background:linear-gradient(100deg,#104d2c,#176b3a 62%,#238b49);
+ box-shadow:0 12px 30px rgba(10,55,28,.2);color:#fff;
+ transform:translateY(-115%);opacity:0;pointer-events:none;
+ transition:transform .35s ease,opacity .35s ease;
+}
+.business-scroll-bar.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
+.business-scroll-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:25px;font-weight:800;letter-spacing:-1px;flex:0 0 auto}
+.business-scroll-brand .brand-mark{background:#fff;color:#176b3a}
+.business-scroll-copy{display:grid;gap:3px;min-width:180px;margin-right:auto}
+.business-scroll-copy strong{font-size:18px;line-height:1.2}
+.business-scroll-copy span{font-size:12px;color:#e2f4e5}
+.business-phone-form{display:flex;align-items:center;gap:8px;background:#fff;padding:6px;border-radius:12px;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.business-phone-form select,.business-phone-form input{height:42px;border:0;background:#fff;color:#20392a;font:600 14px 'DM Sans',sans-serif;outline:0}
+.business-phone-form select{width:91px;border-right:1px solid #e2eae2;padding:0 5px}
+.business-phone-form input{width:clamp(145px,18vw,230px);padding:0 8px}
+.business-phone-form button{height:42px;padding:0 18px;border:0;border-radius:8px;background:#c9ed75;color:#104d2c;font:800 14px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer}
+.business-phone-form button:hover{background:#d9f59a;transform:translateY(-1px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){
+ .business-scroll-bar{min-height:74px;gap:10px;padding:9px 12px;flex-wrap:wrap}
+ .business-scroll-brand{font-size:19px;gap:5px}
+ .business-scroll-brand .brand-mark{width:25px;height:25px;font-size:20px}
+ .business-scroll-copy{min-width:0;margin-right:0;flex:1}
+ .business-scroll-copy strong{font-size:13px}
+ .business-scroll-copy span{font-size:10px}
+ .business-phone-form{width:100%;gap:4px;padding:4px}
+ .business-phone-form select{width:82px;height:38px;font-size:12px}
+ .business-phone-form input{height:38px;min-width:0;flex:1;width:auto;font-size:13px}
+ .business-phone-form button{height:38px;padding:0 11px;font-size:12px}
+ .business-scroll-bar.is-visible{padding-bottom:9px}
+}
