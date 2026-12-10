@@ -40,7 +40,7 @@
   </header>
 <main>
     <section class="hero">
-      <img class="hero-photo" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2600&q=95" alt="Himalayan mountain landscape" fetchpriority="high">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1789892948797-b3e45d002c44?auto=format&fit=crop&fm=jpg&q=90&w=3000" alt="Himalayan mountain landscape" fetchpriority="high">
       <div class="hero-copy shell">
         <p class="eyebrow">One app. Every journey.</p>
         <h1>Find your place.<br><em>Then go places.</em></h1>
@@ -128,6 +128,15 @@
   </main>
   <footer class="shell" id="support"><a class="brand" href="#"><span class="brand-mark">f</span> findit</a><p>© 2026 Findit India. Made for the way you move.</p><div><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">X / Twitter</a></div></footer>
   <div class="toast" id="toast">Searching for the best stays around Kangra…</div>
+  <script>
+    (() => {
+      const header = document.querySelector('.site-header');
+      if (!header) return;
+      const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+    })();
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
