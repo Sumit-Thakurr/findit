@@ -370,3 +370,105 @@
   .hero-copy{padding-top:112px}
   .nav-links.is-open{top:64px!important;left:0!important;right:0!important}
 }
+
+
+/* FindIt vibrant modern palette — Alpine teal, electric citrus & warm coral */
+:root{
+  --ink:#172b35;
+  --muted:#647780;
+  --cream:#f5f8f7;
+  --lime:#d9f36a;
+  --coral:#ff735f;
+  --orange:#ffb454;
+  --findit-teal:#087f8c;
+  --findit-blue:#315bd6;
+  --findit-mint:#d9f5ec;
+  --findit-lilac:#eee9ff;
+  --findit-peach:#fff0e8;
+}
+body{background:#f5f8f7;color:#172b35}
+h1 em{color:#d9f36a}
+.hero:before{
+  background:linear-gradient(100deg,rgba(9,35,48,.88) 0%,rgba(10,58,69,.67) 48%,rgba(18,87,95,.12) 100%),
+             linear-gradient(0deg,rgba(9,35,48,.25),transparent 65%)!important;
+}
+.hero .eyebrow{color:#e4fa82}
+.hero-trust span{border-color:#ffffff55;background:rgba(10,50,62,.38)}
+.nav{
+  background:rgba(9,48,59,.82)!important;
+  border-bottom:1px solid rgba(220,250,239,.22)!important;
+}
+.nav .brand-mark{background:linear-gradient(135deg,#d9f36a,#ffb454 58%,#ff735f)!important}
+.nav .profile{
+  background:linear-gradient(110deg,#d9f36a,#ffb454)!important;
+  color:#17343a!important;
+}
+.search-wrap{filter:drop-shadow(0 14px 24px rgba(20,65,70,.08))}
+.service-tabs .tab{
+  background:#e3f1ef;color:#42636a;
+  transition:background .2s,color .2s,transform .2s;
+}
+.service-tabs .tab:hover{background:#ccebe5;color:#075c68}
+.service-tabs .tab.active{
+  background:linear-gradient(120deg,#fff 65%,#effbf7);
+  color:#087f8c;border-top:3px solid #ff8068;
+}
+.search-panel{border:1px solid #dcebe7;box-shadow:0 20px 48px rgba(19,73,77,.13)}
+.search-panel .field label{color:#24424a}
+.search-panel .field input:focus,.search-panel .field select:focus{color:#087f8c}
+.search-btn,.primary-action{
+  background:linear-gradient(110deg,#d9f36a 0%,#b8e978 55%,#8ce0bb 100%);
+  color:#17343a;border:0;box-shadow:0 7px 18px rgba(8,127,140,.16);
+  transition:transform .2s,box-shadow .2s;
+}
+.search-btn:hover,.primary-action:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(8,127,140,.23)}
+.quick-card{box-shadow:0 12px 28px rgba(19,60,67,.13)}
+.pg-card{background-color:#087f8c}
+.taxi-card{background-color:#315bd6}
+.hotel-card{background-color:#d86a51}
+.local-card{background-color:#6652b8}
+.quick-card:before{
+  background:linear-gradient(180deg,rgba(11,34,43,.02) 10%,rgba(11,34,43,.82) 100%);
+}
+.quick-card .card-link{color:#e5fb89;border-bottom-color:#e5fb89}
+.quick-card:hover{box-shadow:0 18px 38px rgba(19,60,67,.2)}
+.section-heading h2,.about-copy h2{color:#17343d}
+.view-all,.card-link{transition:color .2s}
+.view-all:hover{color:#087f8c}
+.listing{border-color:#e1ece9;box-shadow:0 9px 26px rgba(20,65,70,.08)}
+.listing .tag{color:#087f8c;background:#e7f8f2;border:1px solid #c8eee1}
+.listing .heart{color:#ff735f}
+.listing-price strong{color:#087f8c}
+.listing .rating{color:#0c747c}
+.listing-rating-stars{color:#ffad35}
+.listing-view-link{color:#087f8c}
+.reviews-note{background:#e3f6ef;color:#087f8c}
+.review-card{border-color:#e0ece8;box-shadow:0 9px 25px rgba(20,65,70,.07)}
+.review-stars{color:#ffad35}
+.review-avatar{background:linear-gradient(135deg,#d9f36a,#8ce0bb);color:#16434a}
+.reviews-empty{background:#f0faf6;border-color:#b9e5d8;color:#477078}
+.about-section{
+  background:linear-gradient(120deg,#e1f6ef 0%,#edf0ff 55%,#fff0e8 100%);
+}
+.about-points article{border:1px solid rgba(8,127,140,.08);box-shadow:0 7px 20px rgba(20,65,70,.05)}
+.about-points article>span{color:#087f8c}
+.app-banner{
+  background:linear-gradient(115deg,#103b4a 0%,#087f8c 52%,#315bd6 100%);
+  box-shadow:0 18px 40px rgba(21,70,93,.2);
+}
+.app-text .eyebrow{color:#e4fa82}
+.app-text h2{color:#fff}
+footer{border-color:#dce9e6}
+footer a:hover{color:#087f8c}
+.toast{background:#103b4a;border:1px solid #4ab7a6}
+.admin-body{background:#f5f8f7}
+.admin-stat{background:linear-gradient(135deg,#d9f36a,#8ce0bb);color:#17343a}
+.upload-card{background:linear-gradient(125deg,#103b4a,#087f8c 65%,#315bd6);border-color:#69cbb4}
+.upload-icon{background:#d9f36a}
+.upload-card b{color:#e4fa82}
+.format-card code{background:#e7f6f1;color:#17646a}
+.text-button{color:#087f8c}
+@media(max-width:760px){
+  .service-tabs .tab.active{border-top-width:3px}
+  .quick-card{box-shadow:0 8px 20px rgba(19,60,67,.14)}
+}
