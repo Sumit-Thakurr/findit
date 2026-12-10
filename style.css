@@ -1386,3 +1386,58 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
  .trust-item,.trust-item:nth-child(2){justify-content:flex-start!important;border-right:0!important;border-bottom:1px solid #dfe8e1!important;padding:13px 4px!important}
  .trust-item:last-child{border-bottom:0!important}
 }
+
+
+/* Reference screenshot finishing pass: photo-led service cards, green CTA pills, clean trust strip. */
+.topbar .brand{display:flex!important;align-items:center!important;gap:8px!important;color:#16743b!important;text-decoration:none!important}
+.brand-mountain{display:block!important;width:70px!important;height:50px!important;flex:0 0 70px!important;color:#16743b!important}
+.brand-word-wrap{display:flex!important;flex-direction:column!important;line-height:1!important}
+.brand-word-wrap strong{font-family:Arial,Helvetica,sans-serif!important;font-size:35px!important;font-weight:800!important;letter-spacing:-1.5px!important;color:#16743b!important}
+.brand-word-wrap small{font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important;font-weight:500!important;letter-spacing:0!important;color:#47594c!important;margin-top:4px!important}
+.quick-section{padding-top:28px!important;padding-bottom:0!important}
+.quick-section .section-heading{display:flex!important;justify-content:center!important;text-align:center!important;margin:0 0 20px!important}
+.quick-section .section-heading>div{width:100%!important}
+.quick-section .section-heading .eyebrow{display:none!important}
+.quick-section .section-heading h2{font-family:'Playfair Display',Georgia,serif!important;font-size:29px!important;font-weight:700!important;color:#101b15!important;margin:0!important}
+.quick-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+.quick-card{height:220px!important;min-height:220px!important;position:relative!important;display:block!important;overflow:hidden!important;border-radius:12px!important;border:0!important;background:#173e2c!important;box-shadow:0 4px 14px rgba(10,50,27,.12)!important;padding:0!important}
+.quick-card:before{display:none!important}
+.quick-card .card-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;overflow:hidden!important}
+.quick-card .card-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block!important;opacity:1!important;filter:none!important;transition:transform .4s ease!important}
+.quick-card:hover .card-art img{transform:scale(1.035)!important}
+.quick-card .card-art:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(5,24,14,.05) 8%,rgba(4,20,12,.16) 36%,rgba(2,18,11,.88) 100%)!important;pointer-events:none!important}
+.quick-icon{display:none!important}
+.quick-card>div:not(.card-art){position:absolute!important;z-index:3!important;left:0!important;right:0!important;bottom:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;padding:16px 20px 17px!important;background:transparent!important;color:#fff!important}
+.quick-card p{font-family:Arial,Helvetica,sans-serif!important;font-size:13px!important;font-weight:500!important;line-height:1.35!important;color:#fff!important;margin:0 0 7px!important}
+.quick-card h3{font-family:'Playfair Display',Georgia,serif!important;font-size:22px!important;font-weight:700!important;line-height:1.15!important;color:#fff!important;margin:0 0 11px!important}
+.quick-card .card-link{display:inline-flex!important;align-items:center!important;gap:13px!important;padding:10px 16px!important;border-radius:28px!important;background:#086b4b!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;line-height:1.2!important;border:0!important;transition:background .2s ease,transform .2s ease!important}
+.quick-card .card-link:hover{background:#078253!important;transform:translateY(-1px)!important}
+.quick-card .card-link span{font-size:20px!important;line-height:12px!important}
+.trust-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;gap:0!important;margin:24px 0 36px!important;padding:25px 28px!important;min-height:112px!important;background:#f6f9f7!important;border-radius:16px!important;box-shadow:none!important}
+.trust-item{display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;min-height:60px!important;padding:0 20px!important;border-right:1px solid #dce7df!important}
+.trust-item:last-child{border-right:0!important}
+.trust-symbol{display:flex!important;align-items:center!important;justify-content:center!important;width:52px!important;height:52px!important;min-width:52px!important;border-radius:50%!important;background:#e3f2e7!important;color:#14753e!important;font-family:Arial,Helvetica,sans-serif!important;font-size:30px!important;font-weight:700!important}
+.trust-item h3{font-family:'Playfair Display',Georgia,serif!important;font-size:18px!important;font-weight:700!important;line-height:1.2!important;color:#17231c!important;margin:0 0 5px!important;white-space:nowrap!important}
+.trust-item p{font-family:Arial,Helvetica,sans-serif!important;font-size:13px!important;color:#4d5b51!important;margin:0!important;white-space:nowrap!important}
+.hero-photo{object-position:center 48%!important}
+@media(max-width:1050px){
+ .trust-item{padding:0 12px!important;gap:10px!important}
+ .trust-item h3{font-size:15px!important}
+ .trust-item p{font-size:12px!important}
+}
+@media(max-width:850px){
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:16px!important}
+ .trust-item:nth-child(2){border-right:0!important}
+ .trust-item:nth-child(1),.trust-item:nth-child(2){border-bottom:1px solid #dce7df!important;padding-bottom:14px!important}
+ .trust-item:nth-child(3),.trust-item:nth-child(4){padding-top:14px!important}
+}
+@media(max-width:560px){
+ .quick-section .section-heading h2{font-size:25px!important}
+ .quick-grid{grid-template-columns:1fr!important}
+ .quick-card{height:215px!important;min-height:215px!important}
+ .trust-strip{grid-template-columns:1fr!important;padding:14px 18px!important}
+ .trust-item,.trust-item:nth-child(1),.trust-item:nth-child(2){justify-content:flex-start!important;border-right:0!important;border-bottom:1px solid #dce7df!important;padding:12px 4px!important}
+ .trust-item:last-child{border-bottom:0!important}
+ .trust-item h3,.trust-item p{white-space:normal!important}
+}
