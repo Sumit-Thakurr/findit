@@ -41,7 +41,10 @@ onAuthStateChanged(auth, async user => {
     const profile = snapshot.exists() ? snapshot.data() : {};
     nameInput.value = profile.name || user.displayName || "";
     phoneInput.value = profile.phone || user.phoneNumber || "";
-    if (profile.profilePhoto) { photoPreview.src = profile.profilePhoto; viewPhoto.src = profile.profilePhoto; }\n    viewName.textContent = nameInput.value || "Name not added";\n    viewEmail.textContent = user.email || "Email not available";\n    viewPhone.textContent = phoneInput.value || "Mobile number not added";
+    if (profile.profilePhoto) { photoPreview.src = profile.profilePhoto; viewPhoto.src = profile.profilePhoto; }
+    viewName.textContent = nameInput.value || "Name not added";
+    viewEmail.textContent = user.email || "Email not available";
+    viewPhone.textContent = phoneInput.value || "Mobile number not added";
   } catch (error) {
     console.error("Could not load account profile:", error);
     showMessage("Could not load profile details: " + (error.code || error.message), true);
@@ -118,7 +121,11 @@ form.addEventListener("submit", async event => {
     if (currentUser.displayName !== name) {
       await updateProfile(currentUser, { displayName: name });
     }
-    viewName.textContent = name;\n    viewPhone.textContent = phone || "Mobile number not added";\n    profileSummary.hidden = false;\n    form.hidden = true;\n    showMessage("Profile updated successfully.");
+    viewName.textContent = name;
+    viewPhone.textContent = phone || "Mobile number not added";
+    profileSummary.hidden = false;
+    form.hidden = true;
+    showMessage("Profile updated successfully.");
   } catch (error) {
     console.error("Profile update failed:", error);
     showMessage("Could not save changes: " + (error.code || error.message), true);
