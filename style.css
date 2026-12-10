@@ -1518,3 +1518,31 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
 @media(max-width:900px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.trust-strip.shell{grid-template-columns:repeat(2,minmax(0,1fr))!important}.trust-item:nth-child(2){border-right:0!important}.trust-item:nth-child(-n+2){border-bottom:1px solid #d5dfd8!important;padding-bottom:16px!important}.trust-item:nth-child(n+3){padding-top:16px!important}}
 @media(max-width:560px){.quick-grid{grid-template-columns:1fr!important;gap:15px!important}.quick-card .card-art{height:180px!important;min-height:180px!important;flex-basis:180px!important}.quick-card>div:not(.card-art){min-height:132px!important}.trust-strip.shell{width:calc(100% - 28px)!important;grid-template-columns:1fr!important;padding:12px!important}.trust-item{border-right:0!important;border-bottom:1px solid #d5dfd8!important;padding:12px 8px!important}.trust-item:last-child{border-bottom:0!important}.trust-item:nth-child(-n+2){padding-bottom:12px!important}.trust-item:nth-child(n+3){padding-top:12px!important}}
 @media(prefers-reduced-motion:reduce){.quick-card,.quick-card .card-art img{animation:none!important;transition:none!important}}
+
+
+/* FINDit brand system: deep navy + vivid orange from the supplied logo */
+:root{--ink:#192334;--muted:#667085;--cream:#ffffff;--lime:#f47700;--coral:#f47700;--orange:#f47700;--findit-navy:#192334;--findit-orange:#f47700}
+body{background:#fff!important;color:#192334!important}
+.topbar{background:#fff!important}
+.topbar .findit-brand{width:290px!important;max-width:48vw!important}
+.topbar .findit-logo{width:100%!important;height:auto!important;max-height:88px!important}
+.topbar-actions a{color:#192334!important}
+.topbar-actions a:hover{color:#f47700!important}
+.topbar-actions .top-login{color:#192334!important;border-color:#f47700!important}
+.topbar-actions .top-login:hover{background:#fff4e9!important}
+.servicebar{background:#192334!important}
+.service-links a{color:#fff!important}
+.service-links a:hover,.service-links a.active{color:#ff9a3d!important}
+.hero{background-color:#192334!important}
+.hero .eyebrow,h1 em,.app-text .eyebrow{color:#ff9a3d!important}
+.search-btn,.card-link,.quick-card .card-link{background:#f47700!important;color:#fff!important}
+.search-btn:hover,.card-link:hover,.quick-card .card-link:hover{background:#d96200!important}
+.tab.active{color:#192334!important;border-bottom:3px solid #f47700!important}
+.quick-card .quick-icon{background:#f47700!important}
+.trust-symbol{color:#f47700!important}
+.trust-strip.shell{background:#f5f6f8!important;border-color:#e6e8ed!important}
+.trust-item{border-color:#dce0e7!important}
+.app-banner{background:#192334!important}
+.view-all,.card-link{color:#192334!important}
+.quick-card .card-link{color:#fff!important}
+@media(max-width:600px){.topbar .findit-brand{width:205px!important;max-width:58vw!important}.topbar .findit-logo{max-height:68px!important}}
