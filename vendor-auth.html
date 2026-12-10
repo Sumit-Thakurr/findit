@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FindIt — Vendor Login & Registration</title><link rel="stylesheet" href="style.css">
+<style>
+.vendor-auth-shell{max-width:520px;margin:55px auto;padding:0 20px 70px}
+.vendor-auth-card{background:#fff;border:1px solid #e5e9e2;border-radius:18px;padding:28px;box-shadow:0 14px 34px #1b2b1c12}
+.vendor-auth-form{display:grid;gap:14px;margin-top:22px}
+.vendor-auth-form label{font-size:13px;font-weight:700}
+.vendor-auth-form input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dfe2d9;border-radius:9px;font:inherit}
+.vendor-auth-message{line-height:1.5;margin-top:16px;overflow-wrap:anywhere}
+.vendor-auth-switch{margin-top:16px;border:0;background:none;color:#236b3b;text-decoration:underline;cursor:pointer;font:inherit}
+</style></head>
+<body>
+<nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a href="index.html">← FindIt home</a></nav>
+<main class="vendor-auth-shell"><section class="vendor-auth-card">
+<p class="eyebrow">FindIt Partner Network</p><h1 id="vendorAuthTitle">Vendor <em>Login</em></h1>
+<p id="vendorAuthIntro">Sign in to manage your vendor account and business.</p>
+<form id="vendorAuthForm" class="vendor-auth-form">
+<label id="vendorNameLabel" hidden>Owner name<input id="vendorOwnerName" maxlength="100" autocomplete="name"></label>
+<label>Email address<input id="vendorEmail" type="email" required autocomplete="email"></label>
+<label>Password<input id="vendorPassword" type="password" required minlength="6" autocomplete="current-password"></label>
+<button class="auth-submit" id="vendorAuthSubmit" type="submit">Vendor login</button>
+</form>
+<button id="vendorAuthSwitch" class="vendor-auth-switch" type="button">New vendor? Create a vendor account</button>
+<p id="vendorAuthMessage" class="vendor-auth-message" role="status" aria-live="polite"></p>
+</section></main>
+<script type="module" src="vendor-auth.js"></script>
+</body></html>
