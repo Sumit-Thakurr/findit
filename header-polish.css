@@ -19,16 +19,16 @@
     background-image: none !important;
   }
   .site-header .topbar .findit-brand {
-    flex: 0 0 210px !important;
-    width: 210px !important;
-    max-width: 210px !important;
+    flex: 0 0 230px !important;
+    width: 230px !important;
+    max-width: 230px !important;
   }
   .site-header .findit-logo-image {
     display: block !important;
-    width: 210px !important;
-    max-width: 210px !important;
-    height: 76px !important;
-    max-height: 76px !important;
+    width: 230px !important;
+    max-width: 230px !important;
+    height: 78px !important;
+    max-height: 78px !important;
     object-fit: contain !important;
     object-position: left center !important;
     filter: none !important;
@@ -52,3 +52,4 @@
     filter: none !important;
   }
 }
+@media(min-width:761px){.site-header .findit-logo-image{width:230px!important;max-width:230px!important;height:78px!important;max-height:78px!important}}
