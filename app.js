@@ -2,6 +2,12 @@ import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { collection, getDocs, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+/* Sticky header becomes softly translucent after scrolling. */
+const finditHeader=document.querySelector('.nav');
+const syncFinditHeader=()=>finditHeader?.classList.toggle('is-scrolled',window.scrollY>24);
+window.addEventListener('scroll',syncFinditHeader,{passive:true});
+syncFinditHeader();
+
 const tabs = document.querySelectorAll('.tab');
 const serviceCopy = {
   pg: { place: 'Where do you want to live?', date: 'Move-in date', guest: 'Residents', placeholder: 'Search a neighbourhood or city', toast: 'Searching for beautiful rooms around' },
