@@ -1156,3 +1156,19 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
  .quick-grid{grid-template-columns:1fr!important;gap:16px!important}
  .quick-card .card-art{height:205px!important;min-height:205px!important}
 }
+
+/* Corrected sticky header: white at page top, softly translucent after scrolling. */
+.site-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;z-index:1500!important;width:100%!important;background:#fff!important;box-shadow:0 4px 18px rgba(20,55,48,.09)!important;transition:background .25s ease,box-shadow .25s ease!important}
+.topbar{background:#fff!important;border:0!important;box-shadow:none!important;transition:background .25s ease!important}
+.topbar-inner{min-height:76px!important;height:auto!important}
+.topbar .brand{color:#087f83!important;text-shadow:none!important}
+.topbar .brand-mark{background:#087f83!important;color:#fff!important;box-shadow:none!important}
+.topbar-actions a{color:#244b37!important;text-shadow:none!important}
+.topbar-actions .top-login{background:#087f83!important;color:#fff!important;border:1px solid #087f83!important;backdrop-filter:none!important}
+.servicebar{background:linear-gradient(90deg,#087f83 0%,#086b78 100%)!important}
+.site-header.is-scrolled{background:rgba(255,255,255,.80)!important;box-shadow:0 7px 24px rgba(14,58,56,.13)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+.site-header.is-scrolled .topbar{background:rgba(255,255,255,.78)!important}
+.site-header.is-scrolled .servicebar{background:linear-gradient(90deg,rgba(8,127,131,.88),rgba(8,107,120,.88))!important}
+.hero{padding-top:0!important}
+.hero-photo{object-position:center 48%!important}
+@media(max-width:760px){.site-header{position:sticky!important}.topbar{background:#fff!important}.topbar .brand{color:#087f83!important}.topbar .brand-mark{background:#087f83!important;color:#fff!important}.topbar-actions a{color:#244b37!important}.topbar-actions .top-login{background:#087f83!important;color:#fff!important}.mobile-menu-toggle{background:#eef8f7!important;border:1px solid #d5ecea!important}.mobile-menu-toggle span{background:#087f83!important}.hero{padding-top:0!important;min-height:560px!important}}
