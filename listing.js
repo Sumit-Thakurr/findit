@@ -51,28 +51,8 @@ async function loadListing() {
       gallery.hidden = gallery.children.length === 0;
     }
     setText("vendorName", data.vendorName || "FindIt vendor");
-    setText("vendorPhone", data.vendorPhone ? "Phone: " + data.vendorPhone : "Phone number not provided");
-    setText("vendorEmail", data.vendorEmail ? "Email: " + data.vendorEmail : "Email not provided");
     const actions = document.getElementById("contactActions");
-    if (data.vendorPhone) {
-      const phone = String(data.vendorPhone).replace(/[^0-9]/g, "");
-      const call = document.createElement("a");
-      call.href = "tel:" + phone;
-      call.textContent = "Call vendor";
-      actions.appendChild(call);
-      let whatsappPhone = phone;
-      if (whatsappPhone.length === 10) whatsappPhone = "91" + whatsappPhone;
-      else if (whatsappPhone.startsWith("0") && whatsappPhone.length === 11) whatsappPhone = "91" + whatsappPhone.slice(1);
-      const whatsapp = document.createElement("a");
-      whatsapp.className = "secondary";
-      whatsapp.href = "https://wa.me/" + whatsappPhone + "?text=" + encodeURIComponent("Hi, I found your listing on FindIt: " + (data.name || "listing") + " — " + location.href);
-      whatsapp.target = "_blank";
-      whatsapp.rel = "noopener noreferrer";
-      whatsapp.textContent = "WhatsApp vendor";
-      actions.appendChild(whatsapp);
-    }
-    if (data.vendorEmail) { const a = document.createElement("a"); a.className = "secondary"; a.href = "mailto:" + String(data.vendorEmail); a.textContent = "Email vendor"; actions.appendChild(a); }
-    if (!data.vendorPhone && !data.vendorEmail) actions.textContent = "Contact details are not available for this older listing.";
+    actions.textContent = "Vendor contact details will be available here after your booking is accepted.";
     card.hidden = false; statusBox.hidden = true;
   } catch (error) { console.error(error); statusBox.textContent = "Could not load this listing. Please refresh and try again."; }
 }
@@ -99,8 +79,6 @@ bookingForm.addEventListener("submit", async event => {
       listingPrice: Number(currentListing.price || 0),
       vendorUid: currentListing.vendorUid,
       vendorName: currentListing.vendorName || "FindIt vendor",
-      vendorPhone: currentListing.vendorPhone || "",
-      vendorEmail: currentListing.vendorEmail || "",
       customerUid: currentUser.uid,
       customerName: document.getElementById("bookingName").value.trim(),
       customerPhone: document.getElementById("bookingPhone").value.trim(),
@@ -111,7 +89,7 @@ bookingForm.addEventListener("submit", async event => {
       createdAt: serverTimestamp()
     });
     bookingForm.reset();
-    bookingStatus.textContent = "Booking request sent! You can contact the vendor directly as well.";
+    bookingStatus.textContent = "Booking request sent! Vendor contact details will be available after the vendor accepts your request.";
   } catch (error) {
     console.error(error);
     bookingStatus.textContent = "Could not send request: " + (error.code || error.message) + ". Firestore booking rules may need to be published.";
