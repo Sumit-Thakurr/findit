@@ -986,3 +986,8 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
 .toast{background:#104d2c!important;border-color:#6c9b76!important}
 @media(max-width:900px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:760px){.nav{height:70px!important;padding-left:18px!important;padding-right:18px!important}.nav.is-scrolled{background:rgba(16,77,44,.82)!important}.nav-links.is-open{background:#fff!important;border:1px solid #dce8dd!important}.nav-links.is-open a{color:#234b32!important}.hero{background-position:58% center!important}.quick-grid{grid-template-columns:1fr!important}.quick-card{min-height:245px!important}}
+
+/* Keep service photos above card backgrounds and below the text/contrast layer. */
+.quick-card .card-art{z-index:0!important}
+.quick-card:before{z-index:1!important}
+.quick-card>div:not(.card-art){position:relative!important;z-index:2!important}
