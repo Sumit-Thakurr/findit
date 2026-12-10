@@ -205,6 +205,43 @@ if (listingGrid) {
   });
 }
 
+// Load only approved customer reviews; never invent or hard-code testimonials.
+async function loadCustomerReviews() {
+  const container = document.getElementById('customerReviewsList');
+  if (!container) return;
+  try {
+    const reviewsQuery = query(
+      collection(db, 'reviews'),
+      where('status', '==', 'approved'),
+      limit(12)
+    );
+    const snapshot = await getDocs(reviewsQuery);
+    const reviews = snapshot.docs
+      .map(item => ({ id: item.id, ...item.data() }))
+      .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    if (!reviews.length) {
+      container.innerHTML = '<p class="reviews-empty">Customer reviews will appear here once verified feedback is published.</p>';
+      return;
+    }
+    container.innerHTML = reviews.map(review => {
+      const rating = Math.max(1, Math.min(5, Number(review.rating) || 0));
+      const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+      const name = escapeHtml(String(review.customerName || 'Findit customer'));
+      const service = escapeHtml(String(review.listingName || review.serviceName || 'Findit service'));
+      const comment = escapeHtml(String(review.comment || review.text || ''));
+      return `<article class="review-card">
+        <div class="review-stars" aria-label="${rating} out of 5 stars">${stars}</div>
+        <p class="review-comment">${comment || 'Shared their experience with Findit.'}</p>
+        <div class="review-author"><span class="review-avatar" aria-hidden="true">${name.charAt(0).toUpperCase()}</span><div><strong>${name}</strong><small>${service}</small></div></div>
+      </article>`;
+    }).join('');
+  } catch (error) {
+    console.warn('Customer reviews are not available yet:', error);
+    container.innerHTML = '<p class="reviews-empty">Customer reviews will appear here once the reviews feature is enabled.</p>';
+  }
+}
+loadCustomerReviews();
+
 // Load public listings from Firestore, using available cache and retrying transient first-load failures.
 let listingsLoaded = false;
 let listingsLoading = false;
