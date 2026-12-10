@@ -6,7 +6,8 @@ const tabs = document.querySelectorAll('.tab');
 const serviceCopy = {
   pg: { place: 'Where do you want to live?', date: 'Move-in date', guest: 'Residents', placeholder: 'Search a neighbourhood or city', toast: 'Searching for beautiful rooms around' },
   taxi: { place: 'Where should we pick you up?', date: 'When are you leaving?', guest: 'Passengers', placeholder: 'Enter pickup location', toast: 'Finding the nearest ride from' },
-  hotel: { place: 'Where do you want to go?', date: 'Check-in date', guest: 'Guests & rooms', placeholder: 'Search city, landmark or hotel', toast: 'Finding stays in' }
+  hotel: { place: 'Where do you want to go?', date: 'Check-in date', guest: 'Guests & rooms', placeholder: 'Search city, landmark or hotel', toast: 'Finding stays in' },
+  local: { place: 'Where do you need a service?', date: 'Preferred service date', guest: 'Service area', placeholder: 'Search town, area or landmark', toast: 'Finding local services in' }
 };
 
 tabs.forEach(tab => tab.addEventListener('click', () => {
@@ -17,6 +18,8 @@ tabs.forEach(tab => tab.addEventListener('click', () => {
   document.getElementById('dateLabel').textContent = copy.date;
   document.getElementById('guestLabel').textContent = copy.guest;
   document.getElementById('location').placeholder = copy.placeholder;
+  const localWrap = document.getElementById('localCategoryWrap');
+  if (localWrap) localWrap.hidden = tab.dataset.service !== 'local';
 }));
 
 const toast = document.getElementById('toast');
@@ -41,9 +44,13 @@ document.getElementById('searchForm').addEventListener('submit', event => {
   const maxPriceValue = document.getElementById('maxPrice').value;
   const minPrice = minPriceValue === '' ? null : Number(minPriceValue);
   const maxPrice = maxPriceValue === '' ? null : Number(maxPriceValue);
+  const localCategory = document.getElementById('localCategory')?.value || 'all';
   const matches = publicListings.filter(listing => {
     const type = String(listing.type || '').toLowerCase();
-    const categoryMatch = type.includes(service) || (service === 'pg' && type.includes('room'));
+    const localTypes = ['plumber','electrician','carpenter','home cleaning','painter','car/bike mechanic','packers & movers','salon & beauty','home tutor','ac/ro repair','parking'];
+    const categoryMatch = service === 'local'
+      ? (localTypes.includes(type) && (localCategory === 'all' || type === localCategory.toLowerCase()))
+      : (type.includes(service) || (service === 'pg' && type.includes('room')));
     const textMatch = !term || [listing.name, listing.location, listing.description].some(value => String(value || '').toLowerCase().includes(term));
     const price = Number(String(listing.price ?? '').replace(/[^0-9.]/g, ''));
     const hasPrice = Number.isFinite(price) && price > 0;
@@ -104,7 +111,9 @@ function renderPublicListings(listings) {
       : '';
     const unit = type.toLowerCase() === 'hotel' ? '/night'
       : type.toLowerCase() === 'taxi' ? '/ride'
-      : type.toLowerCase().includes('rental') ? '/day' : '/month';
+      : type.toLowerCase() === 'parking' ? '/slot'
+      : type.toLowerCase().includes('rental') ? '/day'
+      : ['plumber','electrician','carpenter','home cleaning','painter','car/bike mechanic','packers & movers','salon & beauty','home tutor','ac/ro repair'].includes(type.toLowerCase()) ? '/service' : '/month';
     return `
       <article class="listing">
         <div class="photo photo-${['one', 'two', 'three'][index % 3]}" style="position:relative;overflow:hidden">
