@@ -13,13 +13,11 @@
 <main class="account-shell">
 <section class="account-card">
 <p class="eyebrow">YOUR FINDIT PROFILE</p><h1>My account</h1><p class="account-muted">Keep your contact details up to date and manage your FindIt activity.</p>
-<div class="profile-photo-box" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0">
+<form class="account-form" id="profileForm" style="max-width:100%">
+<div class="profile-photo-box" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;grid-column:1/-1;margin:4px 0 8px">
 <img id="accountPhotoPreview" src="https://placehold.co/96x96?text=Photo" alt="Profile photo" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #e3e7dd">
 <div><label for="accountPhotoInput" style="display:block;font-weight:700;margin-bottom:8px">Profile photo</label>
-<input id="accountPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%">
-<button class="account-btn" id="uploadPhotoButton" type="button" style="margin-top:10px">Upload photo</button>
-<p class="account-muted" id="photoUploadMessage" role="status" aria-live="polite"></p></div></div>
-<form class="account-form" id="profileForm">
+<input id="accountPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%"><small class="account-muted">JPG, PNG or WEBP · maximum 5 MB</small></div></div>
 <label>Full name<input id="accountName" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
 <label>Mobile number<input id="accountPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" maxlength="16"></label>
 <label style="grid-column:1/-1">Email address<input id="accountEmail" type="email" readonly></label>
