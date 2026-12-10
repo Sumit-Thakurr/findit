@@ -14,14 +14,37 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="nav shell">
-    <a class="brand" href="#"><span class="brand-mark">f</span> findit</a>
-    <div class="nav-links" id="primaryNavigation"><a href="#explore">Explore</a><a href="#customer-reviews">Reviews</a><a href="#about-us">About Us</a><a href="customer-dashboard.html">My bookings</a><a href="favourites.html">Favourites</a><a href="recently-viewed.html">Recently viewed</a><a href="admin.html">Admin</a><a href="vendor-auth.html">Vendor Login / Register</a><a href="#support">Help</a></div>
-    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-    <a class="profile" id="accountNavLink" href="auth.html" aria-label="Sign in or open account" style="display:grid;place-items:center;text-decoration:none">Login</a>
-  </nav>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="topbar-inner shell">
+        <a class="brand" href="#"><span class="brand-mark">f</span> findit</a>
+        <div class="topbar-actions">
+          <a href="#about-us">About Us</a>
+          <a href="#support">Contact Us</a>
+          <a class="top-login" id="accountNavLink" href="auth.html">Login</a>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open services menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="servicebar">
+      <div class="servicebar-inner shell">
+        <nav class="nav-links service-links" id="primaryNavigation" aria-label="Services and account navigation">
+          <button class="tab active" data-service="pg"><span class="tab-icon">⌂</span> PG Rooms</button>
+          <button class="tab" data-service="taxi"><span class="tab-icon">⌁</span> Taxi</button>
+          <button class="tab" data-service="hotel"><span class="tab-icon">✦</span> Hotels</button>
+          <button class="tab" data-service="local"><span class="tab-icon">⚒</span> Local Services</button>
+          <a href="#explore">Explore</a>
+          <a href="customer-dashboard.html">My Bookings</a>
+          <a href="favourites.html">Favourites</a>
+          <a href="recently-viewed.html">Recently Viewed</a>
+          <a href="vendor-auth.html">List Your Service</a>
+        </nav>
+      </div>
+    </div>
+  </header>
 <main>
     <section class="hero">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2600&q=95" alt="Himalayan mountain landscape" fetchpriority="high">
       <div class="hero-copy shell">
         <p class="eyebrow">One app. Every journey.</p>
         <h1>Find your place.<br><em>Then go places.</em></h1>
@@ -31,12 +54,6 @@
     </section>
 
     <section class="search-wrap shell" id="explore">
-      <div class="service-tabs" role="tablist">
-        <button class="tab active" data-service="pg"><span class="tab-icon">⌂</span> PG rooms</button>
-        <button class="tab" data-service="taxi"><span class="tab-icon">⌁</span> Taxi</button>
-        <button class="tab" data-service="hotel"><span class="tab-icon">✦</span> Hotels</button>
-        <button class="tab" data-service="local"><span class="tab-icon">⚒</span> Local Services</button>
-      </div>
       <div id="localCategoryWrap" hidden style="margin:12px 0;padding:0 4px"><label for="localCategory" style="font-weight:700;display:block;margin-bottom:6px">Choose a local service</label><select id="localCategory" style="width:100%;max-width:360px;padding:12px;border:1px solid #dfe2d9;border-radius:9px;background:#fff;font:inherit"><option value="all">All local services</option><option>Plumber</option><option>Electrician</option><option>Carpenter</option><option>Home Cleaning</option><option>Painter</option><option>Car/Bike Mechanic</option><option>Packers & Movers</option><option>Salon & Beauty</option><option>Home Tutor</option><option>AC/RO Repair</option><option>Parking</option></select></div>
       <form class="search-panel" id="searchForm">
         <div class="field"><label id="placeLabel">Where do you want to live?</label><input id="location" placeholder="Search a neighbourhood or city" value="Kangra" /></div>
@@ -56,10 +73,10 @@
     <section class="shell quick-section">
       <div class="section-heading"><div><p class="eyebrow">Made for your next move</p><h2>What are you looking for?</h2></div><button class="arrow-control" aria-label="next">→</button></div>
       <div class="quick-grid">
-        <article class="quick-card pg-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1000&q=88" alt="Bright, comfortable shared PG room" loading="lazy"></div><div><p>From ₹6,500 / month</p><h3>Find a PG room</h3><a href="#" class="card-link" data-pick="PG rooms">Browse rooms <span>→</span></a></div></article>
-        <article class="quick-card taxi-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=88" alt="Clean taxi car ready for a ride" loading="lazy"></div><div><p>Local • Airport • Outstation</p><h3>Taxi</h3><a href="#" class="card-link" data-pick="Taxi">Find a ride <span>→</span></a></div></article>
-        <article class="quick-card hotel-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=88" alt="Welcoming hotel with a pool and holiday feel" loading="lazy"></div><div><p>Handpicked stays for every journey</p><h3>Hotels</h3><a href="#" class="card-link" data-pick="Hotels">Explore hotels <span>→</span></a></div></article>
-        <article class="quick-card local-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1621905251189-09b3f2b3a4e5?auto=format&fit=crop&w=1000&q=88" alt="Professional local home repair service" loading="lazy"></div><div><p>Help close to home</p><h3>Local services</h3><a href="#" class="card-link" data-pick="Local Services">Find a service <span>→</span></a></div></article>
+        <article class="quick-card pg-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=88" alt="Bright, comfortable shared PG room" loading="lazy"></div><div><p>From ₹6,500 / month</p><h3>Find a PG room</h3><a href="#" class="card-link" data-pick="PG rooms">Browse rooms <span>→</span></a></div></article>
+        <article class="quick-card taxi-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=88" alt="Clean taxi car ready for a ride" loading="lazy"></div><div><p>Local • Airport • Outstation</p><h3>Taxi</h3><a href="#" class="card-link" data-pick="Taxi">Find a ride <span>→</span></a></div></article>
+        <article class="quick-card hotel-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=88" alt="Welcoming hotel with a pool and holiday feel" loading="lazy"></div><div><p>Handpicked stays for every journey</p><h3>Hotels</h3><a href="#" class="card-link" data-pick="Hotels">Explore hotels <span>→</span></a></div></article>
+        <article class="quick-card local-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=88" alt="Professional local home repair service" loading="lazy"></div><div><p>Help close to home</p><h3>Local services</h3><a href="#" class="card-link" data-pick="Local Services">Find a service <span>→</span></a></div></article>
       </div>
     </section>
 
