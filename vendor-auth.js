@@ -7,6 +7,8 @@ const title = document.getElementById("vendorAuthTitle");
 const intro = document.getElementById("vendorAuthIntro");
 const nameLabel = document.getElementById("vendorNameLabel");
 const nameInput = document.getElementById("vendorOwnerName");
+const phoneLabel = document.getElementById("vendorPhoneLabel");
+const phoneInput = document.getElementById("vendorPhone");
 const emailInput = document.getElementById("vendorEmail");
 const passwordInput = document.getElementById("vendorPassword");
 const submit = document.getElementById("vendorAuthSubmit");
@@ -24,6 +26,8 @@ function setMode(register) {
   intro.textContent = register ? "Create a separate FindIt vendor account. Customer accounts are not used for vendor access." : "Sign in with your vendor account.";
   nameLabel.hidden = !register;
   nameInput.required = register;
+  phoneLabel.hidden = !register;
+  phoneInput.required = register;
   passwordInput.autocomplete = register ? "new-password" : "current-password";
   submit.textContent = register ? "Create vendor account" : "Vendor login";
   switchButton.textContent = register ? "Already registered? Vendor login" : "New vendor? Create a vendor account";
@@ -39,7 +43,10 @@ form.addEventListener("submit", async event => {
     const password = passwordInput.value;
     if (registerMode) {
       const ownerName = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
       if (!ownerName) throw new Error("Enter the owner name.");
+      if (!phone) throw new Error("Enter your mobile number.");
+      localStorage.setItem("findit-vendor-phone", phone);
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(credential.user, { displayName: ownerName });
       await sendEmailVerification(credential.user);
@@ -64,3 +71,10 @@ form.addEventListener("submit", async event => {
   }
 });
 setMode(false);
+
+const vendorParams = new URLSearchParams(window.location.search);
+const phoneFromStart = vendorParams.get("phone");
+if (phoneFromStart) {
+  phoneInput.value = phoneFromStart;
+  setMode(true);
+}
