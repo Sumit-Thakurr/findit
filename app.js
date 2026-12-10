@@ -139,19 +139,28 @@ function renderPublicListings(listings) {
       : type.toLowerCase() === 'parking' ? '/slot'
       : type.toLowerCase().includes('rental') ? '/day'
       : ['plumber','electrician','carpenter','home cleaning','painter','car/bike mechanic','packers & movers','salon & beauty','home tutor','ac/ro repair'].includes(type.toLowerCase()) ? '/service' : '/month';
+    const ratingValue = Number(listing.averageRating ?? listing.rating ?? 0);
+    const ratingCount = Number(listing.reviewCount ?? listing.ratingCount ?? 0);
+    const hasRating = ratingValue > 0 && ratingCount > 0;
+    const ratingMarkup = hasRating
+      ? `<span class="listing-rating-stars">★</span> ${ratingValue.toFixed(1)} <span class="rating-count">(${ratingCount} reviews)</span>`
+      : '<span class="listing-new-dot"></span> New on Findit';
+    const description = escapeHtml(String(listing.description || 'View details and contact the provider for more information.'));
     return `
       <article class="listing">
         <div class="photo photo-${['one', 'two', 'three'][index % 3]}" style="position:relative;overflow:hidden">
           ${imageMarkup}
           <span class="tag" style="z-index:1">${escapeHtml(type)}</span>
           <button type="button" class="heart findit-favorite" data-listing-id="${escapeHtml(String(listing.id))}" aria-label="Save listing" aria-pressed="${getFavoriteIds().includes(listing.id)}" style="position:absolute;right:12px;top:12px;z-index:2">${getFavoriteIds().includes(listing.id) ? '♥' : '♡'}</button>
+          <span class="photo-caption">${hasRating ? 'Guest favourite' : 'Discover on FindIt'}</span>
         </div>
-        <a href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
+        <a class="listing-card-link" href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
           <div class="listing-info">
-            <div><h3>${name}</h3><p>${location}</p></div>
-            <strong>₹${price}<small>${unit}</small></strong>
-            <div class="rating">Available on FindIt</div>
-            <p>${escapeHtml(String(listing.description || 'Contact the vendor for more details.'))}</p>
+            <div class="listing-main"><h3>${name}</h3><p class="listing-location"><span aria-hidden="true">⌖</span> ${location}</p></div>
+            <div class="listing-price"><strong>₹${price}</strong><small>${unit}</small></div>
+            <div class="rating">${ratingMarkup}</div>
+            <p class="listing-description">${description}</p>
+            <span class="listing-view-link">View details <b>→</b></span>
           </div>
         </a>
       </article>`;
