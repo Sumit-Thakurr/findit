@@ -226,3 +226,34 @@ document.addEventListener('visibilitychange', () => {
 });
 
 loadPublicListings();
+
+
+// Mobile navigation: accessible toggle, outside-tap and Escape dismissal.
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const primaryNavigation = document.getElementById('primaryNavigation');
+if (mobileMenuToggle && primaryNavigation) {
+  const closeMobileMenu = () => {
+    primaryNavigation.classList.remove('is-open');
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    mobileMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+  };
+  mobileMenuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+    primaryNavigation.classList.toggle('is-open', !isOpen);
+    mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+    mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+  });
+  primaryNavigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+  document.addEventListener('click', event => {
+    if (!primaryNavigation.contains(event.target) && !mobileMenuToggle.contains(event.target)) closeMobileMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMobileMenu();
+      mobileMenuToggle.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) closeMobileMenu();
+  });
+}
