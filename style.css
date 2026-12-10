@@ -1620,3 +1620,51 @@ footer a:hover{color:var(--findit-orange)!important}
  .nav-links.is-open{border-color:#e2e7ef!important;box-shadow:0 12px 28px rgba(23,36,58,.16)!important}
  .nav-links.is-open a{color:var(--findit-navy)!important}
 }
+
+
+/* Single-row desktop header: logo, utility links and main navigation on one line */
+@media(min-width:761px){
+ .site-header{
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   min-height:88px!important;background:#fff!important;
+ }
+ .site-header .topbar{
+   flex:1 1 auto!important;min-width:0!important;border:0!important;
+   background:#fff!important;box-shadow:none!important;
+ }
+ .site-header .topbar-inner{
+   width:100%!important;max-width:none!important;min-height:88px!important;height:88px!important;
+   margin:0!important;padding:0 0 0 max(24px,calc((100vw - 1440px)/2))!important;
+   display:flex!important;align-items:center!important;gap:22px!important;
+ }
+ .site-header .topbar .findit-brand{
+   flex:0 0 220px!important;width:220px!important;max-width:220px!important;
+ }
+ .site-header .findit-logo-image{max-height:70px!important}
+ .site-header .topbar-actions{
+   display:flex!important;align-items:center!important;gap:18px!important;
+   margin-left:auto!important;white-space:nowrap!important;
+ }
+ .site-header .topbar-actions a{font-size:13px!important}
+ .site-header .topbar-actions .top-login{padding:9px 15px!important}
+ .site-header .servicebar{
+   flex:0 0 auto!important;width:auto!important;min-height:88px!important;height:88px!important;
+   display:flex!important;align-items:center!important;
+   background:#17243a!important;box-shadow:none!important;
+ }
+ .site-header .servicebar-inner{
+   width:auto!important;max-width:none!important;min-height:88px!important;height:88px!important;
+   margin:0!important;padding:0 max(24px,calc((100vw - 1440px)/2)) 0 0!important;
+   display:flex!important;align-items:center!important;
+ }
+ .site-header .service-links{
+   display:flex!important;align-items:center!important;justify-content:flex-end!important;
+   gap:clamp(12px,1.45vw,23px)!important;white-space:nowrap!important;
+ }
+ .site-header .service-links a{font-size:12px!important}
+ .site-header.is-scrolled .topbar{background:rgba(255,255,255,.94)!important}
+ .site-header.is-scrolled .servicebar{background:#17243a!important}
+}
+@media(max-width:760px){
+ .site-header{display:block!important}
+}
