@@ -1441,3 +1441,24 @@ footer{background:#fff!important;border-color:#e5ece5!important}footer a:hover,.
  .trust-item:last-child{border-bottom:0!important}
  .trust-item h3,.trust-item p{white-space:normal!important}
 }
+
+
+/* Global FindIt brand + photo-forward service tiles. Search form styles are not changed. */
+.findit-brand{display:flex!important;align-items:center!important;gap:7px!important;color:#16743b!important;text-decoration:none!important}
+.findit-brand .brand-mountain{display:block!important;width:76px!important;height:52px!important;flex:0 0 76px!important;color:#16743b!important}
+.findit-brand .brand-word-wrap{display:flex!important;flex-direction:column!important;line-height:1!important}
+.findit-brand .brand-word-wrap strong{font-family:Arial,Helvetica,sans-serif!important;font-size:35px!important;font-weight:800!important;letter-spacing:-1.4px!important;color:#16743b!important}
+.findit-brand .brand-word-wrap small{font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important;font-weight:500!important;letter-spacing:0!important;color:#46594b!important;margin-top:4px!important}
+.hero{background:#183c31!important}
+.hero-photo{z-index:0!important;display:block!important;opacity:1!important;visibility:visible!important;filter:none!important;object-fit:cover!important;object-position:center 48%!important}
+.hero:after{z-index:1!important}
+.hero-copy{z-index:2!important}
+/* Ensure each service photograph is visible behind the text, not hidden by a green card fill. */
+.quick-card{background:#183c31!important;isolation:isolate!important}
+.quick-card .card-art{z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;background:transparent!important}
+.quick-card .card-art img{z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;filter:none!important;object-fit:cover!important}
+.quick-card .card-art:after{z-index:1!important}
+.quick-card>div:not(.card-art){z-index:2!important}
+.quick-icon{z-index:3!important}
+/* Keep the second nav bar exactly the same green while the upper white header becomes translucent. */
+.site-header.is-scrolled .servicebar{background:linear-gradient(90deg,#075d38 0%,#087747 52%,#075d38 100%)!important;opacity:1!important;filter:none!important}
