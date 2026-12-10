@@ -65,3 +65,64 @@
   .search-panel{grid-template-columns:minmax(0,1fr);gap:8px}
   .search-panel .search-actions{grid-column:auto;flex-wrap:wrap}
 }
+
+
+/* FindIt visual refresh — photo-led marketplace homepage */
+.hero{
+  height:440px;
+  background:#17251d url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center 48%/cover no-repeat;
+  isolation:isolate;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(14,29,22,.91) 0%,rgba(14,29,22,.72) 43%,rgba(14,29,22,.16) 100%);
+}
+.hero-copy{padding-top:76px}
+.hero .eyebrow{font-size:12px;letter-spacing:2px}
+.hero-text{max-width:490px;font-size:17px;color:#f0f2ec}
+.hero .glow{display:none}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero-trust span{font-size:12px;font-weight:600;color:#fff;background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:9px 13px;backdrop-filter:blur(8px)}
+.search-wrap{margin-top:-58px}
+.search-panel{border:1px solid #edf0e8;box-shadow:0 18px 48px #14251c24}
+.service-tabs .tab{padding:15px 24px}
+.quick-section{padding-top:76px}
+.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.quick-card{
+  min-height:300px;position:relative;isolation:isolate;justify-content:flex-end;
+  padding:20px;border-radius:17px;color:#fff;box-shadow:0 12px 28px #1b2b1c14;
+  background-size:cover;background-position:center;transition:transform .22s ease,box-shadow .22s ease;
+}
+.quick-card:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,transparent 22%,rgba(12,24,18,.84) 100%)}
+.quick-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px #1b2b1c25}
+.quick-card .card-art{position:absolute;inset:0;height:auto;z-index:-2;opacity:0}
+.pg-card{background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=82')}
+.taxi-card{background-image:url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=82')}
+.hotel-card{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=82')}
+.local-card{background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=82')}
+.quick-card p{color:#e4e9df;font-size:12px}
+.quick-card h3{font-size:25px;color:#fff}
+.quick-card .card-link{color:#fff;display:inline-flex;align-items:center;border-bottom:1px solid #ffffff80;padding-bottom:4px}
+.quick-card .card-link span{font-size:20px}
+.pg-card,.taxi-card,.hotel-card,.local-card{background-color:#35483a}
+.section-heading{margin-bottom:24px}
+.section-heading h2,.app-text h2{letter-spacing:-1.2px}
+.listing{border:1px solid #eceee7;box-shadow:0 8px 24px #1b2b1c0b;transition:transform .2s ease,box-shadow .2s ease}
+.listing:hover{transform:translateY(-4px);box-shadow:0 15px 30px #1b2b1c18}
+.photo{background-position:center;background-size:cover}
+.reviews-section{background:transparent}
+.review-card{box-shadow:0 8px 24px #1b2b1c0a}
+.about-section{background:linear-gradient(135deg,#edf1e5,#e3ead9)}
+.app-banner{background:linear-gradient(115deg,#1d3024,#314a35);box-shadow:0 18px 38px #1b2b1c18}
+@media(max-width:900px) and (min-width:761px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hero{height:390px;background-position:58% center}
+  .hero-copy{padding-top:56px}
+  .hero-trust{gap:7px}
+  .hero-trust span{font-size:10px;padding:8px 10px}
+  .search-wrap{margin-top:-42px}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .quick-card{min-height:220px;padding:15px}
+  .quick-card h3{font-size:20px}
+}
+@media(max-width:460px){.quick-grid{grid-template-columns:1fr}.quick-card{min-height:205px}}
