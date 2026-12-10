@@ -1,5 +1,5 @@
 // FindIt service worker: prefer fresh files, fall back to cache when offline.
-const CACHE_NAME = 'findit-v2';
+const CACHE_NAME = 'findit-v3';
 const APP_FILES = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const APP_FILES = [
   './app.js',
   './firebase.js',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './assets/Gemini_Generated_Image_jxcqs3jxcqs3jxcq%20(1).png'
 ];
 
 self.addEventListener('install', event => {
