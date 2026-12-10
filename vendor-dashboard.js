@@ -220,7 +220,7 @@ async function loadBookingRequests() {
       const actions = data.status === "pending"
         ? `<div class="booking-actions"><button class="accept-booking" data-id="${item.id}" data-status="accepted">Accept</button><button class="reject-booking" data-id="${item.id}" data-status="rejected">Reject</button></div>`
         : "";
-      card.innerHTML = `<b>${escapeHtml(data.listingName)}</b><p>Customer: ${escapeHtml(data.customerName)}</p><p>Phone: ${escapeHtml(data.customerPhone)}</p><p>Email: ${escapeHtml(data.customerEmail || "Not provided")}</p><p>Preferred date: ${escapeHtml(data.preferredDate)}</p><p>Message: ${escapeHtml(data.message || "—")}</p><p>Request status: <strong>${escapeHtml(data.status)}</strong></p>${actions}`;
+      card.innerHTML = `<b>${escapeHtml(data.listingName)}</b><p>Customer: ${escapeHtml(data.customerName)}</p><p>Phone: ${escapeHtml(data.customerPhone)}</p><p>Email: ${escapeHtml(data.customerEmail || "Not provided")}</p><p>Preferred date: ${escapeHtml(data.preferredDate)}</p>${String(data.listingType || "").toLowerCase() === "parking" ? `<p>Number of vehicles: ${escapeHtml(data.vehicleCount || "Not specified")}</p><p>Parking duration: ${escapeHtml(data.parkingDuration || "Not specified")}</p>` : ""}<p>Message: ${escapeHtml(data.message || "—")}</p><p>Request status: <strong>${escapeHtml(data.status)}</strong></p>${actions}`;
       host.appendChild(card);
     });
     filterVendorBookings();
