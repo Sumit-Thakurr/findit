@@ -15,10 +15,11 @@ function showStatus(message, error = false) {
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    window.location.href = "auth.html";
+    window.location.href = "vendor-auth.html";
     return;
   }
   currentUser = user;
+  if (!user.emailVerified) { showStatus("Please verify your vendor email before submitting an application."); await auth.signOut(); window.location.href = "vendor-auth.html"; return; }
   try {
     const application = await getDoc(doc(db, "vendorApplications", user.uid));
     if (application.exists()) {
