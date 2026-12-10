@@ -1817,3 +1817,23 @@ footer a:hover{color:var(--findit-orange)!important}
  .site-header,.site-header .topbar,.site-header .servicebar{background:#fff!important;background-image:none!important}
  .site-header .service-links a.top-login{background:#f47700!important;color:#fff!important}
 }
+
+
+/* Desktop: distribute navigation evenly across the full remaining header width */
+@media(min-width:1121px){
+ .site-header{justify-content:flex-start!important}
+ .site-header>.topbar{flex:0 0 auto!important}
+ .site-header>.servicebar{
+   flex:1 1 0!important;width:auto!important;min-width:0!important;
+   justify-content:stretch!important;
+ }
+ .site-header .servicebar-inner{
+   flex:1 1 auto!important;width:100%!important;max-width:none!important;
+   justify-content:stretch!important;padding:0 28px 0 8px!important;
+ }
+ .site-header .service-links{
+   display:flex!important;flex:1 1 auto!important;width:100%!important;
+   max-width:none!important;justify-content:space-between!important;
+   gap:clamp(10px,1.2vw,20px)!important;
+ }
+}
