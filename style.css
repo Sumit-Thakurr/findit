@@ -802,9 +802,11 @@ body{background:#f1f8fb!important;color:var(--findit-ink)!important}
 .nav .profile{background:linear-gradient(135deg,#00b7a9,#38d8c5)!important;color:#073b63!important;font-weight:800}
 .hero{
  min-height:590px!important;
- background-image:
-   linear-gradient(90deg,rgba(3,35,60,.68) 0%,rgba(3,48,72,.32) 48%,rgba(3,48,72,.06) 100%),
-   url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2600&q=95')!important;
+ /* Original hero photo only: no colour overlay, tint, fade, or brightness adjustment. */
+ background-image:url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2600&q=95')!important;
+ filter:none!important;
+ opacity:1!important;
+
  background-size:cover!important;
  background-position:center 48%!important;
 }
