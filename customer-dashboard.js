@@ -90,6 +90,7 @@ onAuthStateChanged(auth, async user => {
         <p><strong>Service:</strong> ${escapeHtml(booking.listingType || "—")}</p>
         <p><strong>Location:</strong> ${escapeHtml(booking.listingLocation || "—")}</p>
         <p><strong>Preferred date:</strong> ${escapeHtml(readableDate(booking.preferredDate))}</p>
+        ${String(booking.listingType || "").toLowerCase() === "parking" ? `<p><strong>Number of vehicles:</strong> ${escapeHtml(booking.vehicleCount || "Not specified")}</p><p><strong>Parking duration:</strong> ${escapeHtml(booking.parkingDuration || "Not specified")}</p>` : ""}
         <p><strong>Request sent:</strong> ${escapeHtml(readableDate(booking.createdAt))}</p>
         ${booking.message ? `<p><strong>Your message:</strong> ${escapeHtml(booking.message)}</p>` : ""}
         ${contactHtml}
