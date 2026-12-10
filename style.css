@@ -70,7 +70,7 @@
 /* FindIt visual refresh — photo-led marketplace homepage */
 .hero{
   height:440px;
-  background:#17251d url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center 48%/cover no-repeat;
+  background:#17251d url('https://thewildcone.com/wp-content/uploads/2025/12/dharamshala-brief-history.webp') center 48%/cover no-repeat;
   isolation:isolate;
 }
 .hero:before{
@@ -97,8 +97,8 @@
 .quick-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px #1b2b1c25}
 .quick-card .card-art{position:absolute;inset:0;height:auto;z-index:-2;opacity:0}
 .pg-card{background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=82')}
-.taxi-card{background-image:url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=82')}
-.hotel-card{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=82')}
+.taxi-card{background-image:url('https://karmatourandtravels.com/img/home/4.jpg')}
+.hotel-card{background-image:url('https://thealpinetravel.in/assets/img/about-3.jpg')}
 .local-card{background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=82')}
 .quick-card p{color:#e4e9df;font-size:12px}
 .quick-card h3{font-size:25px;color:#fff}
