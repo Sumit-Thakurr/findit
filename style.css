@@ -1877,3 +1877,24 @@ footer .footer-findit-brand .findit-logo-image{
     max-height:58px!important;
   }
 }
+
+
+/* Logo sizing refinement: make the brand more visible in both header and footer */
+@media(min-width:1121px){
+  .site-header .topbar .findit-brand{flex:0 0 184px!important;width:184px!important;max-width:184px!important;background:transparent!important}
+  .site-header .findit-logo-image{width:100%!important;max-width:184px!important;max-height:72px!important;height:auto!important;object-fit:contain!important;background:transparent!important;mix-blend-mode:multiply!important}
+}
+@media(min-width:761px) and (max-width:1120px){
+  .site-header .topbar .findit-brand{flex-basis:150px!important;width:150px!important;max-width:150px!important;background:transparent!important}
+  .site-header .findit-logo-image{max-width:150px!important;max-height:66px!important;background:transparent!important;mix-blend-mode:multiply!important}
+}
+@media(max-width:760px){
+  .site-header .topbar .findit-brand{width:220px!important;max-width:60vw!important;background:transparent!important}
+  .site-header .findit-logo-image{max-height:72px!important;background:transparent!important;mix-blend-mode:multiply!important}
+}
+footer .footer-findit-brand{flex:0 0 176px!important;width:176px!important;max-width:176px!important;height:82px!important;background:transparent!important}
+footer .footer-findit-brand .findit-logo-image{width:176px!important;max-width:176px!important;height:82px!important;max-height:82px!important;object-fit:contain!important;background:transparent!important;mix-blend-mode:multiply!important}
+@media(max-width:600px){
+  footer .footer-findit-brand{flex-basis:156px!important;width:156px!important;max-width:156px!important;height:74px!important}
+  footer .footer-findit-brand .findit-logo-image{width:156px!important;max-width:156px!important;height:74px!important;max-height:74px!important}
+}
