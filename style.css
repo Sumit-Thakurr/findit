@@ -1837,3 +1837,43 @@ footer a:hover{color:var(--findit-orange)!important}
    gap:clamp(10px,1.2vw,20px)!important;
  }
 }
+
+
+/* Footer brand: keep the supplied logo the same compact size as the header */
+footer .footer-findit-brand{
+  display:flex!important;
+  flex:0 0 126px!important;
+  width:126px!important;
+  max-width:126px!important;
+  height:58px!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  overflow:hidden!important;
+  line-height:0!important;
+}
+footer .footer-findit-brand .findit-logo-image{
+  display:block!important;
+  width:126px!important;
+  max-width:126px!important;
+  height:58px!important;
+  max-height:58px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  margin:0!important;
+}
+@media(max-width:600px){
+  footer .footer-findit-brand{
+    flex-basis:126px!important;
+    width:126px!important;
+    height:58px!important;
+  }
+  footer .footer-findit-brand .findit-logo-image{
+    width:126px!important;
+    max-width:126px!important;
+    height:58px!important;
+    max-height:58px!important;
+  }
+}
