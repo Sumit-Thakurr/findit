@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { collection, getDocs, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { collection, getDocsFromServer, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const tabs = document.querySelectorAll('.tab');
 const serviceCopy = {
@@ -66,20 +66,6 @@ document.querySelectorAll('.heart').forEach(button => button.addEventListener('c
   button.textContent = button.textContent === '♡' ? '♥' : '♡';
   button.style.color = button.textContent === '♥' ? '#ef6d5b' : '';
 }));
-
-const savedListings = JSON.parse(localStorage.getItem('findit-listings') || '[]');
-if (savedListings.length) {
-  const grid = document.getElementById('listingGrid');
-  grid.innerHTML = savedListings.slice(0, 6).map((listing, index) => `
-    <article class="listing">
-      <div class="photo photo-${['one', 'two', 'three'][index % 3]}"><span class="tag">${listing.type || 'Stay'}</span><button class="heart">♡</button></div>
-      <div class="listing-info"><div><h3>${escapeHtml(listing.name || 'Untitled listing')}</h3><p>${escapeHtml(listing.location || 'Location coming soon')}</p></div><strong>₹${escapeHtml(String(listing.price || '—'))}<small>${listing.type === 'Hotel' ? '/night' : listing.type === 'Taxi' ? '/ride' : '/mo'}</small></strong><div class="rating">★ ${escapeHtml(String(listing.rating || 'New'))} <span>(${escapeHtml(String(listing.reviews || 0))} reviews)</span></div></div>
-    </article>`).join('');
-  grid.querySelectorAll('.heart').forEach(button => button.addEventListener('click', () => {
-    button.textContent = button.textContent === '♡' ? '♥' : '♡';
-    button.style.color = button.textContent === '♥' ? '#ef6d5b' : '';
-  }));
-}
 
 function escapeHtml(value) {
   return value.replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
@@ -184,10 +170,18 @@ if (listingGrid) {
   });
 }
 
-// Load approved vendors' active listings from Firestore onto the public homepage.
-async function loadPublicListings() {
+// Load public listings from the Firestore server, retrying transient first-load failures.
+let listingsLoaded = false;
+let listingsLoading = false;
+
+async function loadPublicListings(retryCount = 0) {
   const grid = document.getElementById('listingGrid');
-  if (!grid) return;
+  if (!grid || listingsLoading || listingsLoaded) return;
+  listingsLoading = true;
+
+  if (!publicListings.length) {
+    grid.innerHTML = '<p role="status" aria-live="polite">Loading available listings…</p>';
+  }
 
   try {
     const listingsQuery = query(
@@ -195,22 +189,40 @@ async function loadPublicListings() {
       where('status', '==', 'active'),
       limit(30)
     );
-    const snapshot = await getDocs(listingsQuery);
-
-    const listings = snapshot.docs
+    const snapshot = await getDocsFromServer(listingsQuery);
+    publicListings = snapshot.docs
       .map(document => ({ id: document.id, ...document.data() }))
-      .sort((a, b) => {
-        const aTime = a.createdAt?.toMillis?.() || 0;
-        const bTime = b.createdAt?.toMillis?.() || 0;
-        return bTime - aTime;
-      });
+      .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
 
-    publicListings = listings;
+    listingsLoaded = true;
     renderPublicListings(publicListings);
   } catch (error) {
     console.error('Could not load public listings:', error);
-    grid.innerHTML = '<p>Listings are temporarily unavailable. Please try again later.</p>';
+    if (retryCount < 3 && navigator.onLine) {
+      const delay = [700, 1500, 3000][retryCount];
+      grid.innerHTML = '<p role="status" aria-live="polite">Connecting… loading listings.</p>';
+      listingsLoading = false;
+      window.setTimeout(() => loadPublicListings(retryCount + 1), delay);
+      return;
+    }
+    grid.innerHTML = '<div><p>Listings could not load. Check your internet connection and try again.</p><button type="button" id="retryListingsButton">Try again</button></div>';
+    const retryButton = document.getElementById('retryListingsButton');
+    retryButton?.addEventListener('click', () => loadPublicListings(0));
+  } finally {
+    listingsLoading = false;
   }
 }
+
+window.addEventListener('online', () => {
+  if (!listingsLoaded) loadPublicListings(0);
+});
+window.addEventListener('pageshow', () => {
+  if (!listingsLoaded && navigator.onLine) loadPublicListings(0);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !listingsLoaded && navigator.onLine) {
+    loadPublicListings(0);
+  }
+});
 
 loadPublicListings();
