@@ -41,3 +41,27 @@
 .about-points h3{font-size:15px;margin:0 0 5px}
 .about-points p{font-size:13px;line-height:1.5;color:#6d786d;margin:0}
 @media(max-width:760px){.reviews-section{padding-top:62px;padding-bottom:60px}.reviews-grid{grid-template-columns:1fr}.about-section{padding:58px 0}.about-inner{grid-template-columns:1fr;gap:25px}.about-copy h2{font-size:36px}}
+
+
+/* Search panel spacing fix: keep Search button clear of all fields */
+.search-panel{
+  grid-template-columns:minmax(190px,1.7fr) repeat(4,minmax(110px,1fr)) auto;
+  column-gap:10px;
+  row-gap:14px;
+  padding:20px 18px;
+}
+.search-panel .field{min-width:0;padding:0 12px}
+.search-panel .field input,
+.search-panel .field select{min-width:0}
+.search-panel .search-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.search-panel .search-btn{margin-left:0;padding:15px 16px;white-space:nowrap}
+.search-panel .clear-search-btn{white-space:nowrap}
+.search-panel [hidden]{display:none!important}
+@media(max-width:1050px) and (min-width:761px){
+  .search-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .search-panel .search-actions{grid-column:1/-1;justify-content:flex-end}
+}
+@media(max-width:760px){
+  .search-panel{grid-template-columns:minmax(0,1fr);gap:8px}
+  .search-panel .search-actions{grid-column:auto;flex-wrap:wrap}
+}
