@@ -16,7 +16,7 @@
 <body>
   <nav class="nav shell">
     <a class="brand" href="#"><span class="brand-mark">f</span> findit</a>
-    <div class="nav-links" id="primaryNavigation"><a href="#explore">Explore</a><a href="customer-dashboard.html">My bookings</a><a href="favourites.html">Favourites</a><a href="recently-viewed.html">Recently viewed</a><a href="admin.html">Admin</a><a href="vendor-auth.html">Vendor Login / Register</a><a href="#support">Help</a></div>
+    <div class="nav-links" id="primaryNavigation"><a href="#explore">Explore</a><a href="#customer-reviews">Reviews</a><a href="#about-us">About Us</a><a href="customer-dashboard.html">My bookings</a><a href="favourites.html">Favourites</a><a href="recently-viewed.html">Recently viewed</a><a href="admin.html">Admin</a><a href="vendor-auth.html">Vendor Login / Register</a><a href="#support">Help</a></div>
     <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
     <a class="profile" id="accountNavLink" href="auth.html" aria-label="Sign in or open account" style="display:grid;place-items:center;text-decoration:none">Login</a>
   </nav>
@@ -76,12 +76,38 @@
       <div class="listing-grid" id="listingGrid"><p role="status" aria-live="polite">Loading available listings…</p></div>
     </section>
 
+    <section class="shell reviews-section" id="customer-reviews" aria-labelledby="reviewsTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Experiences that matter</p><h2 id="reviewsTitle">What customers say</h2></div>
+        <span class="reviews-note">Customer feedback</span>
+      </div>
+      <div class="reviews-grid" id="customerReviewsList" aria-live="polite">
+        <p class="reviews-empty">Loading customer reviews…</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about-us" aria-labelledby="aboutTitle">
+      <div class="shell about-inner">
+        <div class="about-copy">
+          <p class="eyebrow">A simpler way to find what you need</p>
+          <h2 id="aboutTitle">About Findit</h2>
+          <p>Findit is being built to make everyday search and booking easier. From finding a place to stay to arranging a ride, parking or a local service, our goal is to bring useful options together in one convenient place.</p>
+          <p>We want customers to discover services with clearer details and help local vendors connect with people looking for what they offer.</p>
+        </div>
+        <div class="about-points">
+          <article><span>01</span><div><h3>One place to explore</h3><p>Discover stays, rides, parking, rentals and local services.</p></div></article>
+          <article><span>02</span><div><h3>Local connections</h3><p>Help customers find service providers in their area.</p></div></article>
+          <article><span>03</span><div><h3>Built around trust</h3><p>Make clear information and better booking experiences a priority.</p></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="app-banner shell">
       <div class="app-text"><p class="eyebrow">The Findit app</p><h2>Everything you need,<br>right in your pocket.</h2><p>Manage bookings, get instant ride updates and unlock member-only prices.</p><div class="store-row"><button> <span>Download on the<br><b>App Store</b></span></button><button>▶ <span>GET IT ON<br><b>Google Play</b></span></button></div></div>
       <div class="phone"><div class="notch"></div><div class="phone-screen"><div class="mini-brand">f findit</div><p>Good morning, Sumit</p><div class="mini-map"><span>✦</span><i></i><b></b></div><h4>Your next stay</h4><div class="mini-booking"><span>⌂</span><div><b>Olive House</b><small>Check-in · 12 Nov</small></div><em>→</em></div></div></div>
     </section>
   </main>
-  <footer class="shell"><a class="brand" href="#"><span class="brand-mark">f</span> findit</a><p>© 2026 Findit India. Made for the way you move.</p><div><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">X / Twitter</a></div></footer>
+  <footer class="shell" id="support"><a class="brand" href="#"><span class="brand-mark">f</span> findit</a><p>© 2026 Findit India. Made for the way you move.</p><div><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">X / Twitter</a></div></footer>
   <div class="toast" id="toast">Searching for the best stays around Kangra…</div>
   <script type="module" src="app.js"></script>
 </body>
