@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const form = document.getElementById("vendorForm");
@@ -19,7 +19,7 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   currentUser = user;
-  if (!user.emailVerified) { showStatus("Please verify your vendor email before submitting an application."); await auth.signOut(); window.location.href = "vendor-auth.html"; return; }
+  if (!user.emailVerified) { showStatus("Please verify your vendor email before submitting an application."); await signOut(auth); window.location.href = "vendor-auth.html"; return; }
   try {
     const application = await getDoc(doc(db, "vendorApplications", user.uid));
     if (application.exists()) {
