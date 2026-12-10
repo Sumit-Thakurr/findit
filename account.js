@@ -1,50 +1,90 @@
 import { auth, db } from "./firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { onAuthStateChanged, signOut, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const form=document.getElementById("profileForm");
-const nameInput=document.getElementById("accountName");
-const emailInput=document.getElementById("accountEmail");
-const message=document.getElementById("accountMessage");
-const saveButton=document.getElementById("saveProfile");
-let currentUser=null;
+const form = document.getElementById("profileForm");
+const nameInput = document.getElementById("accountName");
+const phoneInput = document.getElementById("accountPhone");
+const emailInput = document.getElementById("accountEmail");
+const message = document.getElementById("accountMessage");
+const saveButton = document.getElementById("saveProfile");
+const resetButton = document.getElementById("resetPasswordButton");
+let currentUser = null;
 
-onAuthStateChanged(auth, async user=>{
-  if(!user){window.location.replace("auth.html");return;}
-  currentUser=user;
-  emailInput.value=user.email||"";
-  try{
-    const ref=doc(db,"users",user.uid);
-    const snap=await getDoc(ref);
-    nameInput.value=(snap.exists()?snap.data().name:"")||user.displayName||"";
-  }catch(error){
-    console.error("Could not load account profile:",error);
-    message.textContent="Could not load profile details. Please try again.";
-    message.classList.add("error");
+function showMessage(text, isError = false) {
+  message.textContent = text;
+  message.classList.toggle("error", isError);
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.replace("auth.html");
+    return;
+  }
+  currentUser = user;
+  emailInput.value = user.email || "";
+  try {
+    const profileRef = doc(db, "users", user.uid);
+    const snapshot = await getDoc(profileRef);
+    const profile = snapshot.exists() ? snapshot.data() : {};
+    nameInput.value = profile.name || user.displayName || "";
+    phoneInput.value = profile.phone || user.phoneNumber || "";
+  } catch (error) {
+    console.error("Could not load account profile:", error);
+    showMessage("Could not load profile details: " + (error.code || error.message), true);
   }
 });
 
-form.addEventListener("submit",async event=>{
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  if(!currentUser)return;
-  const name=nameInput.value.trim();
-  if(!name){message.textContent="Please enter your name.";return;}
-  saveButton.disabled=true;
-  message.classList.remove("error");
-  message.textContent="Saving your profile…";
-  try{
-    await setDoc(doc(db,"users",currentUser.uid),{
-      uid:currentUser.uid,name,email:currentUser.email||"",role:"customer",updatedAt:serverTimestamp()
-    },{merge:true});
-    message.textContent="Profile updated successfully.";
-  }catch(error){
-    console.error("Profile update failed:",error);
-    message.textContent="Could not save changes: "+(error.code||error.message);
-    message.classList.add("error");
-  }finally{saveButton.disabled=false;}
+  if (!currentUser) return;
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const digits = phone.replace(/\D/g, "");
+  if (!name) return showMessage("Please enter your name.", true);
+  if (phone && (digits.length < 10 || digits.length > 13)) {
+    return showMessage("Please enter a valid mobile number.", true);
+  }
+  saveButton.disabled = true;
+  showMessage("Saving your profile…");
+  try {
+    await setDoc(doc(db, "users", currentUser.uid), {
+      name,
+      phone,
+      email: currentUser.email || "",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    if (currentUser.displayName !== name) {
+      await updateProfile(currentUser, { displayName: name });
+    }
+    showMessage("Profile updated successfully.");
+  } catch (error) {
+    console.error("Profile update failed:", error);
+    showMessage("Could not save changes: " + (error.code || error.message), true);
+  } finally {
+    saveButton.disabled = false;
+  }
 });
 
-document.getElementById("signOutButton").addEventListener("click",async()=>{
-  try{await signOut(auth);window.location.replace("index.html");}
-  catch(error){message.textContent="Sign out failed: "+error.message;message.classList.add("error");}
+resetButton.addEventListener("click", async () => {
+  if (!currentUser?.email) return showMessage("No email address is linked to this account.", true);
+  resetButton.disabled = true;
+  try {
+    await sendPasswordResetEmail(auth, currentUser.email);
+    showMessage("Password reset link sent to " + currentUser.email + ". Check your inbox and spam folder.");
+  } catch (error) {
+    console.error("Password reset email failed:", error);
+    showMessage("Could not send reset link: " + (error.code || error.message), true);
+  } finally {
+    resetButton.disabled = false;
+  }
+});
+
+document.getElementById("signOutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.replace("index.html");
+  } catch (error) {
+    showMessage("Sign out failed: " + (error.code || error.message), true);
+  }
 });
