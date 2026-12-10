@@ -1552,3 +1552,71 @@ body{background:#fff!important;color:#192334!important}
 .topbar .findit-logo-image{display:block!important;width:100%!important;height:auto!important;max-height:86px!important;object-fit:contain!important;object-position:left center!important}
 .topbar .findit-logo{display:none!important}
 @media(max-width:600px){.topbar .findit-brand{width:205px!important;max-width:58vw!important}.topbar .findit-logo-image{max-height:66px!important}}
+
+
+/* FINDit contrast refinement: match the supplied navy-and-orange logo */
+:root{
+  --findit-navy:#17243a;
+  --findit-navy-deep:#101b2d;
+  --findit-orange:#f47700;
+  --findit-orange-dark:#d85f00;
+  --findit-soft:#fff4e9;
+  --findit-line:#e5e9ef;
+}
+body{background:#fff!important;color:var(--findit-navy)!important}
+.site-header{box-shadow:0 5px 22px rgba(18,32,53,.08)!important}
+.topbar{background:#fff!important;border-bottom:1px solid #edf0f4!important}
+.topbar .findit-brand{background:#fff!important;padding:4px 0!important}
+.topbar-actions a{color:var(--findit-navy)!important;font-weight:650!important}
+.topbar-actions a:hover{color:var(--findit-orange)!important}
+.topbar-actions .top-login{background:var(--findit-orange)!important;color:#fff!important;border:1px solid var(--findit-orange)!important;border-radius:7px!important;padding:10px 20px!important}
+.topbar-actions .top-login:hover{background:var(--findit-orange-dark)!important;color:#fff!important}
+.servicebar,.site-header.is-scrolled .servicebar{
+ background:var(--findit-navy)!important;
+ background-image:linear-gradient(100deg,#111d30,#1c2b43 55%,#142238)!important;
+ border-top:0!important;box-shadow:0 5px 14px rgba(16,27,45,.14)!important
+}
+.service-links a{color:#f8fafc!important;font-weight:650!important;transition:color .2s ease,background .2s ease!important}
+.service-links a:hover,.service-links a.active{color:#ff9a3d!important}
+.hero{background-color:var(--findit-navy-deep)!important}
+.hero:after{background:linear-gradient(90deg,rgba(13,25,43,.78),rgba(13,25,43,.38) 55%,rgba(13,25,43,.08))!important}
+.hero .eyebrow,.hero h1 em,.app-text .eyebrow{color:#ff9a3d!important}
+.hero-trust span{border-color:rgba(255,255,255,.42)!important;background:rgba(17,31,51,.46)!important}
+.search-wrap{background:transparent!important}
+.service-tabs .tab{background:#edf1f6!important;color:#43516a!important;border:1px solid #e2e7ef!important}
+.service-tabs .tab.active{background:#fff!important;color:var(--findit-navy)!important;border-color:#e2e7ef!important;border-bottom:3px solid var(--findit-orange)!important}
+.search-panel{border:1px solid var(--findit-line)!important;box-shadow:0 16px 42px rgba(23,36,58,.12)!important}
+.search-panel .field label{color:#263650!important}
+.search-panel input:focus,.search-panel select:focus{outline:2px solid rgba(244,119,0,.22)!important;border-radius:4px!important}
+.search-btn,.quick-card .card-link{background:var(--findit-orange)!important;color:#fff!important;box-shadow:0 4px 10px rgba(244,119,0,.18)!important}
+.search-btn:hover,.quick-card .card-link:hover{background:var(--findit-orange-dark)!important}
+.clear-search-btn{border:1px solid #d9e0e9!important;background:#fff!important;color:var(--findit-navy)!important;border-radius:7px!important}
+.quick-section .section-heading h2,.section-heading h2,.about-copy h2{color:var(--findit-navy)!important}
+.quick-card{border-color:#e4e8ef!important;box-shadow:0 5px 18px rgba(23,36,58,.08)!important}
+.quick-card h3{color:var(--findit-navy)!important}
+.quick-card .quick-icon{background:var(--findit-orange)!important}
+.trust-strip.shell{background:#f3f5f8!important;border-color:#e3e7ee!important}
+.trust-symbol{color:var(--findit-orange)!important;background:#fff!important;border-color:#e6eaf0!important}
+.trust-item h3{color:var(--findit-navy)!important}
+.listing{border-color:#e5e9ef!important;box-shadow:0 8px 24px rgba(23,36,58,.07)!important}
+.listing h3{color:var(--findit-navy)!important}
+.tag{color:var(--findit-navy)!important}
+.heart{color:var(--findit-orange)!important}
+.view-all{color:var(--findit-orange)!important}
+.reviews-note{background:#fff4e9!important;color:#a94c00!important}
+.review-card{border-color:#e6eaf0!important}
+.review-stars{color:var(--findit-orange)!important}
+.about-section{background:linear-gradient(135deg,#f4f6f9,#e9eef5)!important}
+.about-points article{border:1px solid #e4e8ef!important;box-shadow:0 5px 16px rgba(23,36,58,.05)!important}
+.about-points article>span{color:var(--findit-orange)!important}
+.app-banner{background:linear-gradient(115deg,#111d30,#243650)!important}
+.app-text .eyebrow{color:#ff9a3d!important}
+.store-row button{border-color:#66758b!important}
+footer{border-color:#e3e7ee!important}
+footer a{color:#34445d!important}
+footer a:hover{color:var(--findit-orange)!important}
+.toast{background:var(--findit-navy)!important;border-left:4px solid var(--findit-orange)!important}
+@media(max-width:760px){
+ .nav-links.is-open{border-color:#e2e7ef!important;box-shadow:0 12px 28px rgba(23,36,58,.16)!important}
+ .nav-links.is-open a{color:var(--findit-navy)!important}
+}
