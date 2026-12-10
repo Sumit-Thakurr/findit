@@ -44,6 +44,12 @@
     </section>
 
     <section class="search-wrap shell" id="explore">
+      <div class="service-tabs" aria-label="Choose a service">
+        <button class="tab active" data-service="pg" type="button"><span class="tab-icon">⌂</span> PG Rooms</button>
+        <button class="tab" data-service="taxi" type="button"><span class="tab-icon">⌁</span> Taxi</button>
+        <button class="tab" data-service="hotel" type="button"><span class="tab-icon">✦</span> Hotels</button>
+        <button class="tab" data-service="local" type="button"><span class="tab-icon">⚒</span> Local Services</button>
+      </div>
       <div id="localCategoryWrap" hidden style="margin:12px 0;padding:0 4px"><label for="localCategory" style="font-weight:700;display:block;margin-bottom:6px">Choose a local service</label><select id="localCategory" style="width:100%;max-width:360px;padding:12px;border:1px solid #dfe2d9;border-radius:9px;background:#fff;font:inherit"><option value="all">All local services</option><option>Plumber</option><option>Electrician</option><option>Carpenter</option><option>Home Cleaning</option><option>Painter</option><option>Car/Bike Mechanic</option><option>Packers & Movers</option><option>Salon & Beauty</option><option>Home Tutor</option><option>AC/RO Repair</option><option>Parking</option></select></div>
       <form class="search-panel" id="searchForm">
         <div class="field"><label id="placeLabel">Where do you want to live?</label><input id="location" placeholder="Search a neighbourhood or city" value="Kangra" /></div>
