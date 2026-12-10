@@ -561,3 +561,104 @@ footer a:hover{color:#4b4cff}
  .hero{background-position:60% center!important}
  .nav .profile{box-shadow:none!important}
 }
+
+
+/* FindIt refresh: clean teal + white, with the hero photograph kept completely natural */
+:root{
+  --ink:#123b3d;
+  --muted:#647b7b;
+  --cream:#f6fbfa;
+  --lime:#dff5ef;
+  --coral:#0b918b;
+  --orange:#16aaa0;
+  --findit-teal:#087f7b;
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:#f6fbfa;color:#173f40}
+.nav{
+  background:rgba(7,66,67,.94)!important;
+  border-bottom:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 8px 28px rgba(8,53,53,.15)!important;
+}
+.nav .brand-mark{background:#fff!important;color:#087f7b!important}
+.nav .profile{background:#fff!important;color:#087f7b!important;box-shadow:0 5px 16px rgba(0,0,0,.12)!important}
+.nav .nav-links a:hover{color:#9ce9df!important}
+.nav .nav-links a:after{background:#8fe1d5}
+.hero{
+  background-color:#234d4a!important;
+  background-image:url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=2200&q=90')!important;
+  background-size:cover!important;
+  background-position:center 52%!important;
+  isolation:isolate;
+}
+.hero:before{display:none!important;background:none!important;opacity:0!important}
+.hero .glow{display:none!important}
+.hero-copy{animation:findit-rise .85s cubic-bezier(.2,.75,.25,1) both}
+.hero .eyebrow{color:#fff;background:rgba(7,73,72,.76);border:1px solid rgba(255,255,255,.5);display:inline-block;padding:8px 12px;border-radius:30px}
+.hero h1,.hero-text{ text-shadow:0 2px 18px rgba(0,0,0,.56)}
+.hero h1 em{color:#fff;text-decoration:underline;text-decoration-color:#72d4c6;text-decoration-thickness:4px;text-underline-offset:7px}
+.hero-text{color:#fff;max-width:480px}
+.hero-trust span{background:rgba(8,69,67,.72);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(5px)}
+.search-wrap{filter:drop-shadow(0 18px 34px rgba(8,80,76,.12))}
+.service-tabs .tab{background:#e4f2ef;color:#416b69;transition:background .22s ease,color .22s ease,transform .22s ease}
+.service-tabs .tab:hover{background:#ccebe5;transform:translateY(-2px)}
+.service-tabs .tab.active{background:#fff;color:#087f7b;border-top:4px solid #0b918b}
+.search-panel{background:#fff;border:1px solid #dcece8;box-shadow:0 18px 45px rgba(8,80,76,.12)}
+.search-panel .field label{color:#245352}
+.search-panel .field input:focus,.search-panel .field select:focus{color:#087f7b}
+.search-btn,.primary-action{background:#087f7b!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 7px 18px rgba(8,127,123,.2)!important;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.search-btn:hover,.primary-action:hover{background:#066965!important;transform:translateY(-3px);box-shadow:0 12px 24px rgba(8,127,123,.25)!important}
+.quick-section{background:transparent}
+.quick-card{background:#fff!important;border:1px solid #dcece8;border-radius:22px;box-shadow:0 12px 30px rgba(13,74,72,.08);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;animation:findit-rise .65s ease both}
+.quick-card:nth-child(2){animation-delay:.08s}.quick-card:nth-child(3){animation-delay:.16s}.quick-card:nth-child(4){animation-delay:.24s}
+.quick-card:hover{transform:translateY(-7px);box-shadow:0 20px 38px rgba(13,74,72,.15);border-color:#8acfc5}
+.quick-card:before{background:linear-gradient(180deg,transparent 10%,rgba(7,72,69,.78) 100%)!important}
+.quick-card p{color:#e0f5f1}
+.quick-card h3{color:#fff}
+.quick-card .card-link{color:#a6eee2;border-color:#a6eee2}
+.pg-card,.taxi-card,.hotel-card,.local-card{background-color:#dcefeb!important}
+.card-art{opacity:.96}
+.section-heading h2,.about-copy h2{color:#153f40}
+.eyebrow{color:#087f7b}
+.view-all,.listing-view-link{color:#087f7b}
+.view-all:hover{color:#075d5a}
+.listing{border:1px solid #deece9;border-radius:20px;box-shadow:0 10px 28px rgba(13,74,72,.07);transition:transform .25s ease,box-shadow .25s ease}
+.listing:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(13,74,72,.14)}
+.listing .tag{background:#e4f5f1;color:#087f7b;border:1px solid #c8e9e2;border-radius:30px}
+.listing-price strong,.listing .rating{color:#087f7b}
+.listing-rating-stars,.review-stars{color:#d79b36}
+.review-card{border:1px solid #deece9;border-radius:18px;box-shadow:0 9px 25px rgba(13,74,72,.06);transition:transform .25s ease,box-shadow .25s ease}
+.review-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(13,74,72,.11)}
+.review-avatar{background:#d9f1eb;color:#087f7b}
+.reviews-note{background:#e2f3ef;color:#087f7b}
+.reviews-empty{background:#fff;border-color:#cce5df;color:#527473}
+.about-section{background:#e7f4f1}
+.about-points article{border:1px solid #d7eae5;border-radius:16px;box-shadow:0 8px 22px rgba(13,74,72,.05);transition:transform .22s ease}
+.about-points article:hover{transform:translateX(5px)}
+.about-points article>span{color:#087f7b}
+.app-banner{background:linear-gradient(115deg,#075b59 0%,#087f7b 60%,#16aaa0 100%);box-shadow:0 18px 40px rgba(8,80,76,.18)}
+.app-text .eyebrow{color:#b9f0e6;background:transparent;border:0}
+footer{background:#f6fbfa;border-color:#dcece8}
+footer a:hover{color:#087f7b}
+.toast{background:#075b59;border:1px solid #58bdb0}
+.admin-body{background:#f6fbfa}
+.admin-stat{background:#d9f1eb;color:#075b59}
+.upload-card{background:linear-gradient(125deg,#075b59,#087f7b 70%,#16aaa0);border-color:#75cfc2}
+.upload-icon{background:#fff;color:#087f7b}
+.upload-card b{color:#b9f0e6}
+.format-card code{background:#e5f3ef;color:#176764}
+.text-button{color:#087f7b}
+@keyframes findit-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes findit-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(8,127,123,0)}50%{box-shadow:0 0 0 5px rgba(8,127,123,.08)}}
+.search-btn{animation:findit-soft-pulse 3.2s ease-in-out infinite}
+@media(max-width:760px){
+ .nav{background:rgba(7,66,67,.97)!important}
+ .nav-links.is-open{background:rgba(255,255,255,.98);border-color:#dcece8}
+ .nav-links.is-open a{color:#174b49!important}
+ .hero{background-position:58% center!important}
+ .quick-card{min-height:230px}
+ .search-btn{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
