@@ -10,17 +10,30 @@ const serviceCopy = {
   local: { place: 'Where do you need a service?', date: 'Preferred service date', guest: 'Service area', placeholder: 'Search town, area or landmark', toast: 'Finding local services in' }
 };
 
+function updateSearchFields() {
+  const service = document.querySelector('.tab.active')?.dataset.service || 'pg';
+  const category = document.getElementById('localCategory')?.value || 'all';
+  const isLocal = service === 'local';
+  const isParking = isLocal && category === 'Parking';
+  const copy = serviceCopy[service];
+  document.getElementById('placeLabel').textContent = isParking ? 'Where do you need parking?' : copy.place;
+  document.getElementById('dateLabel').textContent = isParking ? 'Parking start date' : copy.date;
+  document.getElementById('guestLabel').textContent = copy.guest;
+  document.getElementById('location').placeholder = isParking ? 'Enter parking area, town or landmark' : copy.placeholder;
+  document.getElementById('localCategoryWrap').hidden = !isLocal;
+  document.getElementById('guestField').hidden = isLocal;
+  document.getElementById('minPriceField').hidden = isLocal;
+  document.getElementById('maxPriceField').hidden = isLocal;
+  document.getElementById('parkingVehiclesField').hidden = !isParking;
+  document.getElementById('parkingDurationField').hidden = !isParking;
+}
 tabs.forEach(tab => tab.addEventListener('click', () => {
   tabs.forEach(item => item.classList.remove('active'));
   tab.classList.add('active');
-  const copy = serviceCopy[tab.dataset.service];
-  document.getElementById('placeLabel').textContent = copy.place;
-  document.getElementById('dateLabel').textContent = copy.date;
-  document.getElementById('guestLabel').textContent = copy.guest;
-  document.getElementById('location').placeholder = copy.placeholder;
-  const localWrap = document.getElementById('localCategoryWrap');
-  if (localWrap) localWrap.hidden = tab.dataset.service !== 'local';
+  updateSearchFields();
 }));
+document.getElementById('localCategory')?.addEventListener('change', updateSearchFields);
+updateSearchFields();
 
 const toast = document.getElementById('toast');
 let publicListings = [];
@@ -45,6 +58,18 @@ document.getElementById('searchForm').addEventListener('submit', event => {
   const minPrice = minPriceValue === '' ? null : Number(minPriceValue);
   const maxPrice = maxPriceValue === '' ? null : Number(maxPriceValue);
   const localCategory = document.getElementById('localCategory')?.value || 'all';
+  const isLocal = service === 'local';
+  const isParking = isLocal && localCategory === 'Parking';
+  if (isParking) {
+    sessionStorage.setItem('findit-parking-search', JSON.stringify({
+      location: place.trim(),
+      date: document.getElementById('date').value,
+      vehicles: document.getElementById('parkingVehicles').value,
+      duration: document.getElementById('parkingDuration').value
+    }));
+  } else {
+    sessionStorage.removeItem('findit-parking-search');
+  }
   const matches = publicListings.filter(listing => {
     const type = String(listing.type || '').toLowerCase();
     const localTypes = ['plumber','electrician','carpenter','home cleaning','painter','car/bike mechanic','packers & movers','salon & beauty','home tutor','ac/ro repair','parking'];
@@ -54,8 +79,8 @@ document.getElementById('searchForm').addEventListener('submit', event => {
     const textMatch = !term || [listing.name, listing.location, listing.description].some(value => String(value || '').toLowerCase().includes(term));
     const price = Number(String(listing.price ?? '').replace(/[^0-9.]/g, ''));
     const hasPrice = Number.isFinite(price) && price > 0;
-    const minMatch = minPrice === null || (hasPrice && price >= minPrice);
-    const maxMatch = maxPrice === null || (hasPrice && price <= maxPrice);
+    const minMatch = isLocal || minPrice === null || (hasPrice && price >= minPrice);
+    const maxMatch = isLocal || maxPrice === null || (hasPrice && price <= maxPrice);
     return categoryMatch && textMatch && minMatch && maxMatch;
   });
   renderPublicListings(matches);
