@@ -7,8 +7,6 @@ const status = document.getElementById("vendorStatus");
 const button = document.getElementById("applyButton");
 let currentUser = null;
 let existingApplication = false;
-const phoneInput = document.getElementById("phone");
-if (phoneInput && !phoneInput.value) phoneInput.value = localStorage.getItem("findit-vendor-phone") || "";
 
 function showStatus(message, error = false) {
   status.textContent = message;
@@ -55,7 +53,6 @@ form.addEventListener("submit", async (event) => {
       submittedAt: serverTimestamp()
     });
     existingApplication = true;
-    localStorage.removeItem("findit-vendor-phone");
     form.style.display = "none";
     showStatus("Application submitted successfully! Your status is pending admin review.");
   } catch (error) {
