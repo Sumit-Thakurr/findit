@@ -27,6 +27,7 @@ const signedInEmail = document.getElementById("signedInEmail");
 const signOutButton = document.getElementById("signOutButton");
 
 let isRegisterMode = true;
+let isSubmittingAuth = false;
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -70,6 +71,7 @@ modeSwitch.addEventListener("click", () => setMode(!isRegisterMode));
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
+  isSubmittingAuth = true;
   showMessage(isRegisterMode ? "Creating your account…" : "Logging you in…");
   try {
     const email = emailInput.value.trim();
@@ -84,15 +86,21 @@ form.addEventListener("submit", async (event) => {
     }
     const result = await ensureCustomerProfile(user, isRegisterMode ? nameInput.value.trim() : "");
     showMessage(isRegisterMode ? "Account created. " + result : "Login successful. " + result);
+    window.location.replace("index.html");
   } catch (error) {
     console.error("FindIt profile save failed:", error);
     showMessage("Firestore/profile error: " + (error.code || error.message), true);
   } finally {
+    isSubmittingAuth = false;
     submitButton.disabled = false;
   }
 });
 
 onAuthStateChanged(auth, async (user) => {
+  if (user && !isSubmittingAuth) {
+    window.location.replace("index.html");
+    return;
+  }
   const isSignedIn = Boolean(user);
   form.style.display = isSignedIn ? "none" : "grid";
   modeSwitch.style.display = isSignedIn ? "none" : "inline-block";
