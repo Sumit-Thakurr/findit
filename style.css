@@ -16,3 +16,28 @@
   .nav-links.is-open a:last-child{border-bottom:0}
   .profile{flex-shrink:0}
 }
+
+
+/* Customer reviews and About Findit */
+.reviews-section{padding-top:88px;padding-bottom:82px}
+.reviews-note{font-size:12px;font-weight:700;color:#687568;background:#e8eddd;padding:9px 13px;border-radius:30px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.review-card{background:#fff;border:1px solid #eceee6;border-radius:14px;padding:23px;min-height:190px;display:flex;flex-direction:column}
+.review-stars{color:#d99a2b;letter-spacing:3px;font-size:18px}
+.review-comment{font-size:14px;line-height:1.65;color:#536054;margin:15px 0 20px;flex:1}
+.review-author{display:flex;align-items:center;gap:10px;border-top:1px solid #edf0ea;padding-top:14px}
+.review-avatar{width:35px;height:35px;border-radius:50%;background:#e6edcf;color:#354a35;display:grid;place-items:center;font-weight:700}
+.review-author div{display:grid;gap:3px}
+.review-author strong{font-size:13px}
+.review-author small{font-size:11px;color:#7b837b}
+.reviews-empty{grid-column:1/-1;background:#fff;border:1px dashed #d9dfd2;border-radius:12px;padding:26px;color:#687568;font-size:14px;text-align:center}
+.about-section{background:#e9eddf;padding:78px 0}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-copy h2{font-size:42px;margin-bottom:18px}
+.about-copy>p:not(.eyebrow){font-size:15px;line-height:1.75;color:#5e6b5f;max-width:520px}
+.about-points{display:grid;gap:12px}
+.about-points article{display:flex;gap:17px;align-items:flex-start;background:#fff;border-radius:12px;padding:19px}
+.about-points article>span{font:600 23px 'Playfair Display',serif;color:#81945b}
+.about-points h3{font-size:15px;margin:0 0 5px}
+.about-points p{font-size:13px;line-height:1.5;color:#6d786d;margin:0}
+@media(max-width:760px){.reviews-section{padding-top:62px;padding-bottom:60px}.reviews-grid{grid-template-columns:1fr}.about-section{padding:58px 0}.about-inner{grid-template-columns:1fr;gap:25px}.about-copy h2{font-size:36px}}
