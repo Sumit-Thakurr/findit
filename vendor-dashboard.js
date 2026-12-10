@@ -167,12 +167,29 @@ async function loadBookingRequests() {
     const snap = await getDocs(q);
     for (const item of snap.docs) {
       const oldData = item.data();
-      if ("vendorPhone" in oldData || "vendorEmail" in oldData) {
-        await updateDoc(doc(db, "bookings", item.id), {
-          vendorPhone: deleteField(),
-          vendorEmail: deleteField()
-        });
+      const hasLegacyContact = "vendorPhone" in oldData || "vendorEmail" in oldData;
+      if (!hasLegacyContact) continue;
+
+      // Preserve contact details for bookings that were already accepted
+      // before the private bookingContacts collection was introduced.
+      if (oldData.status === "accepted") {
+        try {
+          await setDoc(doc(db, "bookingContacts", item.id), {
+            vendorPhone: oldData.vendorPhone || "",
+            vendorEmail: oldData.vendorEmail || "",
+            vendorName: oldData.vendorName || "FindIt vendor"
+          }, { merge: true });
+        } catch (migrationError) {
+          console.warn("Could not migrate accepted booking contact; keeping legacy fields for now:", item.id, migrationError);
+          continue;
+        }
       }
+
+      // Remove legacy contact fields only after any accepted contact was safely migrated.
+      await updateDoc(doc(db, "bookings", item.id), {
+        vendorPhone: deleteField(),
+        vendorEmail: deleteField()
+      });
     }
     const allBookings = snap.docs.map(item => item.data());
     const counts = { pending: 0, accepted: 0, rejected: 0 };
