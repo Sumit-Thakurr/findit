@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const form = document.getElementById("vendorAuthForm");
@@ -38,7 +38,10 @@ form.addEventListener("submit", async event => {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     if (registerMode) {
+      const ownerName = nameInput.value.trim();
+      if (!ownerName) throw new Error("Enter the owner name.");
       const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(credential.user, { displayName: ownerName });
       await sendEmailVerification(credential.user);
       await signOut(auth);
       showMessage("Vendor account created. Please verify your email using the verification link, then log in here and complete your vendor application.");
