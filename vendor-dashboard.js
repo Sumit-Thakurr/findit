@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, updateDoc, setDoc, deleteField } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const statusBox = document.getElementById("dashStatus");
@@ -257,7 +257,7 @@ async function loadBookingRequests() {
 
 onAuthStateChanged(auth, async user => {
   if (!user) { showStatus("Please log in with your vendor account. Redirecting…"); setTimeout(() => location.href = "vendor-auth.html", 1200); return; }
-  if (!user.emailVerified) { showStatus("Please verify your vendor email first."); await auth.signOut(); location.href = "vendor-auth.html"; return; }
+  if (!user.emailVerified) { showStatus("Please verify your vendor email first."); await signOut(auth); location.href = "vendor-auth.html"; return; }
   vendorUser = user;
   try {
     const application = await getDoc(doc(db, "vendorApplications", user.uid));
