@@ -1,4 +1,5 @@
 import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { collection, getDocsFromServer, limit, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const tabs = document.querySelectorAll('.tab');
@@ -255,5 +256,16 @@ if (mobileMenuToggle && primaryNavigation) {
   });
   window.addEventListener('resize', () => {
     if (window.innerWidth > 760) closeMobileMenu();
+  });
+}
+
+
+// Show the account shortcut when a customer is signed in.
+const accountNavLink = document.getElementById("accountNavLink");
+if (accountNavLink) {
+  onAuthStateChanged(auth, user => {
+    accountNavLink.href = user ? "account.html" : "auth.html";
+    accountNavLink.textContent = user ? "My account" : "Login";
+    accountNavLink.setAttribute("aria-label", user ? "Open my account" : "Sign in to FindIt");
   });
 }
