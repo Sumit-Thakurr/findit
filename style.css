@@ -866,3 +866,88 @@ body{color:var(--findit-ink)!important;background:#f6faf5!important}
 .app-banner{background:linear-gradient(110deg,#104d2c 0%,#176b3a 52%,#2a9951 100%)!important}
 footer{background:#f0f7f0!important}
 
+
+ 
+/* FindIt Alpine palette — inspired by the natural Himachal hero photograph.
+   The hero image itself stays original: no tint, overlay, fade, filter or brightness change. */
+:root{
+ --findit-pine:#174b35;
+ --findit-pine-deep:#103b2a;
+ --findit-leaf:#347b50;
+ --findit-sage:#e7efe5;
+ --findit-mist:#edf3f5;
+ --findit-sky:#dceaf0;
+ --findit-stone:#f8f7f2;
+ --findit-amber:#d99b42;
+ --findit-text:#20372d;
+ --findit-muted:#68786e;
+}
+html{scroll-behavior:smooth}
+body{background:var(--findit-stone)!important;color:var(--findit-text)!important}
+h1,h2,h3,h4{color:var(--findit-text)!important}
+p{color:inherit}
+.nav{
+ background:var(--findit-pine-deep)!important;
+ border-bottom:1px solid rgba(255,255,255,.12)!important;
+ box-shadow:0 5px 20px rgba(16,59,42,.14)!important;
+}
+.nav .brand,.nav .nav-links a{color:#fff!important}
+.nav .brand-mark{background:#fff!important;color:var(--findit-pine)!important}
+.nav .profile{background:#e4bd76!important;color:#263b2d!important;box-shadow:none!important}
+.nav .nav-links a:hover{color:#e4bd76!important}
+.nav .nav-links a:after{background:#e4bd76!important}
+.eyebrow{color:var(--findit-leaf)!important;letter-spacing:1.3px;font-weight:800}
+.hero{
+ background-color:#78948a!important;
+ background-image:url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2600&q=95')!important;
+ background-size:cover!important;
+ background-position:center 48%!important;
+ filter:none!important;opacity:1!important;
+}
+.hero:before{display:none!important;content:none!important;background:none!important;opacity:0!important}
+.hero .glow{display:none!important}
+.hero .eyebrow{background:rgba(23,75,53,.88)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important}
+.hero h1,.hero h1 em,.hero-text{color:#fff!important}
+.hero h1 em{text-decoration-color:#e4bd76!important}
+.hero h1,.hero-text{text-shadow:0 2px 15px rgba(18,39,29,.48)!important}
+.hero-trust span{background:rgba(23,75,53,.82)!important;border:1px solid rgba(255,255,255,.48)!important;color:#fff!important;backdrop-filter:none!important}
+.search-wrap{filter:drop-shadow(0 14px 28px rgba(32,55,45,.10))!important}
+.service-tabs .tab{background:#e9efeb!important;color:#405d4b!important;border:0!important;transition:background .2s ease,color .2s ease,transform .2s ease}
+.service-tabs .tab:hover{background:#dce8df!important;color:var(--findit-pine)!important;transform:translateY(-2px)}
+.service-tabs .tab.active{background:#fff!important;color:var(--findit-pine)!important;border-top:4px solid var(--findit-leaf)!important;box-shadow:0 5px 16px rgba(32,55,45,.08)!important}
+.search-panel{background:#fff!important;border:1px solid #e0e7df!important;box-shadow:0 16px 38px rgba(32,55,45,.10)!important}
+.search-panel .field label{color:#425b4b!important}
+.search-panel input:focus,.search-panel select:focus{border-color:var(--findit-leaf)!important;outline-color:var(--findit-leaf)!important}
+.search-btn,.primary-action{background:var(--findit-pine)!important;color:#fff!important;border:0!important;border-radius:11px!important;box-shadow:0 6px 16px rgba(23,75,53,.18)!important}
+.search-btn:hover,.primary-action:hover{background:var(--findit-pine-deep)!important;transform:translateY(-2px)}
+.quick-section{background:transparent!important}
+.quick-card{border-radius:20px!important;box-shadow:0 12px 28px rgba(32,55,45,.12)!important}
+.quick-card:before{background:linear-gradient(180deg,rgba(16,42,29,.02) 5%,rgba(16,42,29,.78) 100%)!important}
+.quick-card h3{color:#fff!important}
+.quick-card p{color:#f1f5ef!important}
+.quick-card .card-link{color:#f2d49b!important;border-color:#f2d49b!important}
+.pg-card,.taxi-card,.hotel-card,.local-card{background-color:#dce8df!important}
+.section-heading h2,.about-copy h2{color:var(--findit-text)!important}
+.section-heading .eyebrow{background:#e6eee5!important;color:var(--findit-pine)!important;border-radius:30px;padding:7px 12px}
+.listing,.review-card,.about-points article{background:#fff!important;border:1px solid #e2e8df!important;border-radius:18px!important;box-shadow:0 9px 24px rgba(32,55,45,.07)!important}
+.listing:hover,.review-card:hover{box-shadow:0 15px 32px rgba(32,55,45,.13)!important}
+.listing .tag{background:#e7efe5!important;color:var(--findit-pine)!important;border:0!important}
+.listing-price strong,.listing .rating,.listing-view-link,.view-all{color:var(--findit-pine)!important}
+.listing-rating-stars,.review-stars{color:var(--findit-amber)!important}
+.review-avatar{background:#e7efe5!important;color:var(--findit-pine)!important}
+.reviews-note,.reviews-empty{background:#edf3ed!important;color:#52685a!important;border-color:#dce7dc!important}
+.about-section{background:linear-gradient(120deg,#e7efe5 0%,#edf3f5 100%)!important}
+.about-points article>span{background:#e7efe5!important;color:var(--findit-pine)!important;border-radius:10px}
+.app-banner{background:linear-gradient(110deg,#103b2a 0%,#174b35 68%,#347b50 100%)!important;box-shadow:0 16px 34px rgba(16,59,42,.18)!important}
+.app-text .eyebrow{color:#f0d39e!important}
+footer{background:#f0f2eb!important;border-color:#e0e6dc!important}
+footer a:hover,.text-button{color:var(--findit-leaf)!important}
+.toast{background:var(--findit-pine-deep)!important;border-color:#6f9a78!important}
+.admin-stat{background:#e7efe5!important;color:var(--findit-pine)!important}
+.upload-card{background:linear-gradient(125deg,#103b2a,#174b35 72%,#347b50)!important;border-color:#6f9a78!important}
+.upload-icon{background:#fff!important;color:var(--findit-pine)!important}
+.upload-card b{color:#f0d39e!important}
+@media(max-width:760px){
+ .hero{background-position:58% center!important}
+ .service-tabs .tab.active{border-top-width:3px!important}
+}
