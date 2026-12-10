@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const statusBox = document.getElementById("customerStatus");
 const bookingsHost = document.getElementById("customerBookings");
@@ -62,11 +62,16 @@ onAuthStateChanged(auth, async user => {
       return bTime - aTime;
     });
     bookingsHost.innerHTML = "";
-    docs.forEach(item => {
+    for (const item of docs) {
       const booking = item.data();
       const status = ["pending", "accepted", "rejected"].includes(booking.status) ? booking.status : "pending";
-      const phone = status === "accepted" ? String(booking.vendorPhone || "") : "";
-      const email = status === "accepted" ? String(booking.vendorEmail || "") : "";
+      let privateContact = {};
+      if (status === "accepted") {
+        const contactSnap = await getDoc(doc(db, "bookingContacts", item.id));
+        if (contactSnap.exists()) privateContact = contactSnap.data();
+      }
+      const phone = status === "accepted" ? String(privateContact.vendorPhone || "") : "";
+      const email = status === "accepted" ? String(privateContact.vendorEmail || "") : "";
       const phoneLink = phone ? "tel:" + phone.replace(/[^+0-9]/g, "") : "";
       const whatsapp = whatsappUrl(phone, booking.listingName);
       const contactHtml = status === "accepted" && (phone || email)
@@ -91,7 +96,7 @@ onAuthStateChanged(auth, async user => {
         ${status === "pending" ? "<p>Your request is waiting for the vendor's response.</p>" : status === "accepted" ? "<p>Your request has been accepted.</p>" : "<p>The vendor declined this request.</p>"}
       `;
       bookingsHost.appendChild(card);
-    });
+    }
   } catch (error) {
     console.error("Could not load customer bookings:", error);
     bookingsHost.textContent = "Could not load bookings: " + (error.code || error.message);
