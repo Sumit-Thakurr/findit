@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, updateDoc, setDoc, deleteField } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const statusBox = document.getElementById("dashStatus");
 const listingSection = document.getElementById("listingSection");
@@ -95,8 +95,14 @@ async function loadMyListings() {
       const bTime = b.data().createdAt?.toMillis?.() || 0;
       return bTime - aTime;
     });
-    listingDocs.forEach(item => {
+    for (const item of listingDocs) {
       const data = item.data();
+      if ("vendorPhone" in data || "vendorEmail" in data) {
+        await updateDoc(doc(db, "listings", item.id), {
+          vendorPhone: deleteField(),
+          vendorEmail: deleteField()
+        });
+      }
       const card = document.createElement("article");
       card.className = "my-listing-card";
       card.dataset.search = [data.name, data.type, data.location].join(" ").toLowerCase();
@@ -135,7 +141,7 @@ async function loadMyListings() {
       });
       card.appendChild(removeButton);
       host.appendChild(card);
-    });
+    }
     filterMyListings();
   } catch (error) { host.textContent = "Could not load listings: " + (error.code || error.message); }
 }
@@ -159,6 +165,15 @@ async function loadBookingRequests() {
   try {
     const q = query(collection(db, "bookings"), where("vendorUid", "==", vendorUser.uid));
     const snap = await getDocs(q);
+    for (const item of snap.docs) {
+      const oldData = item.data();
+      if ("vendorPhone" in oldData || "vendorEmail" in oldData) {
+        await updateDoc(doc(db, "bookings", item.id), {
+          vendorPhone: deleteField(),
+          vendorEmail: deleteField()
+        });
+      }
+    }
     const allBookings = snap.docs.map(item => item.data());
     const counts = { pending: 0, accepted: 0, rejected: 0 };
     let acceptedValue = 0;
@@ -206,8 +221,11 @@ async function loadBookingRequests() {
             if (!application.exists() || application.data().status !== "approved") {
               throw new Error("Your approved vendor profile could not be verified.");
             }
-            update.vendorPhone = application.data().phone || "";
-            update.vendorEmail = application.data().email || vendorUser.email || "";
+            await setDoc(doc(db, "bookingContacts", button.dataset.id), {
+              vendorPhone: application.data().phone || "",
+              vendorEmail: application.data().email || vendorUser.email || "",
+              vendorName: application.data().businessName || "FindIt vendor"
+            });
           }
           await updateDoc(bookingRef, update);
           await loadBookingRequests();
@@ -233,9 +251,7 @@ onAuthStateChanged(auth, async user => {
       return;
     }
     approvedVendorDetails = {
-      vendorName: applicationData.businessName || user.displayName || "FindIt vendor",
-      vendorPhone: applicationData.phone || "",
-      vendorEmail: applicationData.email || user.email || ""
+      vendorName: applicationData.businessName || user.displayName || "FindIt vendor"
     };
     showStatus("Your vendor account is approved. You can now publish listings and manage booking requests.");
     listingSection.hidden = false;
