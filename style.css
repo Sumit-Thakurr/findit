@@ -472,3 +472,92 @@ footer a:hover{color:#087f8c}
   .service-tabs .tab.active{border-top-width:3px}
   .quick-card{box-shadow:0 8px 20px rgba(19,60,67,.14)}
 }
+
+
+/* Bold, joyful FindIt identity — high-contrast travel marketplace */
+:root{
+  --ink:#171b35;--cream:#fffaf4;--lime:#dfff4f;--coral:#ff5f45;
+  --orange:#ff9b38;--findit-teal:#00a6a6;--findit-blue:#4b4cff;
+}
+body{background:#fffaf4;color:#171b35}
+.nav{
+  background:rgba(22,27,58,.91)!important;
+  border-bottom:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 8px 28px rgba(18,20,55,.2)!important;
+}
+.nav .brand{letter-spacing:-1.4px}
+.nav .brand-mark{background:linear-gradient(135deg,#dfff4f,#ff9b38 58%,#ff5f45)!important}
+.nav .profile{background:#dfff4f!important;color:#171b35!important;box-shadow:0 5px 16px #dfff4f40!important}
+.nav .nav-links a:hover{color:#dfff4f!important}
+.hero{
+  background-color:#171b35;
+  background-image:linear-gradient(105deg,rgba(19,23,58,.94) 0%,rgba(37,42,111,.72) 49%,rgba(0,166,166,.13) 100%),url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=2200&q=90')!important;
+  background-position:center 52%!important;
+}
+.hero:before{
+  background:linear-gradient(90deg,rgba(19,23,58,.42),transparent 78%)!important;
+}
+.hero .eyebrow{color:#dfff4f;background:rgba(223,255,79,.13);border-color:rgba(223,255,79,.35)}
+.hero h1 em{color:#dfff4f}
+.hero-trust span{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+.search-wrap{filter:drop-shadow(0 18px 30px rgba(32,35,91,.14))}
+.service-tabs .tab{background:#f0edff;color:#55517b}
+.service-tabs .tab.active{
+  background:#fff;color:#4b4cff;border-top:4px solid #ff5f45;
+}
+.search-panel{background:#fff;border:1px solid #eeeaff;box-shadow:0 20px 55px rgba(33,34,89,.13)}
+.search-panel .field label{color:#25284a}
+.search-btn,.primary-action{
+  color:#171b35!important;
+  background:linear-gradient(105deg,#dfff4f 0%,#b9f45b 48%,#00d2b8 100%)!important;
+  border:0!important;border-radius:13px!important;
+  box-shadow:0 8px 20px rgba(0,166,166,.2)!important;
+}
+.search-btn:hover,.primary-action:hover{filter:saturate(1.2);transform:translateY(-3px)}
+.quick-section{background:linear-gradient(180deg,#fffaf4,#fff 75%)}
+.quick-card{
+  min-height:315px;border-radius:23px;
+  box-shadow:0 15px 34px rgba(25,28,74,.16);
+}
+.quick-card:before{background:linear-gradient(180deg,rgba(17,20,54,.02) 5%,rgba(17,20,54,.88) 100%)!important}
+.quick-card h3{font-size:27px;text-shadow:0 2px 12px #0005}
+.quick-card p{color:#f7f5ff}
+.quick-card .card-link{color:#dfff4f;border-color:#dfff4f}
+.pg-card{background-color:#00a6a6}
+.taxi-card{background-color:#4b4cff}
+.hotel-card{background-color:#ff704f}
+.local-card{background-color:#a34ce0}
+.listing{border:1px solid #eee9ff;box-shadow:0 10px 28px rgba(31,31,84,.08);border-radius:22px}
+.listing .photo{border-radius:0}
+.listing .tag{background:#e9fff7;color:#008d83;border:0;border-radius:30px}
+.listing .heart{color:#ff5f65}
+.listing-price strong,.listing-view-link{color:#4b4cff}
+.listing .rating{color:#323a70}
+.listing-rating-stars{color:#ff9b38}
+.section-heading h2,.about-copy h2{color:#171b35}
+.view-all{color:#4b4cff}
+.reviews-note{background:#fff0e8;color:#e6533e}
+.review-card{border:1px solid #eee9ff;border-radius:20px;box-shadow:0 12px 28px rgba(31,31,84,.07)}
+.review-stars{color:#ff9b38}
+.review-avatar{background:linear-gradient(135deg,#dfff4f,#00d2b8);color:#171b35}
+.reviews-empty{background:#f2efff;border-color:#d6d0ff;color:#514d83}
+.about-section{background:linear-gradient(115deg,#e7fafa 0%,#eeedff 52%,#fff0e8 100%)}
+.about-points article{border:1px solid #e6e2ff;border-radius:17px;box-shadow:0 9px 24px rgba(31,31,84,.06)}
+.about-points article>span{color:#4b4cff}
+.app-banner{
+  background:linear-gradient(115deg,#171b35 0%,#3539a2 52%,#00a6a6 100%);
+  border-radius:26px;box-shadow:0 20px 45px rgba(31,31,84,.22);
+}
+.app-text .eyebrow{color:#dfff4f}
+footer{background:#fffaf4;border-color:#ece8f6}
+footer a:hover{color:#4b4cff}
+.toast{background:#171b35;border:1px solid #00a6a6}
+.admin-stat{background:linear-gradient(135deg,#dfff4f,#00d2b8);color:#171b35}
+.upload-card{background:linear-gradient(125deg,#171b35,#3539a2 58%,#00a6a6);border-color:#00d2b8}
+.upload-icon{background:#dfff4f;color:#171b35}
+.upload-card b{color:#dfff4f}
+@media(max-width:760px){
+ .quick-card{min-height:230px;border-radius:19px}
+ .hero{background-position:60% center!important}
+ .nav .profile{box-shadow:none!important}
+}
