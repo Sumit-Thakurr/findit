@@ -42,9 +42,11 @@
       <form class="search-panel" id="searchForm">
         <div class="field"><label id="placeLabel">Where do you want to live?</label><input id="location" placeholder="Search a neighbourhood or city" value="Kangra" /></div>
         <div class="field"><label id="dateLabel">Move-in date</label><input id="date" type="date" /></div>
-        <div class="field guests-field"><label id="guestLabel">Guests</label><select id="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></div>
-        <div class="field"><label for="minPrice">Minimum price (₹)</label><input id="minPrice" type="number" min="0" placeholder="No minimum"></div>
-        <div class="field"><label for="maxPrice">Maximum price (₹)</label><input id="maxPrice" type="number" min="0" placeholder="No maximum"></div>
+        <div class="field guests-field" id="guestField"><label id="guestLabel">Guests</label><select id="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></div>
+        <div class="field" id="parkingVehiclesField" hidden><label for="parkingVehicles">Number of vehicles</label><select id="parkingVehicles"><option value="1">1 vehicle</option><option value="2">2 vehicles</option><option value="3">3 vehicles</option><option value="4">4 vehicles</option><option value="5">5 vehicles</option><option value="6">6+ vehicles</option></select></div>
+        <div class="field" id="parkingDurationField" hidden><label for="parkingDuration">Parking duration</label><select id="parkingDuration"><option value="1 hour">1 hour</option><option value="2 hours">2 hours</option><option value="4 hours">4 hours</option><option value="8 hours">8 hours</option><option value="12 hours">12 hours</option><option value="1 day">1 day</option><option value="2 days">2 days</option><option value="3+ days">3+ days</option></select></div>
+        <div class="field" id="minPriceField"><label for="minPrice">Minimum price (₹)</label><input id="minPrice" type="number" min="0" placeholder="No minimum"></div>
+        <div class="field" id="maxPriceField"><label for="maxPrice">Maximum price (₹)</label><input id="maxPrice" type="number" min="0" placeholder="No maximum"></div>
         <div class="search-actions">
           <button class="search-btn" type="submit">Search <span>→</span></button>
           <button type="button" id="clearSearchButton" class="clear-search-btn">Clear filters</button>
