@@ -1,5 +1,5 @@
 // FindIt service worker: prefer fresh files, fall back to cache when offline.
-const CACHE_NAME = 'findit-v3';
+const CACHE_NAME = 'findit-v4';
 const APP_FILES = [
   './',
   './index.html',
