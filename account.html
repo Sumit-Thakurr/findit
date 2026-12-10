@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#25362a"><title>FindIt — My Account</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.account-shell{max-width:760px;margin:54px auto 80px;padding:0 20px}
+.account-card{background:#fff;border-radius:18px;padding:28px;margin:18px 0;box-shadow:0 12px 30px #1b2b1c10}
+.account-card h1{font-size:34px;margin:6px 0 8px}.account-muted{color:#667067}
+.account-form{display:grid;gap:12px;max-width:480px;margin-top:20px}
+.account-form label{font-size:13px;font-weight:700}.account-form input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dfe2d9;border-radius:9px;font:inherit}
+.account-btn{border:0;border-radius:9px;background:#d4ee59;padding:13px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;width:max-content}
+.account-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.account-links a{padding:16px;border:1px solid #e3e7dd;border-radius:12px;text-decoration:none;color:#25362a;font-weight:700}
+.account-message{min-height:20px;color:#536b3d;font-size:13px}
+.account-message.error{color:#b33c2e}
+</style>
+</head>
+<body>
+<nav class="nav shell"><a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a><a href="index.html">← Back to home</a></nav>
+<main class="account-shell">
+<section class="account-card">
+<p class="eyebrow">YOUR FINDIT PROFILE</p><h1>My account</h1><p class="account-muted">Manage your profile and access your FindIt activity.</p>
+<form class="account-form" id="profileForm">
+<label>Full name<input id="accountName" type="text" autocomplete="name" placeholder="Your name" required></label>
+<label>Email address<input id="accountEmail" type="email" readonly></label>
+<button class="account-btn" id="saveProfile" type="submit">Save changes</button>
+<p class="account-message" id="accountMessage" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="account-card"><h2>My FindIt activity</h2><div class="account-links">
+<a href="customer-dashboard.html">My bookings →</a>
+<a href="favourites.html">My favourites →</a>
+<a href="recently-viewed.html">Recently viewed →</a>
+</div></section>
+<section class="account-card"><h2>Account security</h2><p class="account-muted">You can sign out of FindIt from this device.</p><button class="account-btn" id="signOutButton" type="button">Sign out</button></section>
+</main>
+<script type="module" src="account.js"></script>
+</body></html>
