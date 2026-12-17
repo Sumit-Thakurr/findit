@@ -166,7 +166,7 @@ function renderPublicListings(listings) {
         <div class="photo photo-${['one', 'two', 'three'][index % 3]}" style="position:relative;overflow:hidden">
           ${imageMarkup}
           <span class="tag" style="z-index:1">${escapeHtml(type)}${listing.isDemo ? " · DEMO" : ""}</span>
-          <button type="button" class="heart findit-favorite" data-listing-id="${escapeHtml(String(listing.id))}" aria-label="Save listing" aria-pressed="${getFavoriteIds().includes(listing.id)}" style="position:absolute;right:12px;top:12px;z-index:2">${getFavoriteIds().includes(listing.id) ? '♥' : '♡'}</button>
+          <button type="button" class="heart findit-favorite" data-listing-id="${escapeHtml(String(listing.id))}" aria-label="${listing.isDemo ? 'Demo preview only' : 'Save listing'}" aria-pressed="${getFavoriteIds().includes(listing.id)}" ${listing.isDemo ? 'disabled title="Demo preview only"' : ''} style="position:absolute;right:12px;top:12px;z-index:2">${listing.isDemo ? '♡' : (getFavoriteIds().includes(listing.id) ? '♥' : '♡')}</button>
           <span class="photo-caption">${hasRating ? 'Guest favourite' : 'Discover on FindIt'}</span>
         </div>
         ${listing.isDemo ? '<div class="listing-info">' : '<a class="listing-card-link" href="listing.html?id=' + encodeURIComponent(listing.id) + '" style="color:inherit;text-decoration:none"><div class="listing-info">'}
