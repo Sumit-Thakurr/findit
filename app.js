@@ -44,6 +44,15 @@ updateSearchFields();
 const toast = document.getElementById('toast');
 let publicListings = [];
 let visibleListings = [];
+
+// Clearly labelled preview content. These are not real vendor offers and cannot be booked.
+const demoListings = [
+  { id: "demo-hotel-01", name: "Mountain View Comfort Hotel", type: "Hotel", location: "Kangra", price: 2499, description: "Demo preview: comfortable rooms, breakfast area and mountain views.", images: ["https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85"], isDemo: true },
+  { id: "demo-taxi-01", name: "City Ride Taxi Service", type: "Taxi", location: "Kangra", price: 18, description: "Demo preview: local pickup, station transfers and outstation rides.", images: ["https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85"], isDemo: true },
+  { id: "demo-plumber-01", name: "QuickFix Plumbing", type: "Plumber", location: "Kangra", price: "Contact vendor", description: "Demo preview: tap repairs, leak checks and bathroom plumbing.", images: ["https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85"], isDemo: true },
+  { id: "demo-electrician-01", name: "BrightHome Electrician", type: "Electrician", location: "Kangra", price: "Contact vendor", description: "Demo preview: home wiring, switch repairs and light installation.", images: ["https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85"], isDemo: true },
+  { id: "demo-cleaning-01", name: "FreshNest Home Cleaning", type: "Home Cleaning", location: "Kangra", price: "Contact vendor", description: "Demo preview: kitchen, bathroom and full-home cleaning.", images: ["https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85"], isDemo: true }
+];
 document.getElementById('date').min = new Date().toISOString().split('T')[0];
 document.getElementById('clearSearchButton').addEventListener('click', () => {
   document.getElementById('searchForm').reset();
@@ -135,7 +144,7 @@ function renderPublicListings(listings) {
     const location = escapeHtml(String(listing.location || 'Location not provided'));
     const price = escapeHtml(String(listing.price ?? 'Contact vendor'));
     const firstImage = Array.isArray(listing.images) ? listing.images.find(url =>
-      typeof url === 'string' && url.startsWith('https://res.cloudinary.com/')
+      typeof url === 'string' && url.startsWith('https://')
     ) : '';
     const imageMarkup = firstImage
       ? `<img src="${escapeHtml(firstImage)}" alt="${name}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">`
@@ -156,19 +165,17 @@ function renderPublicListings(listings) {
       <article class="listing">
         <div class="photo photo-${['one', 'two', 'three'][index % 3]}" style="position:relative;overflow:hidden">
           ${imageMarkup}
-          <span class="tag" style="z-index:1">${escapeHtml(type)}</span>
+          <span class="tag" style="z-index:1">${escapeHtml(type)}${listing.isDemo ? " · DEMO" : ""}</span>
           <button type="button" class="heart findit-favorite" data-listing-id="${escapeHtml(String(listing.id))}" aria-label="Save listing" aria-pressed="${getFavoriteIds().includes(listing.id)}" style="position:absolute;right:12px;top:12px;z-index:2">${getFavoriteIds().includes(listing.id) ? '♥' : '♡'}</button>
           <span class="photo-caption">${hasRating ? 'Guest favourite' : 'Discover on FindIt'}</span>
         </div>
-        <a class="listing-card-link" href="listing.html?id=${encodeURIComponent(listing.id)}" style="color:inherit;text-decoration:none">
-          <div class="listing-info">
+        ${listing.isDemo ? '<div class="listing-info">' : '<a class="listing-card-link" href="listing.html?id=' + encodeURIComponent(listing.id) + '" style="color:inherit;text-decoration:none"><div class="listing-info">'}
             <div class="listing-main"><h3>${name}</h3><p class="listing-location"><span aria-hidden="true">⌖</span> ${location}</p></div>
-            <div class="listing-price"><strong>₹${price}</strong><small>${unit}</small></div>
-            <div class="rating">${ratingMarkup}</div>
+            <div class="listing-price"><strong>${price === 'Contact vendor' ? price : '₹' + price}</strong><small>${unit}</small></div>
+            <div class="rating">${listing.isDemo ? '<span class="listing-new-dot"></span> Sample preview · not bookable' : ratingMarkup}</div>
             <p class="listing-description">${description}</p>
-            <span class="listing-view-link">View details <b>→</b></span>
-          </div>
-        </a>
+            <span class="listing-view-link">${listing.isDemo ? 'Demo preview only' : 'View details <b>→</b>'}</span>
+          </div>${listing.isDemo ? '' : '</a>'}
       </article>`;
   }).join('');
 }
@@ -234,11 +241,7 @@ async function loadCustomerReviews() {
     const reviews = snapshot.docs
       .map(item => ({ id: item.id, ...item.data() }))
       .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-    if (!reviews.length) {
-      container.innerHTML = '<p class="reviews-empty">Customer reviews will appear here once verified feedback is published.</p>';
-      return;
-    }
-    container.innerHTML = reviews.map(review => {
+    const realReviewMarkup = reviews.map(review => {
       const rating = Math.max(1, Math.min(5, Number(review.rating) || 0));
       const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
       const name = escapeHtml(String(review.customerName || 'Findit customer'));
@@ -250,6 +253,12 @@ async function loadCustomerReviews() {
         <div class="review-author"><span class="review-avatar" aria-hidden="true">${name.charAt(0).toUpperCase()}</span><div><strong>${name}</strong><small>${service}</small></div></div>
       </article>`;
     }).join('');
+    const demoReviewMarkup = [
+      { name: "Aarav (Sample)", service: "Hotel booking", rating: 5, comment: "Sample feedback for the demo layout. Replace this with a real customer review." },
+      { name: "Meera (Sample)", service: "Taxi service", rating: 5, comment: "Sample feedback showing how a verified ride review will appear." },
+      { name: "Rohit (Sample)", service: "Local service", rating: 4, comment: "Sample feedback for the Findit customer reviews section." }
+    ].map(review => `<article class="review-card"><div class="review-stars">${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</div><p class="review-comment">${review.comment}</p><div class="review-author"><span class="review-avatar" aria-hidden="true">${review.name.charAt(0)}</span><div><strong>${review.name}</strong><small>${review.service} · Demo</small></div></div></article>`).join('');
+    container.innerHTML = realReviewMarkup + demoReviewMarkup;
   } catch (error) {
     console.warn('Customer reviews are not available yet:', error);
     container.innerHTML = '<p class="reviews-empty">Customer reviews will appear here once the reviews feature is enabled.</p>';
@@ -280,7 +289,10 @@ async function loadPublicListings(retryCount = 0) {
     publicListings = snapshot.docs
       .map(document => ({ id: document.id, ...document.data() }))
       .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    publicListings = [...publicListings, ...demoListings];
 
+    listingsLoaded = true;
+    publicListings = [...demoListings];
     listingsLoaded = true;
     renderPublicListings(publicListings);
   } catch (error) {
