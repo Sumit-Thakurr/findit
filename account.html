@@ -10,6 +10,33 @@
 <link rel="stylesheet" href="header-polish.css">
 <style>
 .account-shell{max-width:850px;margin:42px auto 80px;padding:0 20px}.account-card{background:#fff;border:1px solid #e5e9e2;border-radius:16px;padding:25px;margin:16px 0;box-shadow:0 10px 28px #1b2b1c0b}.account-card h1{font-size:36px;margin:5px 0 8px}.account-card h2{font-size:25px;margin:0 0 8px}.account-muted{color:#667067;line-height:1.5}.account-form[hidden]{display:none}.account-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:650px;margin-top:20px}.account-form label{font-size:13px;font-weight:700}.account-form input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dfe2d9;border-radius:9px;font:inherit}.account-form input[readonly]{background:#f3f4ef;color:#667067}.account-btn{border:0;border-radius:9px;background:#d4ee59;padding:13px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;width:max-content}.account-btn:disabled{opacity:.6;cursor:wait}.account-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}.account-links a{padding:16px;border:1px solid #e3e7dd;border-radius:12px;text-decoration:none;color:#25362a;font-weight:700}.account-message{min-height:20px;color:#536b3d;font-size:13px;grid-column:1/-1}.account-message.error{color:#b33c2e}.security-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #edf0ea}.danger-btn{background:#fff;border:1px solid #d7a49d;color:#a43e32;border-radius:9px;padding:12px 16px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}@media(max-width:600px){.account-form{grid-template-columns:1fr}.account-card{padding:20px}.account-card h1{font-size:31px}}
+
+/* FindIt orange + white account theme */
+body{background:#fff!important;color:#252525}
+.account-shell{animation:accountEnter .65s ease both}
+.account-card{background:#fff;border:1px solid #f2e3d6;box-shadow:0 10px 30px rgba(190,92,20,.07);animation:cardRise .65s ease both}
+.account-card:nth-of-type(2){animation-delay:.08s}
+.account-card:nth-of-type(3){animation-delay:.16s}
+.account-card h1,.account-card h2,.account-card strong{color:#292929}
+.account-card .eyebrow{color:#e66d12!important}
+.account-muted{color:#686868!important}
+.account-message{color:#d9650b!important}
+.account-message.error{color:#b33c2e!important}
+.account-btn{background:#f47700!important;color:#fff!important;border:1px solid #f47700!important;box-shadow:0 5px 13px rgba(244,119,0,.18);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.account-btn:hover{background:#dc6500!important;transform:translateY(-2px);box-shadow:0 8px 18px rgba(244,119,0,.25)}
+.account-btn:active{transform:translateY(0)}
+.danger-btn{background:#fff!important;color:#e66d12!important;border:1px solid #f47700!important;transition:all .2s ease}
+.danger-btn:hover{background:#fff2e8!important;transform:translateY(-2px)}
+.account-links a{color:#333!important;border-color:#f0dfd1;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.account-links a:hover{color:#d9650b!important;border-color:#f47700;transform:translateY(-3px);box-shadow:0 8px 20px rgba(190,92,20,.09)}
+.account-form input:focus{outline:2px solid rgba(244,119,0,.22);border-color:#f47700}
+.account-form input[readonly]{background:#fff8f2;color:#686868}
+.security-row{border-top-color:#f4e8df}
+#accountViewPhoto,#accountPhotoPreview{border-color:#f47700!important}
+@keyframes accountEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.account-shell,.account-card,.account-btn,.danger-btn,.account-links a{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
