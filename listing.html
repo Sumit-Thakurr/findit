@@ -6,6 +6,27 @@
 <link rel="stylesheet" href="header-polish.css"><style>
 .detail-wrap{max-width:900px;margin:45px auto 80px;padding:0 22px}.detail-card{background:#fff;border-radius:16px;overflow:hidden}.detail-type{display:inline-block;background:#e8efdc;color:#344331;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}.detail-content{padding:28px}.detail-content h1{font-size:38px}.detail-meta{color:#687368;margin:12px 0 20px}.detail-price{font-size:22px;font-weight:700;margin:18px 0}.detail-description{line-height:1.7;color:#59645a;white-space:pre-wrap}.vendor-box,.booking-box{margin-top:28px;padding:20px;background:#f2f4eb;border-radius:12px}.vendor-box h2,.booking-box h2{font:700 18px 'DM Sans',sans-serif;letter-spacing:0;margin:0 0 12px}.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.contact-actions a,.booking-form button{display:inline-block;padding:12px 18px;border-radius:8px;background:#d4ee59;color:#1e2520;text-decoration:none;font-weight:700;border:0;cursor:pointer}.contact-actions a.secondary{background:#e8ece4}.detail-status{padding:22px;color:#59645a}.booking-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.booking-form label{font-size:13px;font-weight:700}.booking-form input,.booking-form textarea{box-sizing:border-box;width:100%;padding:11px;margin-top:6px;border:1px solid #dfe2d9;border-radius:8px;font:inherit}.booking-form .wide{grid-column:1/-1}.booking-message{margin-top:12px;color:#59645a}
 .listing-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 22px}.listing-gallery img{width:100%;height:190px;object-fit:cover;border-radius:10px}.listing-gallery[hidden]{display:none}
+
+/* Listing details — orange and white FindIt theme */
+body{background:#fff!important;color:#292929}
+.detail-wrap{animation:detailEnter .55s ease both}
+.detail-card{border:1px solid #f1e2d6;box-shadow:0 12px 34px rgba(170,86,25,.07);animation:detailCardIn .6s ease both}
+.detail-type{background:#fff1e6!important;color:#d9650b!important}
+.detail-content h1,.vendor-box h2,.booking-box h2{color:#292929!important}
+.detail-meta,.detail-description,.detail-status,.booking-box>p,.booking-message{color:#686868!important}
+.detail-price{color:#e66d12!important;font-weight:800}
+.vendor-box,.booking-box{background:#fff8f2!important;border:1px solid #f3e4d8}
+.contact-actions a,.booking-form button{background:#f47700!important;color:#fff!important;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.contact-actions a:hover,.booking-form button:hover{background:#dc6500!important;transform:translateY(-2px);box-shadow:0 7px 16px rgba(244,119,0,.2)}
+.contact-actions a.secondary{background:#fff!important;color:#d9650b!important;border:1px solid #f47700}
+.booking-form input,.booking-form textarea{border-color:#eaded4}
+.booking-form input:focus,.booking-form textarea:focus{outline:2px solid rgba(244,119,0,.2);border-color:#f47700}
+.listing-gallery img{box-shadow:0 5px 16px rgba(0,0,0,.07);transition:transform .25s ease}
+.listing-gallery img:hover{transform:scale(1.015)}
+@keyframes detailEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes detailCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.detail-wrap,.detail-card{animation:none!important}.contact-actions a,.booking-form button,.listing-gallery img{transition:none!important}}
+
 </style></head><body>
 <header class="site-header">
   <div class="topbar"><div class="topbar-inner shell">
