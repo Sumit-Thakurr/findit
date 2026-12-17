@@ -261,7 +261,11 @@ async function loadCustomerReviews() {
     container.innerHTML = realReviewMarkup + demoReviewMarkup;
   } catch (error) {
     console.warn('Customer reviews are not available yet:', error);
-    container.innerHTML = '<p class="reviews-empty">Customer reviews will appear here once the reviews feature is enabled.</p>';
+    container.innerHTML = [
+      '<article class="review-card"><div class="review-stars">★★★★★</div><p class="review-comment">Sample feedback for the demo layout. Replace this with a real customer review.</p><div class="review-author"><span class="review-avatar">A</span><div><strong>Aarav (Sample)</strong><small>Hotel booking · Demo</small></div></div></article>',
+      '<article class="review-card"><div class="review-stars">★★★★★</div><p class="review-comment">Sample feedback showing how a verified ride review will appear.</p><div class="review-author"><span class="review-avatar">M</span><div><strong>Meera (Sample)</strong><small>Taxi service · Demo</small></div></div></article>',
+      '<article class="review-card"><div class="review-stars">★★★★☆</div><p class="review-comment">Sample feedback for the Findit customer reviews section.</p><div class="review-author"><span class="review-avatar">R</span><div><strong>Rohit (Sample)</strong><small>Local service · Demo</small></div></div></article>'
+    ].join('');
   }
 }
 loadCustomerReviews();
