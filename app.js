@@ -292,8 +292,6 @@ async function loadPublicListings(retryCount = 0) {
     publicListings = [...publicListings, ...demoListings];
 
     listingsLoaded = true;
-    publicListings = [...demoListings];
-    listingsLoaded = true;
     renderPublicListings(publicListings);
   } catch (error) {
     console.error('Could not load public listings:', error);
@@ -304,9 +302,13 @@ async function loadPublicListings(retryCount = 0) {
       window.setTimeout(() => loadPublicListings(retryCount + 1), delay);
       return;
     }
-    grid.innerHTML = '<div><p>Listings could not load. Check your internet connection and try again.</p><button type="button" id="retryListingsButton">Try again</button></div>';
-    const retryButton = document.getElementById('retryListingsButton');
-    retryButton?.addEventListener('click', () => loadPublicListings(0));
+    publicListings = [...demoListings];
+    listingsLoaded = true;
+    renderPublicListings(publicListings);
+    const note = document.createElement('p');
+    note.className = 'reviews-empty';
+    note.textContent = 'Showing sample demo listings because live listings could not be reached.';
+    grid.prepend(note);
   } finally {
     listingsLoading = false;
   }
