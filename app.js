@@ -274,6 +274,10 @@ loadCustomerReviews();
 let listingsLoaded = false;
 let listingsLoading = false;
 
+// Render demo cards immediately so the page is populated even while Firebase connects.
+publicListings = [...demoListings];
+renderPublicListings(publicListings);
+
 async function loadPublicListings(retryCount = 0) {
   const grid = document.getElementById('listingGrid');
   if (!grid || listingsLoading || listingsLoaded) return;
