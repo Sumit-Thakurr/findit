@@ -6,9 +6,10 @@
   <link rel="manifest" href="manifest.webmanifest?v=3">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#25362a" />
+  <meta name="theme-color" content="#ffffff">
   <title>FindIt — Account</title>
   <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="header-polish.css">
   <style>
     .auth-shell{max-width:480px;margin:70px auto 90px;padding:0 22px}
     .auth-card{background:#fff;border-radius:18px;padding:32px;box-shadow:0 14px 34px #1b2b1c12}
@@ -27,10 +28,21 @@
   </style>
 </head>
 <body>
-  <nav class="nav shell">
-    <a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a>
-    <a class="back-link" href="index.html">← Back to FindIt</a>
-  </nav>
+  <header class="site-header">
+  <div class="topbar"><div class="topbar-inner shell">
+    <a class="brand findit-brand" href="index.html" aria-label="FindIt home"><img class="findit-logo-image" src="assets/Gemini_Generated_Image_jxcqs3jxcqs3jxcq%20(1).png" alt="FindIt — everything you need" width="220" height="76"></a>
+  </div></div>
+  <div class="servicebar"><div class="servicebar-inner shell">
+    <nav class="nav-links service-links" aria-label="Main navigation">
+      <a href="index.html#explore">Explore</a>
+      <a href="customer-dashboard.html">My Bookings</a>
+      <a href="favourites.html">Favourites</a>
+      <a href="recently-viewed.html">Recently Viewed</a>
+      <a class="header-vendor-link" href="vendor-auth.html">List Your Service</a>
+      <a class="top-login" href="auth.html">Login</a>
+    </nav>
+  </div></div>
+</header>
   <main class="auth-shell">
     <section class="auth-card">
       <p class="eyebrow">Your FindIt account</p>
