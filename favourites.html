@@ -6,9 +6,10 @@
   <link rel="manifest" href="manifest.webmanifest?v=3">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#25362a">
+<meta name="theme-color" content="#ffffff">
 <title>My Favourites — FindIt</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="header-polish.css">
 <style>
 .favourites-shell{max-width:1100px;margin:50px auto;padding:0 20px}
 .favourites-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
@@ -24,11 +25,21 @@
 </style>
 </head>
 <body>
-<nav class="nav shell">
-<a class="brand" href="index.html"><span class="brand-mark">f</span> findit</a>
-<div class="nav-links"><a href="index.html">Explore</a><a href="customer-dashboard.html">My bookings</a><a href="favourites.html">Favourites</a><a href="vendor.html">Become a vendor</a></div>
-<a class="profile" href="auth.html" style="display:grid;place-items:center;text-decoration:none">Account</a>
-</nav>
+<header class="site-header">
+  <div class="topbar"><div class="topbar-inner shell">
+    <a class="brand findit-brand" href="index.html" aria-label="FindIt home"><img class="findit-logo-image" src="assets/Gemini_Generated_Image_jxcqs3jxcqs3jxcq%20(1).png" alt="FindIt — everything you need" width="220" height="76"></a>
+  </div></div>
+  <div class="servicebar"><div class="servicebar-inner shell">
+    <nav class="nav-links service-links" aria-label="Main navigation">
+      <a href="index.html#explore">Explore</a>
+      <a href="customer-dashboard.html">My Bookings</a>
+      <a href="favourites.html">Favourites</a>
+      <a href="recently-viewed.html">Recently Viewed</a>
+      <a class="header-vendor-link" href="vendor-auth.html">List Your Service</a>
+      <a class="top-login" href="auth.html">Login</a>
+    </nav>
+  </div></div>
+</header>
 <main class="favourites-shell">
 <div class="favourites-head"><div><p class="eyebrow">Your saved places</p><h1>My Favourites ♥</h1></div><a href="index.html">Explore listings →</a></div>
 <div id="favouritesGrid" class="favourite-grid"><p>Loading your saved listings…</p></div>
