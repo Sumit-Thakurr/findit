@@ -1898,3 +1898,21 @@ footer .footer-findit-brand .findit-logo-image{width:176px!important;max-width:1
   footer .footer-findit-brand{flex-basis:156px!important;width:156px!important;max-width:156px!important;height:74px!important}
   footer .footer-findit-brand .findit-logo-image{width:156px!important;max-width:156px!important;height:74px!important;max-height:74px!important}
 }
+
+
+
+/* FindIt marketplace cards: orange + white brand finish */
+.listing-price strong{color:#e66d12!important}
+.listing-price small{color:#777!important}
+.listing-location{color:#737373!important}
+.listing-location span{color:#f47700!important}
+.listing .listing-description{color:#686868!important}
+.listing-view-link{color:#df680b!important;border-top-color:#f3e4d8!important}
+.listing .rating{color:#d97706!important;border-top-color:#f3e4d8!important}
+.listing .rating-count{color:#777!important}
+.listing-new-dot{background:#f47700!important}
+.listing{border:1px solid #f2e4d9;box-shadow:0 8px 24px rgba(170,86,25,.055);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.listing:hover{transform:translateY(-5px);border-color:#f4c39e;box-shadow:0 15px 32px rgba(170,86,25,.12)}
+.listing-view-link b{transition:transform .22s ease,color .22s ease}
+.listing:hover .listing-view-link b{transform:translateX(5px);color:#f47700}
+@media(prefers-reduced-motion:reduce){.listing,.listing-view-link b{transition:none!important}}
