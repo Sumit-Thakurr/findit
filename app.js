@@ -37,8 +37,14 @@ tabs.forEach(tab => tab.addEventListener('click', () => {
   tabs.forEach(item => item.classList.remove('active'));
   tab.classList.add('active');
   updateSearchFields();
+  if (typeof getListingsForActiveTab === 'function') renderPublicListings(getListingsForActiveTab());
 }));
-document.getElementById('localCategory')?.addEventListener('change', updateSearchFields);
+document.getElementById('localCategory')?.addEventListener('change', () => {
+  updateSearchFields();
+  if (document.querySelector('.tab.active')?.dataset.service === 'local' && typeof getListingsForActiveTab === 'function') {
+    renderPublicListings(getListingsForActiveTab());
+  }
+});
 updateSearchFields();
 
 const toast = document.getElementById('toast');
@@ -53,12 +59,31 @@ const demoListings = [
   { id: "demo-electrician-01", name: "BrightHome Electrician", type: "Electrician", location: "Kangra", price: "Contact vendor", description: "Demo preview: home wiring, switch repairs and light installation.", images: ["https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85"], isDemo: true },
   { id: "demo-cleaning-01", name: "FreshNest Home Cleaning", type: "Home Cleaning", location: "Kangra", price: "Contact vendor", description: "Demo preview: kitchen, bathroom and full-home cleaning.", images: ["https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85"], isDemo: true }
 ];
+
+// Keep each tab isolated: PG, Taxi, Hotel, or one Local Services category.
+function getListingsForActiveTab(source = publicListings) {
+  const service = document.querySelector('.tab.active')?.dataset.service || 'pg';
+  const localCategory = (document.getElementById('localCategory')?.value || 'all').toLowerCase();
+  const localTypes = ['plumber','electrician','carpenter','home cleaning','painter','car/bike mechanic','packers & movers','salon & beauty','home tutor','ac/ro repair','parking'];
+  return source.filter(listing => {
+    const type = String(listing.type || '').trim().toLowerCase();
+    if (service === 'local') {
+      return localTypes.includes(type) && (localCategory === 'all' || type === localCategory);
+    }
+    if (service === 'pg') return type.includes('pg') || type.includes('room');
+    if (service === 'taxi') return type.includes('taxi') || type.includes('cab');
+    if (service === 'hotel') return type.includes('hotel');
+    return false;
+  });
+}
+
 document.getElementById('date').min = new Date().toISOString().split('T')[0];
 document.getElementById('clearSearchButton').addEventListener('click', () => {
   document.getElementById('searchForm').reset();
   document.getElementById('date').min = new Date().toISOString().split('T')[0];
-  renderPublicListings(publicListings);
-  toast.textContent = 'Filters cleared. Showing all active listings.';
+  updateSearchFields();
+  renderPublicListings(getListingsForActiveTab());
+  toast.textContent = 'Filters cleared. Showing listings for the selected category.';
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3200);
 });
@@ -85,18 +110,13 @@ document.getElementById('searchForm').addEventListener('submit', event => {
   } else {
     sessionStorage.removeItem('findit-parking-search');
   }
-  const matches = publicListings.filter(listing => {
-    const type = String(listing.type || '').toLowerCase();
-    const localTypes = ['plumber','electrician','carpenter','home cleaning','painter','car/bike mechanic','packers & movers','salon & beauty','home tutor','ac/ro repair','parking'];
-    const categoryMatch = service === 'local'
-      ? (localTypes.includes(type) && (localCategory === 'all' || type === localCategory.toLowerCase()))
-      : (type.includes(service) || (service === 'pg' && type.includes('room')));
+  const matches = getListingsForActiveTab().filter(listing => {
     const textMatch = !term || [listing.name, listing.location, listing.description].some(value => String(value || '').toLowerCase().includes(term));
     const price = Number(String(listing.price ?? '').replace(/[^0-9.]/g, ''));
     const hasPrice = Number.isFinite(price) && price > 0;
     const minMatch = isLocal || minPrice === null || (hasPrice && price >= minPrice);
     const maxMatch = isLocal || maxPrice === null || (hasPrice && price <= maxPrice);
-    return categoryMatch && textMatch && minMatch && maxMatch;
+    return textMatch && minMatch && maxMatch;
   });
   renderPublicListings(matches);
   toast.textContent = matches.length ? `Found ${matches.length} matching listing(s).` : 'No matching listings found. Try another location or service.';
@@ -276,7 +296,7 @@ let listingsLoading = false;
 
 // Render demo cards immediately so the page is populated even while Firebase connects.
 publicListings = [...demoListings];
-renderPublicListings(publicListings);
+renderPublicListings(getListingsForActiveTab());
 
 async function loadPublicListings(retryCount = 0) {
   const grid = document.getElementById('listingGrid');
@@ -300,7 +320,7 @@ async function loadPublicListings(retryCount = 0) {
     publicListings = [...publicListings, ...demoListings];
 
     listingsLoaded = true;
-    renderPublicListings(publicListings);
+    renderPublicListings(getListingsForActiveTab());
   } catch (error) {
     console.error('Could not load public listings:', error);
     if (retryCount < 6 && navigator.onLine) {
@@ -312,7 +332,7 @@ async function loadPublicListings(retryCount = 0) {
     }
     publicListings = [...demoListings];
     listingsLoaded = true;
-    renderPublicListings(publicListings);
+    renderPublicListings(getListingsForActiveTab());
     const note = document.createElement('p');
     note.className = 'reviews-empty';
     note.textContent = 'Showing sample demo listings because live listings could not be reached.';
